@@ -1,0 +1,24 @@
+[Event "Rossolimo and Moscow: 3...e5 4.0-0 Sge7 5.c3 a6 6.La4 b5 7.Lb3 d5 8.exd5 Sxd5 9.Te1 c4"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nf3 { Du entwickelst dich und schaust auf d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+2... Nc6 { Schwarz schaut auf d4 und e5. [%cal Rc6d4] }
+3. Bb5 { Rossolimo: Du willst auf c6 tauschen oder schnell rochieren. [%cal Gb5c6,Ge1g1] [%hint Greif den Springer c6 an.] }
+3... e5 { Schwarz hält d4 auf, schwächt aber d5. [%cal Re5d4] }
+4. O-O { Du rochierst. [%cal Gf1e1] [%hint Rochiere.] }
+4... Nge7 { Schwarz deckt c6. [%cal Rd7d5] }
+5. c3 { Du bereitest d4 vor. [%cal Gd2d4] [%hint Bereite d4 vor.] }
+( 5. Nxe5? { ...Sxe5 gewinnt eine Figur, denn e5 ist gedeckt. [%cal Rc6e5] } )
+5... a6 { Schwarz fragt den Läufer. [%cal Ra6b5] }
+6. Ba4 { Du behältst den Läufer. [%cal Ga4c6] [%hint Behalte den Läufer.] }
+6... b5 { Schwarz jagt ihn. [%cal Rb5a4] }
+7. Bb3 { Der Läufer zielt auf f7 und deckt d5. [%cal Gb3f7] [%hint Ziel auf f7.] }
+7... d5 { Schwarz öffnet mit dem König in der Mitte. [%cal Rd5e4] }
+8. exd5 { Du öffnest die e-Linie. [%cal Gf1e1] [%hint Nimm auf d5.] }
+8... Nxd5 { Schwarz nimmt zurück. [%cal Rd5f4] }
+9. Re1 { Du greifst e5 zweimal an. [%cal Ge1e5,Gf3e5] [%hint Greif e5 an.] }
+9... c4 { Schwarz jagt den Läufer. [%cal Rc4b3] }
+10. Bc2 { e5 bleibt angegriffen, dein Läufer schaut auf h7. [%cal Gc2h7,Ge1e5] [%hint Rette den Läufer.] }
+*

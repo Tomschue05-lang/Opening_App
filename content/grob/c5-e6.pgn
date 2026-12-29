@@ -1,0 +1,19 @@
+[Event "Grob Opening: 1...c5 2.Lg2 e6"]
+[Result "*"]
+
+1. g4 { Der Grob: frech und riskant. Du machst g2 für den Läufer frei. [%cal Gf1g2] [%hint Rück den g-Bauern zwei Felder vor.] }
+1... c5 { Schwarz verhindert d4. [%cal Rb8c6] }
+2. Bg2 { Dein Läufer steht auf der langen Diagonale. [%cal Gg2b7] [%hint Stell den Läufer auf die lange Diagonale.] }
+2... e6 { Schwarz will ...d5. [%cal Rd7d5] }
+3. c4 { Du bremst ...d5. [%cal Gc4d5] [%hint Kontrolliere d5 mit dem c-Bauern.] }
+3... Nf6 { Schwarz greift g4 an. [%cal Rf6g4] }
+4. g5 { Du jagst den Springer. [%cal Gg5f6] [%hint Greif den Springer mit dem g-Bauern an.] }
+4... Nh5 { Der Springer steht am Rand. [%cal Rd8g5] }
+5. d4 { Du deckst g5 und öffnest die Mitte. [%cal Gc1g5,Gd4c5] [%hint Rück den d-Bauern zwei Felder vor.] }
+5... cxd4 { Schwarz tauscht. [%cal Rg7g6] }
+6. Bf3 { Du greifst den Springer an, bevor du nimmst. [%cal Gf3h5] [%hint Greif den Springer mit dem Läufer an.] }
+6... g6 { Schwarz deckt den Springer. [%cal Rg6h5] }
+7. Bxh5 { Du zerstörst seinen Königsflügel. [%cal Gd1d4] [%hint Tausch auf h5.] }
+7... gxh5 { Schwarz hat kaputte Bauern. [%cal Rh8g8] }
+8. Qxd4 { Du greifst den Turm h8 an. [%cal Gd4h8] [%hint Nimm auf d4.] }
+*

@@ -1,0 +1,17 @@
+[Event "Queen's Gambit Accepted: 4.Sc3 a6 5.a4 Sc6 6.e4 Lg4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. Nf3 { Weiß verhindert ...e5. [%cal Rf3e5] }
+3... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+4. Nc3 { Weiß bereitet e4 vor. [%cal Re2e4] }
+4... a6 { Du bereitest ...b5 vor, um c4 zu halten. [%cal Gb7b5] [%hint Bereite den Vorstoß am Damenflügel vor.] }
+5. a4 { Weiß verhindert ...b5. [%cal Ra4b5] }
+5... Nc6 { Der Springer nutzt das schwache Feld b4. [%cal Gc6b4] [%hint Entwickle den Springer nach c6.] }
+6. e4 { Weiß nimmt die Mitte. [%cal Rf1c4] }
+6... Bg4 { Du fesselst den Verteidiger von d4. [%cal Gg4f3,Gc6d4] [%hint Fessle den Springer f3.] }
+( 6... e6? { Nach 7.Lxc4 hat Weiß das volle Zentrum. Fessle zuerst den Springer. [%cal Rf1c4] } )
+*

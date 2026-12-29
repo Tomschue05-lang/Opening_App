@@ -1,0 +1,15 @@
+[Event "Grand Prix: 2...d6 3.f4 Ld7 4.Sf3 Lc6 5.d4 cxd4"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nc3 { Du kontrollierst d5 und bereitest f4 vor. [%cal Gc3d5] [%hint Entwickle erst den Damenspringer.] }
+2... d6 { Schwarz hält e5 auf. [%cal Rd6e5] }
+3. f4 { Dein f-Bauer führt den Angriff an. [%cal Gf4f5] [%hint Stoß den f-Bauern vor.] }
+3... Bd7 { Schwarz will den Läufer nach c6 stellen. [%cal Rd7c6] }
+4. Nf3 { Du entwickelst dich. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+4... Bc6 { Der Läufer greift e4 an. [%cal Rc6e4] }
+5. d4 { Du öffnest die Mitte. [%cal Gd4c5] [%hint Stoß in der Mitte vor.] }
+5... cxd4 { Schwarz nimmt. [%cal Rg8f6] }
+6. Qxd4 { Kein Springer kann deine Dame jagen, c6 ist besetzt. [%cal Gd4g7] [%hint Nimm mit der Dame.] }
+*

@@ -1,0 +1,21 @@
+[Event "Chigorin Defense: 4.Sc3? Dxd4 5.Dxd4 Sxd4 6.Sd5"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. cxd5 { Weiß löst die Spannung. [%cal Rd5c6] }
+3... Qxd5 { Deine Dame greift d4 an, Sc3 geht erst nach e3. [%cal Gd5d4,Gc6d4] [%hint Nimm mit der Dame.] }
+4. Nc3 { Weiß greift die Dame an und vergisst d4. [%cal Rc3d5] }
+4... Qxd4 { Du nimmst den Bauern. [%cal Gd4d1] [%hint Nimm auf d4.] }
+5. Qxd4 { Weiß tauscht die Damen. [%cal Rd4g7] }
+5... Nxd4 { Du nimmst und drohst ...Sc2+. [%cal Gd4c2] [%hint Nimm mit dem Springer.] }
+6. Nd5 { Weiß droht selbst auf c7. [%cal Rd5c7] }
+( 6. e3? { ...Sc2+ gabelt König und Turm. [%cal Gd4c2] } )
+6... Kd8 { Du deckst c7, deine Drohung bleibt. [%cal Gd8c7,Gd4c2] [%hint Deck c7 mit dem König.] }
+7. Bf4 { Weiß greift c7 noch einmal an. [%cal Rf4c7] }
+7... Nc2+ { Du gabelst König und Turm. [%cal Gc2e1,Gc2a1] [%hint Gib die Gabel.] }
+8. Kd2 { Der König greift den Springer an. [%cal Rd2c2] }
+8... Nxa1 { Der Turm gehört dir. [%cal Ga1b3] [%hint Nimm den Turm.] }
+*

@@ -1,0 +1,21 @@
+[Event "Fantasy: 3...e5 4.dxe5 Lc5 5.Sc3 Lxg1 6.Txg1 Dh4+ 7.g3 Dxh2 8.Tg2 Dh5"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. f3 { Fantasy: Du deckst e4 mit einem Bauern. [%cal Gf3e4] [%hint Deck e4 mit einem Bauern.] }
+3... e5 { Schwarz opfert einen Bauern für Angriff. [%cal Re5d4] }
+4. dxe5 { Du nimmst an. [%cal Ge4d5] [%hint Nimm auf e5.] }
+4... Bc5 { Der Läufer schaut auf f2 und g1. [%cal Rc5g1] }
+5. Nc3 { Du entwickelst dich und greifst d5 an. [%cal Gc3d5] [%hint Entwickle dich.] }
+5... Bxg1 { Schwarz gibt seinen besten Läufer. [%cal Rd8h4] }
+6. Rxg1 { Du nimmst zurück. [%cal Gg2g3] [%hint Nimm mit dem Turm.] }
+6... Qh4+ { Schwarz gibt Schach. [%cal Rh4e1,Rh4h2] }
+7. g3 { Du jagst die Dame. [%cal Gg3h4] [%hint Stell den Bauern dazwischen.] }
+7... Qxh2 { Die Dame geht zu weit. [%cal Rh2g1] }
+8. Rg2 { Du gewinnst Zeit gegen die Dame. [%cal Gg2h2] [%hint Jag die Dame.] }
+8... Qh5 { Die Dame zieht zurück. [%cal Rh5e5] }
+9. Bf4 { Du deckst e5, die Dame hat wenig Felder. [%cal Gf4e5,Gg3g4] [%hint Deck e5.] }
+*

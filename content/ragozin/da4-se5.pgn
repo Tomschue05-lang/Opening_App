@@ -1,0 +1,23 @@
+[Event "Ragozin: 5.Da4+ Sc6 6.Se5"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stoppst e4. [%cal Gd5e4] [%hint Stell den Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 an. [%cal Rc4d5] }
+2... e6 { Du stützt d5. [%cal Ge6d5] [%hint Deck d5 mit dem e-Bauern.] }
+3. Nc3 { Weiß drückt auf d5 und will e4. [%cal Rc3d5,Rc3e4] }
+3... Nf6 { Du bewachst d5 und e4. [%cal Gf6d5,Gf6e4] [%hint Entwickle den Königsspringer.] }
+4. Nf3 { Weiß entwickelt sich. [%cal Rf3e5] }
+4... Bb4 { Das ist Ragozin: Du fesselst den Springer c3. [%cal Gb4c3] [%hint Fessle den Springer.] }
+5. Qa4+ { Weiß greift b4 mit Schach an. [%cal Ra4b4,Ra4e8] }
+5... Nc6 { Einziger guter Zug: Du deckst b4. [%cal Gc6b4] [%hint Verstell mit dem Springer.] }
+( 5... c6? { Der Läufer b4 hängt. [%cal Ra4b4] } )
+( 5... Bd7? { Der Läufer b4 hängt. [%cal Ra4b4] } )
+6. Ne5 { Weiß greift c6 zweimal an. [%cal Re5c6,Ra4c6] }
+6... Bd7 { Du deckst c6 mit Entwicklung. [%cal Gd7c6] [%hint Deck den Springer mit dem Läufer.] }
+( 6... O-O? { Dann verlierst du c6 und bekommst schwache Bauern. [%cal Re5c6] } )
+7. Nxd7 { Weiß tauscht den Läufer. [%cal Rd7f6] }
+7... Qxd7 { Deine Dame ist entwickelt. [%cal Ge8c8] [%hint Nimm mit der Dame.] }
+8. a3 { Weiß fragt den Läufer. [%cal Ra3b4] }
+8... Bxc3+ { Du schwächst die weißen Bauern. [%cal Gc3e1] [%hint Tausch auf c3.] }
+*

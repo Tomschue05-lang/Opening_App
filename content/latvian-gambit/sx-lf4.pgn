@@ -1,0 +1,36 @@
+[Event "Latvian Gambit: 5.Sc4 fxe4 6.Sc3 Dg6 7.Lf4: Kampf um d5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... f5 { Das Lettische Gambit: Statt e5 zu decken, greifst du sofort e4 an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+3. Nxe5 { Die beste Antwort: Weiß nimmt e5 und droht Dh5+. [%cal Rd1h5] }
+3... Qf6 { Du greifst den Springer an und machst Dh5+ harmlos. [%cal Gf6e5] [%hint Greif den Springer mit der Dame an.] }
+( 3... fxe4? { 4.Dh5+ g6 5.Sxg6 gewinnt Material. [%cal Rd1h5] } )
+( 3... d6? { 4.Dh5+ g6 5.Sxg6 gewinnt Material. [%cal Rd1h5] } )
+4. d4 { Weiß deckt den Springer. [%cal Rd4e5] }
+4... d6 { Du vertreibst den Springer. [%cal Gd6e5] [%hint Greif den Springer mit dem Bauern an.] }
+( 4... fxe4? { 5.Lc4 zielt auf f7, und dein König kommt nicht mehr weg. [%cal Rf1c4] } )
+5. Nc4 { Der richtige Rückzug: Der Springer kann nach e3. [%cal Rc4e3] }
+5... fxe4 { Du hast den Bauern zurück. [%cal Gf5e4] [%hint Nimm den Bauern e4.] }
+6. Nc3 { Weiß greift e4 an, und Sd5 droht. [%cal Rc3e4,Rc3d5] }
+6... Qg6 { Die Dame deckt e4 und weicht Sd5 aus. [%cal Gg6e4] [%hint Decke e4 mit der Dame.] }
+( 6... d5? { 7.Dh5+ greift König und d5 zugleich an. [%cal Rd1h5] } )
+( 6... c6? { 7.Sxe4 greift Dame und d6 an. [%cal Rc3e4] } )
+( 6... Be6? { 7.Sxe4 nimmt den Bauern mit Angriff auf die Dame. [%cal Rc3e4] } )
+7. Bf4 { Weiß entwickelt und zielt auf d6. [%cal Rf4d6] }
+7... Nf6 { Du entwickelst und deckst e4 noch einmal. [%cal Gf6e4] [%hint Entwickle und decke e4.] }
+( 7... c6? { 8.d5 öffnet die Mitte gegen deinen König. [%cal Rd4d5] } )
+( 7... Bf5? { 8.h4 droht h5 gegen deine Dame. [%cal Rh2h4] } )
+8. Ne3 { Der Springer schaut nach d5 und f5. [%cal Re3d5,Re3f5] }
+8... Be7 { Du bereitest die Rochade vor. [%cal Ge8g8] [%hint Mach die Rochade möglich.] }
+( 8... Bg4? { 9.Sxg4 holt Weiß das Läuferpaar mit Zeitgewinn. [%cal Re3g4] } )
+9. Bc4 { Der Läufer verhindert deine Rochade. [%cal Rc4g8] }
+9... c6 { Du willst mit ...d5 die Diagonale schließen. [%cal Gd6d5] [%hint Bereite ...d5 vor.] }
+( 9... Ng4? { 10.Sed5 greift c7 und e7 an. [%cal Re3d5] } )
+10. d5 { Weiß verhindert ...d5. [%cal Rd5c6] }
+10... b5 { Du greifst den Läufer an und gewinnst Zeit. [%cal Gb5c4] [%hint Greif den Läufer mit dem Bauern an.] }
+( 10... O-O? { 11.Lxd6 Lxd6 12.dxc6+ ist ein Abzugsschach, danach fällt der Läufer d6. [%cal Rf4d6] } )
+( 10... c5? { 11.Sb5 greift d6 und c7 an. [%cal Rc3b5] } )
+*

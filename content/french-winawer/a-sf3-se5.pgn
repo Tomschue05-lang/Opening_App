@@ -1,0 +1,20 @@
+[Event "French Defense, Winawer Variation: 4.Sf3? dxe4 5.Se5 Sf6 6.Ld2? Dxd4"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e6 { Du bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+2. d4 { Weiß baut das volle Zentrum. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif das Zentrum an.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... Bb4 { Die Winawer-Variante: Du fesselst den Verteidiger von e4. [%cal Gb4c3,Gd5e4] [%hint Fessle den Sc3.] }
+4. Nf3 { Weiß vergisst: Der Sc3 ist gefesselt. [%cal Rf3e5] }
+4... dxe4 { Der Bauer fällt mit Angriff auf den Sf3. [%cal Ge4f3] [%hint Nimm auf e4.] }
+5. Ne5 { Weiß zielt auf f7. [%cal Re5f7] }
+5... Nf6 { Du deckst e4. [%cal Gf6e4] [%hint Decke e4.] }
+( 5... f6? { 6.Dh5+ g6 7.Sxg6 gewinnt Material. Entwickle den Springer. [%cal Rd1h5] } )
+( 5... Bxc3+?! { 6.bxc3 stärkt d4 und öffnet La3. Entwickle den Springer. [%cal Rb2c3] } )
+6. Bd2 { Weiß löst die Fesselung und verliert d4. [%cal Rd2b4] }
+6... Qxd4 { Du nimmst den Bauern und greifst e5 an. [%cal Gd4e5] [%hint Nimm auf d4.] }
+7. Nc4 { Der Springer weicht aus. [%cal Rc3b5] }
+7... Nd5 { Du greifst den Sc3 noch einmal an. [%cal Gd5c3,Gb4c3] [%hint Bring den Springer ins Zentrum.] }
+*

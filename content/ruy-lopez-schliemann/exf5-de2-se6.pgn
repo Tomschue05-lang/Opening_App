@@ -1,0 +1,23 @@
+[Event "Schliemann: 5.De2 De7: Opfer 8.Se6"]
+[Result "*"]
+
+1. e4 { Weiß nimmt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Antworte symmetrisch.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern.] }
+3. Bb5 { Weiß greift den Wächter von e5 an. [%cal Rb5c6] }
+3... f5 { Du schlägst sofort gegen e4 zu. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+4. exf5 { Weiß nimmt an. [%cal Rf3e5] }
+4... e4 { Du jagst den Springer. [%cal Ge4f3] [%hint Stoß vor.] }
+( 4... d6? { Du bekommst zu wenig für den Bauern. [%cal Ge5e4] } )
+5. Qe2 { Weiß fesselt den Bauern e4. [%cal Re2e4] }
+5... Qe7 { Du löst die Fesselung. [%cal Ge7e4] [%hint Deck e4.] }
+6. Bxc6 { Weiß tauscht. [%cal Rc6d7] }
+6... dxc6 { Der Läufer c8 greift jetzt f5 an. [%cal Gc8f5] [%hint Nimm mit dem d-Bauern.] }
+7. Nd4 { Der Springer deckt f5. [%cal Rd4f5] }
+7... Qe5 { Du greifst d4 und f5 an. [%cal Ge5d4,Ge5f5] [%hint Greif den Springer an.] }
+8. Ne6 { Weiß gibt den Springer für Zeit. [%cal Re6f8] }
+8... Bxe6 { Du nimmst ihn. [%cal Ge6f5] [%hint Nimm mit dem Läufer.] }
+9. fxe6 { Der Bauer e6 ist bald schwach. [%cal Re6e7] }
+9... Bd6 { Du entwickelst dich, e6 fällt später. [%cal Ge5e6,Gd6h2] [%hint Entwickle dich.] }
+*

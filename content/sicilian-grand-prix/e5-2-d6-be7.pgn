@@ -1,0 +1,17 @@
+[Event "Grand Prix: 2...e5 3.Sf3 d6 4.Lc4 Le7 5.d3 Sf6 6.0-0 0-0"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nc3 { Du kontrollierst d5 und bereitest f4 vor. [%cal Gc3d5] [%hint Entwickle erst den Damenspringer.] }
+2... e5 { Schwarz schließt die Mitte und schwächt d5. [%cal Re5f4] }
+3. Nf3 { Du verschiebst f4 und entwickelst dich. [%cal Gf3e5] [%hint Entwickle dich zuerst.] }
+3... d6 { Schwarz deckt e5. [%cal Rd6e5] }
+4. Bc4 { Du zielst auf f7. [%cal Gc4f7] [%hint Ziel auf f7.] }
+4... Be7 { Schwarz deckt g5. [%cal Re7g5] }
+5. d3 { Du festigst e4. [%cal Gd3e4] [%hint Festige die Mitte.] }
+5... Nf6 { Schwarz will rochieren. [%cal Rf6e4] }
+6. O-O { Du rochierst. [%cal Gf1f4] [%hint Rochiere.] }
+6... O-O { Schwarz rochiert. [%cal Rb8c6] }
+7. Nd5 { Dein Springer besetzt das Loch auf d5. [%cal Gd5e7] [%hint Besetz das starke Feld.] }
+*

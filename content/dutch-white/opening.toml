@@ -39,9 +39,9 @@ group = "sf6"
 title = "4...g6 5.h4 mit c4 und c5"
 intro = "Schwarz spielt ...g6, du stürmst mit h4 und c4 vor."
 [variations.summary]
-why = "Du gewinnst einen Bauern auf f4 und machst mit c5 Raum."
+why = "Du gewinnst einen Bauern auf f4 und mit c5 Raum am Damenflügel."
 my_ideas = ["Sc3 greift den Bauern d5 an [%cal Gb1c3]", "g3 und Lg2 decken f4 und zielen auf d5 [%cal Gg2g3]", "Sf3 bringt den Königsspringer ins Spiel [%cal Gg1f3]"]
-opponent_ideas = ["...Lh6 greift den Bauern f4 an [%cal Rf8h6]", "...0-0 bringt den Turm auf die e-Linie [%cal Re8g8]"]
+opponent_ideas = ["...Lh6 greift den Bauern f4 an [%cal Rf8h6]", "...Lg7 und ...0-0 bringen den König weg [%cal Rf8g7,Re8g8]"]
 continuation = "8...h5 9.Le2 Lh6 10.g3: Du hast einen Bauern mehr und stehst besser."
 
 [[variations]]
@@ -53,7 +53,7 @@ intro = "Mit c4 öffnest du die Diagonale zum schwarzen König."
 quiz = "Welchen Bauern greift deine Dame an? [%cal Gb3b7]"
 [variations.summary]
 why = "Dame und Läufer hindern Schwarz an der kurzen Rochade."
-my_ideas = ["Sge2 entwickelt, dann rochierst du [%cal Gg1e2]", "d5 engt Schwarz im Zentrum ein [%cal Gd4d5]", "Der Lc4 hält den König in der Mitte [%csl Yg8]"]
+my_ideas = ["Sge2 entwickelt, dann rochierst du [%cal Gg1e2]", "Lg8 droht, den Bauern h7 zu gewinnen [%cal Gc4g8]", "Der Lc4 hält den König in der Mitte [%csl Yg8]"]
 opponent_ideas = ["...Sb6 greift deinen Läufer an [%cal Rd7b6]", "...Ld6 stellt den Läufer aktiver [%cal Re7d6]"]
 continuation = "8...Ld6 9.Sb5 De7: Du stehst klar besser."
 
@@ -64,7 +64,7 @@ group = "h6"
 title = "2...h6 3.Lh4 g5 4.Lg3 Sf6"
 intro = "Schwarz treibt deinen Läufer mit Bauern weg und wird dabei luftig."
 [variations.summary]
-why = "Mit h4 greifst du die Kette an, und der schwarze König bleibt in der Mitte."
+why = "Die vorgerückten schwarzen Bauern lassen Löcher, die dein Springer über f4 nutzt."
 my_ideas = ["Sge2 und Sf4 besetzen ein starkes Feld [%cal Gg1e2]", "Dd2 und lange Rochade folgen [%cal Gd1d2]", "Der Lc4 verhindert die kurze Rochade [%csl Yg8]"]
 opponent_ideas = ["...Sh5 greift deinen Lg3 an [%cal Rf6h5]", "...e6 sperrt die Diagonale zum König [%cal Re7e6]"]
 continuation = "8...e6 9.Sge2 0-0 10.Sf4: Du stehst etwas besser."
@@ -127,6 +127,6 @@ title = "2...d6 3.e3 g6 4.Lc4"
 intro = "Schwarz spielt zurückhaltend, du entwickelst mit Lc4 und Sh3."
 [variations.summary]
 why = "Du drückst auf den Königsflügel, die Stellung bleibt fast im Gleichgewicht."
-my_ideas = ["c4 greift den Bauern d5 an [%cal Gc2c4]", "h4 nagt am Bauern g5 [%cal Gh2h4]", "Sc3 bringt den Damenspringer ins Spiel [%cal Gb1c3]"]
+my_ideas = ["c4 greift den Bauern d5 an [%cal Gc2c4]", "Le5 fordert den Lg7 heraus [%cal Gg3e5]", "Dh5+ stört den schwarzen König [%cal Gd1h5]"]
 opponent_ideas = ["...c5 attackiert d4 [%cal Rc7c5]", "...Sf6 entwickelt den Springer [%cal Rg8f6]"]
 continuation = "8...c5 9.c4 dxc4 10.Dh5+: Die Stellung ist ausgeglichen."

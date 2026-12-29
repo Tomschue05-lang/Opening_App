@@ -1,0 +1,20 @@
+[Event "Caro-Kann Panov Attack: 4...dxc4 5.Lxc4 e5"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Nimm die zweite Hälfte der Mitte.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. exd5 { Du tauschst, um gleich mit c4 anzugreifen. [%cal Gd5c6] [%hint Tausch in der Mitte.] }
+3... cxd5 { Schwarz nimmt zurück, c6 ist wieder frei. [%cal Rb8c6] }
+4. c4 { Das ist der Panow-Angriff: Du greifst d5 sofort an. [%cal Gc4d5] [%hint Greif d5 mit einem Bauern an.] }
+4... dxc4 { Schwarz gibt die Mitte auf. [%cal Rc4d3] }
+5. Bxc4 { Du nimmst und zielst auf f7. [%cal Gc4f7] [%hint Nimm auf c4.] }
+5... e5 { Schwarz schlägt zurück, aber f7 ist schwach. [%cal Re5d4] }
+6. Nf3 { Du entwickelst dich, statt Bauern zu zählen. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+( 6. dxe5? { Dann tauscht Schwarz die Damen und du verlierst die Rochade. [%cal Rd8d1] } )
+6... exd4 { Schwarz nimmt einen Bauern. [%cal Rd4d3] }
+7. O-O { Du rochierst, die e-Linie gehört gleich dir. [%cal Gf1e1] [%hint Rochiere kurz.] }
+7... Nc6 { Schwarz deckt d4, nicht f7. [%cal Rc6d4] }
+8. Ng5 { Springer und Läufer greifen f7 an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 ein zweites Mal an.] }
+*

@@ -1,0 +1,23 @@
+[Event "Chigorin Defense: 4.Sf3 e5 5.e3 exd4 6.exd4 Lg4 7.Le2"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. cxd5 { Weiß löst die Spannung. [%cal Rd5c6] }
+3... Qxd5 { Deine Dame greift d4 an, Sc3 geht erst nach e3. [%cal Gd5d4,Gc6d4] [%hint Nimm mit der Dame.] }
+4. Nf3 { Weiß deckt d4 mit dem Springer. [%cal Rf3d4] }
+4... e5 { Du greifst d4 noch einmal an. [%cal Ge5d4] [%hint Stoß in der Mitte vor.] }
+( 4... Bg4? { Sc3 greift die Dame an, d5 jagt danach den Springer. [%cal Rb1c3,Rd4d5] } )
+5. e3 { Weiß deckt d4 mit dem Bauern. [%cal Re3d4] }
+5... exd4 { Du tauschst. [%cal Gd4e3] [%hint Tausch auf d4.] }
+6. exd4 { Weiß hat einen Einzelbauern. [%cal Rb1c3] }
+6... Bg4 { Du fesselst den Verteidiger von d4. [%cal Gg4f3,Gc6d4] [%hint Fessle den Springer f3.] }
+7. Be2 { Weiß löst die Fesselung. [%cal Re2f3] }
+7... Bxf3 { Du tauschst den Verteidiger. [%cal Gf3g2] [%hint Tausch auf f3.] }
+8. Bxf3 { Weiß greift die Dame an. [%cal Rf3d5] }
+8... Bb4+ { Du gibst zuerst Schach. [%cal Gb4e1] [%hint Gib ein Zwischenschach.] }
+9. Nc3 { Weiß stellt den Springer dazwischen. [%cal Rc3d5] }
+9... Qc4 { Die Dame verhindert die weiße Rochade. [%cal Gc4f1,Gc4d4] [%hint Stell die Dame auf die Diagonale nach f1.] }
+*

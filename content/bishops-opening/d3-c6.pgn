@@ -1,11 +1,25 @@
 [Event "Läuferspiel: Läuferspiel: ruhig mit d3 gegen ...c6/...d5"]
 [Result "*"]
 
-1. e4 { Der Königsbauer zwei Felder. [%hint Besetze das Zentrum mit dem e-Bauern.] } 1... e5
-2. Bc4 { Läufer auf die Diagonale gegen f7. [%hint Der Läufer zielt auf einen Bauern.] } 2... Nf6
-3. d3 { Deckt e4 und öffnet den Damenläufer. [%hint Stütze das Zentrum solide.] } 3... c6
-4. Nf3 { Entwickeln mit Druck auf e5. [%hint Der Königsspringer kommt ins Spiel.] } 4... d5
-5. Bb3 { Der Läufer weicht aus und bleibt auf der Diagonale. [%hint Weich mit dem Läufer aus.] } 5... Bd6
-6. O-O { Rochiere. [%hint Bring den König in Sicherheit.] } 6... O-O
-7. Nc3 { Entwickle den Damenspringer. [%hint Entwickle den Damenspringer mit Druck.] } 7... Nbd7
-8. Re1 { Turm stützt e4. [%hint Aktiviere den Turm.] } 8... Re8 *
+1. e4 { Du besetzt die Mitte und öffnest Läufer und Dame den Weg. [%hint Welcher Bauer macht zwei Figuren auf einmal frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen. Dieser Bauer wird später dein Ziel. }
+2. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Dein f-Bauer bleibt frei. [%cal Gc4f7,Gc4d5] [%csl Yf7] [%hint Welches schwarze Feld deckt nur der König?] }
+2... Nf6 { Schwarz greift e4 an, denn dein Läufer lässt e5 in Ruhe. [%cal Rf6e4] }
+3. d3 { Erst e4 sichern, dann in Ruhe rochieren. Nebenbei kommt der Lc1 frei. [%cal Gd3e4] [%hint e4 hängt. Wie deckst du ihn und öffnest zugleich einen Läufer?] }
+( 3. f4?! { Zu früh: 3...Sxe4 nimmt den Bauern. Erst e4 sichern, dann darf der f-Bauer laufen. [%cal Rf6e4] } )
+3... c6 { Schwarz bereitet ...d5 vor. So will er deinen Läufer jagen. [%cal Rd7d5] [%csl Rd5] }
+4. Nf3 { Du entwickelst mit Angriff auf e5 und machst die Rochade möglich. [%cal Gf3e5] [%hint Welche Figur fehlt vor der Rochade und greift dabei e5 an?] }
+4... d5 { Jetzt kommt der Gegenstoß mit Tempo auf den Läufer. [%cal Rd5c4] }
+5. Bb3 { Von b3 aus drückt der Läufer auf d5, dahinter liegt f7. [%cal Gb3d5] [%hint Wie weichst du aus und bleibst auf der Diagonale?] }
+5... Bd6 { Schwarz deckt e5. Der Läufer steht aber seiner Dame vor d5 im Weg. [%cal Rd6e5] }
+6. O-O { Erst den König sichern, bevor das Zentrum aufgeht. [%hint Was fehlt noch, bevor du die Mitte öffnest?] }
+6... O-O { Schwarz hat ein breites Zentrum. Du greifst es mit Figuren an. }
+7. Nc3 { Der Springer nimmt d5 als zweiter Angreifer ins Visier. [%cal Gc3d5,Gb3d5] [%hint Welche Figur verstärkt den Druck auf d5?] }
+7... Nbd7 { Schwarz entwickelt, lässt d5 aber nur zweimal gedeckt. }
+8. exd5 { Drei Angreifer gegen zwei Verteidiger: Du gewinnst einen Bauern. [%cal Gb3d5,Gc3d5] [%hint Zähle: Wer greift d5 an, wer deckt ihn?] }
+( 8. Re1? { Deckt e4, verpasst aber den Gewinn: d5 ist jetzt zu schwach gedeckt. [%cal Gc3d5] } )
+8... Nxd5 { Schwarz nimmt mit dem Springer zurück. }
+9. Nxd5 { Der Tausch nimmt d5 den nächsten Verteidiger. [%cal Gb3d5] [%hint Welchen Verteidiger von d5 tauschst du weg?] }
+9... cxd5 { Der Bauer steht nun allein da, die Dame kommt nicht durch den Ld6. }
+10. Bxd5 { Ein Bauer mehr, und dein Läufer schaut nach f7 und b7. [%cal Gd5f7,Gd5b7] [%hint Wer holt den ungedeckten Bauern?] }
+*

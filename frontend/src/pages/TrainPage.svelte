@@ -450,26 +450,49 @@
     untrack(() => (view = watch ? 0 : null)); // neuer Zug oder neue Runde: zurück zur aktuellen Stellung
   });
   const watchMove = $derived(watch && variation && view ? variation.moves[view - 1] : undefined);
-  const watchShapes = $derived<Shape[]>(
-    watchMove
-      ? [
-          ...watchMove.marks.map((s) => ({ orig: s, color: KIND_COLOR.mark })),
-          ...watchMove.arrows.map(([a, b, k]) => ({ orig: a, dest: b, color: KIND_COLOR[k] })),
-        ]
-      : [],
-  );
+  // „Warum nicht …?“: erklärte andere Züge beider Seiten; ein Klick zeigt sie samt Pfeilen, → spielt ihre Folge durch
+  const watchAlts = $derived(watchMove?.alternatives.filter((a) => a.comment) ?? []);
+  let altUci = $state<string | null>(null);
+  let altStep = $state(0); // gezeigte Züge der Folge nach der Alternative
+  const watchAlt = $derived(watchAlts.find((a) => a.uci === altUci));
+  const watchShapes = $derived.by<Shape[]>(() => {
+    if (watchAlt && altStep) return []; // Pfeile gelten nur für die Stellung direkt nach dem Zug
+    const m = watchAlt ?? watchMove;
+    return [
+      ...(m?.marks ?? []).map((s) => ({ orig: s, color: KIND_COLOR.mark })),
+      ...(m?.arrows ?? []).map(([a, b, k]) => ({ orig: a, dest: b, color: KIND_COLOR[k] })),
+    ];
+  });
+  function pickAlt(uci: string) {
+    altUci = uci === altUci ? null : uci;
+    altStep = 0;
+  }
+  /** Züge bis zur gezeigten Stellung, mit der gewählten Alternative statt des letzten Zugs */
+  const shownSans = $derived.by(() => {
+    const sans = list.slice(0, view ?? plies).map((p) => p.san);
+    return watchAlt ? [...sans.slice(0, -1), watchAlt.san, ...(watchAlt.line ?? []).slice(0, altStep)] : sans;
+  });
   const viewPos = $derived.by(() => {
     if (!trainer || view === null || mode !== 'train') return null;
     const g = new Chess();
     let last = null;
-    for (let i = 0; i < view; i++) last = g.move(list[i].san);
+    for (const san of shownSans) last = g.move(san);
     return { fen: g.fen(), turn: g.turn(), check: g.isCheck(), lastMove: last ? ([last.from, last.to] as [Key, Key]) : undefined };
   });
   const navLen = $derived(mode === 'analysis' && ana ? ana.hist.length : plies);
   const navCur = $derived(mode === 'analysis' && ana ? ana.cur : (view ?? plies));
   function go(k: number) {
     if (mode === 'analysis' && ana) return ana.goto(k);
+    if (watchAlt && view !== null) {
+      const s = altStep + k - view;
+      if (Math.abs(k - view) === 1 && s >= 0 && s <= (watchAlt.line?.length ?? 0)) {
+        altStep = s;
+        return;
+      }
+      if (k === view - 1) k = view; // zurück aus der Alternative: erst wieder der Zug der Linie
+    }
     const n = Math.max(0, Math.min(plies, k));
+    altUci = null;
     view = n === plies && !watch ? null : n;
   }
 
@@ -578,10 +601,19 @@
           lead: concise(variation.intro).lead || 'Mit → geht es Zug für Zug weiter.',
         };
       const own = p.color === trainer.side;
+      const no = `${Math.floor((view - 1) / 2) + 1}${p.color === 'w' ? '.' : '...'}`;
+      if (watchAlt)
+        return {
+          kind: (watchAlt.verdict === 'bad' ? 'bad' : 'info') as 'bad' | 'info',
+          title: `Warum nicht ${no} ${de(watchAlt.san)}?`,
+          lead: watchAlt.comment,
+          rest: '',
+        };
       return {
         kind: (own ? 'good' : 'info') as 'good' | 'info',
-        title: `${Math.floor((view - 1) / 2) + 1}${p.color === 'w' ? '.' : '...'} ${de(p.san)}`,
-        ...concise(watchMove?.comment),
+        title: `${no} ${de(p.san)}`,
+        lead: watchMove?.comment ?? '', // Ansehen zeigt die ganze Begründung, nicht nur den ersten Satz
+        rest: '',
       };
     }
     if (view !== null) {
@@ -770,7 +802,7 @@
     trainer && board
       ? chatContext({
           fen: board.fen,
-          moves: mode === 'analysis' && ana ? ana.hist.slice(0, ana.cur) : list.slice(0, view ?? plies).map((p) => p.san),
+          moves: mode === 'analysis' && ana ? ana.hist.slice(0, ana.cur) : shownSans,
           side: trainer.side,
           mode: mode === 'analysis' ? 'analysis' : watch ? 'watch' : 'train',
           phase: trainer.phase === 'play' ? 'play' : 'done',
@@ -801,7 +833,7 @@
   </section>
 {:else if trainer && board}
   <div class="fit">
-    <div class="wrap">
+    <div class="wrap" class:watching={watch}>
       <!-- links: worum es geht -->
       <aside class="side left">
         {#snippet sub()}
@@ -912,6 +944,21 @@
 
         {#if watch}
           <div class="ctrl under">
+            {#if watchAlts.length}
+              <span class="mute" id="alts-label">Warum nicht</span>
+              <div class="alts" role="group" aria-labelledby="alts-label">
+                {#each watchAlts as a (a.uci)}
+                  <button class="sm" aria-pressed={a.uci === altUci} onclick={() => pickAlt(a.uci)}>
+                    {watchMove?.color === 'b' ? '...' : ''}{de(a.san)}?
+                  </button>
+                {/each}
+                {#if watchAlt?.line?.length}
+                  <button class="sm pri" disabled={altStep === watchAlt.line.length} onclick={() => view !== null && go(view + 1)}>
+                    {altStep ? `${altStep} / ${watchAlt.line.length}` : 'Durchspielen'} →
+                  </button>
+                {/if}
+              </div>
+            {/if}
             {#if view === plies}
               {#if learn}<button class="sm pri" onclick={next}>Jetzt üben</button>{:else}<a
                   class="btn sm pri"
@@ -1222,6 +1269,27 @@
     gap: var(--s-2);
     height: var(--ctl-m);
     margin-top: var(--s-3);
+  }
+  /* Ansehen: Platz für die ganze Begründung; das Brett wird um dieselbe Höhe kleiner */
+  .wrap.watching {
+    --coach-h: 4.5rem;
+    --coach-lines: 3;
+  }
+  .watching .ctrl.under {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: var(--ctl-m);
+  }
+  .alts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1h);
+    margin-right: var(--s-4);
+  }
+  @media (min-width: 1024px) {
+    .wrap.watching {
+      --chrome: 8rem;
+    }
   }
   /* Fortschrittspunkte: ein Punkt je eigenem Zug */
   .dots {

@@ -1,0 +1,18 @@
+[Event "Two Knights: 3...d4 4.Se2 e5 5.Sxe5 De7 6.Sf3 Dxe4"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. Nf3 { Du entwickelst dich zuerst, d4 kann warten. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nc3 { Zweispringer-Angriff: Du deckst e4 und schaust auf d5. [%cal Gc3e4,Gc3d5] [%hint Deck e4 mit dem Springer.] }
+3... d4 { Schwarz jagt den Springer. [%cal Rd4c3] }
+4. Ne2 { Der Springer greift d4 an. [%cal Ge2d4,Gf3d4] [%hint Greif d4 an.] }
+4... e5 { Schwarz deckt d4, aber e5 ist ungedeckt. [%cal Re5d4] }
+5. Nxe5 { Du nimmst den Bauern. [%cal Ge5f7] [%hint Schau, wer e5 deckt.] }
+( 5. d3? { Verpass den Bauern nicht: e5 ist ungedeckt. [%cal Gf3e5] } )
+5... Qe7 { Schwarz greift den Springer an. [%cal Re7e5] }
+6. Nf3 { Du ziehst zurück und greifst d4 an. [%cal Gf3d4] [%hint Rette den Springer.] }
+6... Qxe4 { Schwarz holt den Bauern, die Dame steht offen. [%cal Re4c2] }
+7. d3 { Du jagst die Dame, danach fällt d4. [%cal Gd3e4,Gf3d4] [%hint Jag die Dame.] }
+*

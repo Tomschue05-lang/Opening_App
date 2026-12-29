@@ -1,0 +1,21 @@
+[Event "Grob Opening: 2...Lxg4 3.c4 Sc6 4.cxd5 Sb4"]
+[Result "*"]
+
+1. g4 { Der Grob: frech und riskant. Du machst g2 für den Läufer frei. [%cal Gf1g2] [%hint Rück den g-Bauern zwei Felder vor.] }
+1... d5 { Schwarz nimmt die Mitte und greift g4 an. [%cal Rc8g4] }
+2. Bg2 { Du lässt g4 hängen und zielst auf d5 und b7. [%cal Gg2d5,Gg2b7] [%hint Stell den Läufer auf die lange Diagonale.] }
+2... Bxg4 { Schwarz nimmt den Köder, jetzt fehlt die Deckung von b7. [%cal Rg4e2] }
+3. c4 { Die Idee des Grob: Du öffnest die lange Diagonale. [%cal Gc4d5,Gg2b7] [%hint Greif d5 mit dem c-Bauern an.] }
+( 3. h3? { Der Läufer weicht aus, und du hast nur einen Bauern verloren. c4 bringt Gegenspiel. [%cal Rg4h5] } )
+3... Nc6 { Schwarz lässt d5 schlagen. [%cal Rc6d4] }
+4. cxd5 { Du nimmst und jagst den Springer. [%cal Gd5c6] [%hint Nimm auf d5.] }
+4... Nb4 { Der Springer steht hier ungedeckt. [%cal Rb4d5] }
+5. Qa4+ { Du greifst König, Springer und Läufer an. [%cal Ga4e8,Ga4b4] [%hint Gib Schach mit der Dame.] }
+( 5. Qb3? { Greift b4 an, aber Da4+ greift zusätzlich König und Läufer an. [%cal Rb4d5] } )
+5... c6 { Schwarz blockt, aber b4 hängt weiter. [%cal Rb4c2] }
+6. dxc6 { Du öffnest noch mehr Linien. [%cal Gc6b7] [%hint Nimm auf c6.] }
+6... bxc6 { Schwarz nimmt zurück. [%cal Re7e5] }
+7. Qxb4 { Du nimmst den Springer. [%cal Gb4b7] [%hint Nimm den Springer.] }
+7... e5 { Schwarz greift die Dame mit dem Läufer f8 an. [%cal Rf8b4] }
+8. Qxg4 { Du nimmst auch noch den Läufer. [%cal Gg4g7] [%hint Nimm den Läufer.] }
+*

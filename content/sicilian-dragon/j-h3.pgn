@@ -1,0 +1,30 @@
+[Event "Sicilian Defense, Dragon Variation: 7.h3 0-0 8.Lc4 Sxe4!: die Gabel"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... d6 { Du nimmst Weiß das Feld e5. [%cal Gd6e5] [%hint Kontrolliere e5 mit einem Bauern.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc5d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... g6 { Der Drache: Dein Läufer kommt auf die lange Diagonale. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+6. Be3 { Weiß bereitet Dd2 und die lange Rochade vor. [%cal Rd1d2] }
+6... Bg7 { Der Läufer drückt auf d4 und schaut bis b2. [%cal Gg7d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+( 6... Ng4? { 7.Lb5+ gewinnt Material: Der Sg4 hängt, sobald du blockst. Spiel erst 6...Lg7. [%cal Rf1b5,Rd1g4] } )
+7. h3 { Weiß verhindert ...Sg4, verliert aber Zeit. [%cal Rh3g4] }
+7... O-O { Du bringst den König in Sicherheit. [%hint Bring den König in Sicherheit.] }
+8. Bc4 { Jetzt klappt ein bekannter Trick. [%cal Rc4f7] }
+8... Nxe4 { Du opferst kurz einen Springer und gabelst danach. [%cal Gd6d5] [%hint Schlag auf e4, der Bauer d5 folgt.] }
+9. Nxe4 { Weiß nimmt. [%cal Re4d6] }
+9... d5 { Die Gabel trifft Läufer und Springer. [%cal Gd5c4,Gd5e4] [%hint Gabel mit dem Bauern.] }
+10. Bd3 { Weiß will den Läufer retten. [%cal Rd3e4] }
+10... dxe4 { Die Figur ist zurück. [%cal Ge4d3] [%hint Nimm den Springer.] }
+11. Bxe4 { Der Läufer nimmt und steht im Weg deines f-Bauern. [%cal Re4b7] }
+11... f5 { Du jagst den Läufer, danach hängt der Sd4. [%cal Gf5e4] [%hint Vertreib den Läufer mit dem f-Bauern.] }
+( 11... Bxd4?! { 12.Dxd4 Dxd4 13.Lxd4 gibt Weiß das Läuferpaar. Spiel 11...f5. [%cal Rd1d4] } )
+12. Bf3 { Der Läufer weicht aus. [%cal Rf3b7] }
+12... e5 { Du greifst den Sd4 an und drohst ...e4 mit der nächsten Gabel. [%cal Ge5d4,Ge5e4] [%hint Stoß den zweiten Bauern vor.] }
+*

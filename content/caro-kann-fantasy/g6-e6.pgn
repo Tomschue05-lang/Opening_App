@@ -1,0 +1,21 @@
+[Event "Fantasy: 3...g6 4.Sc3 Lg7 5.Le3 e6 6.Dd2 Se7 7.0-0-0 0-0 8.h4 c5"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. f3 { Fantasy: Du deckst e4 mit einem Bauern. [%cal Gf3e4] [%hint Deck e4 mit einem Bauern.] }
+3... g6 { Schwarz will den Läufer nach g7 stellen. [%cal Rf8g7] }
+4. Nc3 { Du deckst e4. [%cal Gc3e4] [%hint Entwickle den Damenspringer.] }
+4... Bg7 { Der Läufer greift d4 an. [%cal Rg7d4] }
+5. Be3 { Du deckst d4. [%cal Ge3d4] [%hint Deck d4.] }
+5... e6 { Schwarz stützt d5. [%cal Rg8e7] }
+6. Qd2 { Du bereitest Lh6 und 0-0-0 vor. [%cal Ge3h6,Ge1c1] [%hint Stell die Batterie auf.] }
+6... Ne7 { Schwarz will rochieren. [%cal Re8g8] }
+7. O-O-O { Du rochierst auf die andere Seite. [%cal Gh2h4] [%hint Rochiere lang.] }
+7... O-O { Schwarz rochiert in deinen Angriff. [%cal Rc6c5] }
+8. h4 { Der Bauernsturm beginnt. [%cal Gh4h5,Ge3h6] [%hint Greif am Königsflügel an.] }
+8... c5 { Schwarz greift d4 an. [%cal Rc5d4] }
+9. dxc5 { Du bleibst schneller. [%cal Ge3h6] [%hint Nimm auf c5.] }
+*

@@ -1,0 +1,21 @@
+[Event "Grob Opening: 2...Lxg4 3.c4 c6 4.Db3 Dc7 5.cxd5 cxd5 6.Sc3 Sc6"]
+[Result "*"]
+
+1. g4 { Der Grob: frech und riskant. Du machst g2 für den Läufer frei. [%cal Gf1g2] [%hint Rück den g-Bauern zwei Felder vor.] }
+1... d5 { Schwarz nimmt die Mitte und greift g4 an. [%cal Rc8g4] }
+2. Bg2 { Du lässt g4 hängen und zielst auf d5 und b7. [%cal Gg2d5,Gg2b7] [%hint Stell den Läufer auf die lange Diagonale.] }
+2... Bxg4 { Schwarz nimmt den Köder, jetzt fehlt die Deckung von b7. [%cal Rg4e2] }
+3. c4 { Die Idee des Grob: Du öffnest die lange Diagonale. [%cal Gc4d5,Gg2b7] [%hint Greif d5 mit dem c-Bauern an.] }
+( 3. h3? { Der Läufer weicht aus, und du hast nur einen Bauern verloren. c4 bringt Gegenspiel. [%cal Rg4h5] } )
+3... c6 { Schwarz stützt d5. [%cal Rc6d5] }
+4. Qb3 { Du greifst b7 und d5 zugleich an. [%cal Gb3b7,Gb3d5] [%hint Greif mit der Dame zwei Bauern an.] }
+4... Qc7 { Schwarz deckt b7. [%cal Rc7b7] }
+5. cxd5 { Du öffnest die Diagonale für den Läufer. [%cal Gd5c6] [%hint Tausch auf d5.] }
+( 5. Qxb7? { Dann nimmt die Dame c7 deine Dame. Öffne erst mit cxd5. [%cal Rc7b7] } )
+5... cxd5 { Schwarz nimmt zurück. [%cal Rb8c6] }
+6. Nc3 { Du greifst d5 ein drittes Mal an. [%cal Gc3d5] [%hint Greif d5 mit dem Springer an.] }
+6... Nc6 { Schwarz droht ...Sd4. [%cal Rc6d4] }
+7. Nxd5 { Du holst den Bauern mit Angriff auf die Dame zurück. [%cal Gd5c7] [%hint Nimm auf d5.] }
+7... Qd7 { Die Dame weicht aus. [%cal Rc6d4] }
+8. Ne3 { Der Springer greift g4 an, das Material ist gleich. [%cal Ge3g4] [%hint Zieh den Springer mit Angriff.] }
+*

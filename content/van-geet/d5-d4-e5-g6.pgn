@@ -1,0 +1,21 @@
+[Event "Van Geet Opening: 2...d4 3.Sce2 e5 4.Sg3 g6"]
+[Result "*"]
+
+1. Nc3 { Der Van Geet: Du entwickelst zuerst den Springer und lässt deinen Plan offen. [%cal Gc3d5,Gc3e4] [%hint Entwickle den Damenspringer.] }
+1... d5 { Schwarz besetzt die Mitte. [%cal Rd5d4] }
+2. e4 { Du greifst d5 sofort an. [%cal Ge4d5] [%hint Greif d5 mit dem e-Bauern an.] }
+2... d4 { Schwarz jagt deinen Springer. [%cal Rd4c3] }
+3. Nce2 { Der Springer weicht aus und will nach g3. [%cal Ge2g3] [%hint Zieh den Springer nach e2.] }
+( 3. Nd5? { Der Springer steht dort allein, ...e5 und ...c6 fangen ihn. [%cal Re7e5] } )
+( 3. Nb5? { Mit ...a6 oder ...c6 muss der Springer weiter an den Rand. [%cal Rc7c6] } )
+3... e5 { Schwarz stützt d4 und nimmt Raum. [%cal Re5d4] }
+4. Ng3 { Von g3 schaut der Springer nach f5 und h5. [%cal Gg3f5,Gf1c4] [%hint Zieh den Springer an den Königsflügel.] }
+4... g6 { Schwarz nimmt dir die Felder f5 und h5. [%cal Rg6f5] }
+5. Bc4 { Dein Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer in Richtung f7.] }
+5... Bg7 { Schwarz stützt e5. [%cal Rg7e5] }
+6. d3 { Du deckst e4. [%cal Gd3e4] [%hint Deck e4 mit dem d-Bauern.] }
+6... Ne7 { Schwarz will ...f5 spielen können. [%cal Rf7f5] }
+7. Nf3 { Du machst die Rochade frei. [%cal Ge1g1] [%hint Entwickle den Königsspringer.] }
+7... O-O { Schwarz rochiert. [%cal Rf7f5] }
+8. O-O { Jetzt greifst du mit c3 die Kette an. [%cal Gc2c3] [%hint Rochiere kurz.] }
+*

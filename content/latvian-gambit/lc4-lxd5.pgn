@@ -1,0 +1,32 @@
+[Event "Latvian Gambit: 3.Lc4 fxe4 4.Sxe5 Dg5 5.Sf7 Dxg2 6.Tf1 d5 7.Lxd5?: Matt"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... f5 { Das Lettische Gambit: Statt e5 zu decken, greifst du sofort e4 an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+3. Bc4 { Der Läufer zielt auf g8 und f7. [%cal Rc4g8] }
+3... fxe4 { Du nimmst e4 mit Angriff auf den Springer. [%cal Ge4f3] [%hint Nimm e4 mit Angriff.] }
+( 3... Nf6? { 4.Sxe5 nimmt den Bauern, und Sf7 droht. [%cal Rf3e5] } )
+4. Nxe5 { Weiß droht Dh5+ und Sf7. [%cal Rd1h5,Re5f7] }
+4... Qg5 { Doppelangriff auf den Springer und g2. [%cal Gg5e5,Gg5g2] [%hint Greif zwei Ziele mit der Dame an.] }
+( 4... Nf6? { 5.Sf7 greift Dame und Turm an. [%cal Re5f7] } )
+( 4... Nh6? { 5.Dh5+ g6 6.Sxg6 gewinnt Material. [%cal Rd1h5] } )
+5. Nf7 { Der Springer greift Dame und Turm an. [%cal Rf7g5,Rf7h8] }
+5... Qxg2 { Gegenangriff: Du greifst den Turm h1 an. [%cal Gg2h1] [%hint Rette die Dame mit Angriff.] }
+6. Rf1 { Weiß rettet den Turm. [%cal Rh1f1] }
+6... d5 { Du greifst den Läufer an und öffnest dem Lc8 den Weg. [%cal Gd5c4,Gc8g4] [%hint Öffne dem Lc8 den Weg mit Angriff.] }
+( 6... Bc5? { 7.Dh5 droht ein Abzugsschach mit dem Springer. [%cal Rd1h5] } )
+7. Bxd5 { Drei von vier nehmen hier. Stärker war 7.Sxh8. [%cal Rc4d5] }
+7... Bg4 { Du greifst die Dame an, der weiße König wird eng. [%cal Gg4d1] [%hint Greif die Dame mit dem Läufer an.] }
+( 7... Bh3? { 8.De2 hält die weiße Stellung zusammen. [%cal Rd1e2] } )
+( 7... c6? { 8.Sxh8 nimmt den Turm, dein Zug war zu langsam. [%cal Rf7h8] } )
+8. f3 { Weiß greift den Läufer an. [%cal Rf3g4] }
+8... Be7 { Der stille Zug: ...Lh4+ droht. [%cal Ge7h4] [%hint Bring den zweiten Läufer zum König.] }
+( 8... exf3? { 9.Lxf3 greift die Dame an und deckt alles. [%cal Rd5f3] } )
+( 8... Bxf3? { 9.Txf3 gibt den Turm zurück und stoppt den Angriff. [%cal Rf1f3] } )
+9. fxg4 { Weiß nimmt den Läufer und wird matt. [%cal Rf3g4] }
+9... Bh4+ { Schach auf der offenen Diagonale. [%cal Gh4e1] [%hint Gib mit dem Läufer Schach.] }
+10. Rf2 { Der einzige Zug. [%cal Rf1f2] }
+10... Qxf2# { Matt: Der Lh4 deckt die Dame. [%cal Gg2f2,Gh4f2] [%hint Setz auf f2 matt.] }
+*

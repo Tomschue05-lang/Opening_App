@@ -33,7 +33,7 @@ intro = "Du schließt das Zentrum und bekommst Raum am Königsflügel."
 quiz = "Welcher Bauer stürmt zuerst gegen den König? [%cal Gg2g4]"
 [variations.summary]
 why = "Nach d5 kannst du in Ruhe mit g4 und h4 stürmen."
-my_ideas = ["g4 und h4 rücken gegen den König vor [%cal Gg2g4]", "Sge2 und Sg3 bringen den Springer ins Spiel [%cal Gg1e2]", "Lange Rochade, dann verbinden sich die Türme [%cal Ge1c1]"]
+my_ideas = ["g4 und h4 rücken gegen den König vor [%cal Gg2g4]", "Sge2 und Sg3 bringen den Springer ins Spiel [%cal Gg1e2]", "Lange Rochade bringt den König in Sicherheit [%cal Ge1c1]"]
 opponent_ideas = ["...cxd5 öffnet die c-Linie [%cal Rc6d5]", "...Sa6 strebt nach c5 [%cal Rb8a6]"]
 continuation = "8...cxd5 9.cxd5 Sa6 10.g4: Du stehst etwas besser."
 
@@ -107,6 +107,6 @@ title = "6...c5 7.Sge2 Sc6 8.Dd2"
 intro = "Schwarz spielt sofort gegen d4, du deckst und entwickelst."
 [variations.summary]
 why = "Dein Zentrum steht fest, und d5 bringt bald Raum."
-my_ideas = ["d5 verjagt den Sc6 [%cal Gd4d5]", "Lange Rochade verbindet die Türme [%cal Ge1c1]", "h4 und h5 nagen an g6 [%cal Gh2h4]"]
+my_ideas = ["d5 verjagt den Sc6 [%cal Gd4d5]", "Lange Rochade stellt den Turm nach d1 [%cal Ge1c1]", "h4 und h5 nagen an g6 [%cal Gh2h4]"]
 opponent_ideas = ["...Da5 fesselt den Sc3 an die Dame [%cal Rd8a5]", "...cxd4 tauscht im Zentrum [%cal Rc5d4]"]
 continuation = "8...Da5 9.d5 Se5 10.Sc1: Die Stellung ist ausgeglichen."

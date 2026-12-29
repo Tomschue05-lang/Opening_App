@@ -1,0 +1,21 @@
+[Event "Latvian Gambit: 4.Sd4 Sf6 5.Lc4 c5: starke Mitte"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... f5 { Das Lettische Gambit: Statt e5 zu decken, greifst du sofort e4 an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+3. exf5 { Weiß nimmt den Bauern. [%cal Re4f5] }
+3... e4 { Du jagst den Springer und gewinnst Raum. [%cal Ge4f3] [%hint Vertreibe den Springer.] }
+4. Nd4 { Der Springer geht in die Mitte und deckt f5. [%cal Rd4f5] }
+4... Nf6 { Du deckst e4 und verhinderst Dh5+. [%cal Gf6h5,Gf6e4] [%hint Entwickle und stoppe Dh5+.] }
+( 4... d5? { 5.Dh5+ trifft deinen offenen König. Deck h5 zuerst mit dem Springer. [%cal Rd1h5] } )
+5. Bc4 { Der Läufer zielt auf f7. [%cal Rc4f7] }
+5... c5 { Du vertreibst den Springer, danach folgt ...d5. [%cal Gc5d4] [%hint Greif den Springer mit dem Bauern an.] }
+6. Ne2 { Der Springer weicht aus. [%cal Rd4e2] }
+6... d5 { Du greifst den Läufer an und baust eine starke Mitte. [%cal Gd5c4] [%hint Gewinne Zeit gegen den Läufer.] }
+7. Bb5+ { Weiß rettet den Läufer mit Schach. [%cal Rb5e8] }
+7... Nc6 { Du blockst und entwickelst zugleich. [%cal Gb8c6] [%hint Blocke mit einer neuen Figur.] }
+8. O-O { Weiß rochiert. }
+8... Bxf5 { Du hast den Bauern zurück und die bessere Mitte. [%cal Gc8f5] [%hint Hol den Bauern zurück.] }
+*

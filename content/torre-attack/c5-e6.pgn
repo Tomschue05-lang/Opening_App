@@ -1,0 +1,20 @@
+[Event "Torre Attack: 2...c5 3.d5 e6"]
+[Result "*"]
+
+1. d4 { Du nimmst die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... Nf6 { Schwarz verhindert e4. [%cal Rf6e4] }
+2. Nf3 { Du hältst ...e5 auf und lässt dir alles offen. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... c5 { Schwarz greift d4 an. [%cal Rc5d4] }
+3. d5 { Du nimmst Raum statt Lg5. [%cal Gd5d6] [%hint Rück am c-Bauern vorbei.] }
+( 3. Bg5? { Dann nimmt Schwarz d4. Mit d5 behältst du Raum. [%cal Rc5d4] } )
+3... e6 { Schwarz greift d5 an. [%cal Re6d5] }
+4. Nc3 { Du stützt d5. [%cal Gc3d5] [%hint Deck d5 mit dem Springer.] }
+4... exd5 { Schwarz tauscht. [%cal Rd5d4] }
+5. Nxd5 { Dein Springer steht in der Mitte. [%cal Gd5c7] [%hint Nimm mit dem Springer.] }
+5... Nxd5 { Schwarz tauscht. [%cal Rd5b4] }
+6. Qxd5 { Deine Dame beherrscht die Mitte. [%cal Gd5f7] [%hint Nimm mit der Dame.] }
+6... Nc6 { Schwarz entwickelt sich. [%cal Rc6b4] }
+7. Bg5 { Du störst die Entwicklung. [%cal Gg5d8] [%hint Greif die Dame an.] }
+7... Qb6 { Schwarz greift b2 an. [%cal Rb6b2] }
+8. Qe4+ { Du gibst Schach auf der offenen Linie. [%cal Ge4e8] [%hint Gib Schach.] }
+*

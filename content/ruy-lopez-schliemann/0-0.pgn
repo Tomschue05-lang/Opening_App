@@ -1,0 +1,23 @@
+[Event "Schliemann: 4.0-0 fxe4 7.Dh5+? g6 8.Sxg6 hxg6"]
+[Result "*"]
+
+1. e4 { Weiß nimmt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Antworte symmetrisch.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern.] }
+3. Bb5 { Weiß greift den Wächter von e5 an. [%cal Rb5c6] }
+3... f5 { Du schlägst sofort gegen e4 zu. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+4. O-O { Weiß lässt e4 ungedeckt. [%cal Rf1e1] }
+4... fxe4 { Du nimmst und greifst f3 an. [%cal Ge4f3] [%hint Nimm e4.] }
+( 4... Nf6? { Weiß nimmt f5, du hast nichts dafür. [%cal Re4f5] } )
+5. Bxc6 { Weiß tauscht zuerst. [%cal Rf3e5] }
+5... dxc6 { Du nimmst, f3 hängt weiter. [%cal Ge4f3] [%hint Nimm mit dem d-Bauern.] }
+6. Nxe5 { Weiß nimmt e5. [%cal Rd1h5] }
+6... Qd4 { Du greifst den Springer an. [%cal Gd4e5] [%hint Greif e5 an.] }
+7. Qh5+ { Weiß gibt Schach. [%cal Rh5e8] }
+7... g6 { Du verstellst, der Springer hängt weiter. [%cal Gg6h5,Gd4e5] [%hint Verstell mit dem Bauern.] }
+8. Nxg6 { Weiß opfert den Springer. [%cal Rg6h8] }
+8... hxg6 { Du nimmst, dein Turm sieht die Dame. [%cal Gh8h5] [%hint Nimm mit dem h-Bauern.] }
+9. Qxg6+ { Weiß gibt Schach. [%cal Rg6e8] }
+9... Kd8 { Dein Turm h8 und die Dame greifen bald an. [%cal Gh8h2] [%hint Weich nach d8 aus.] }
+*

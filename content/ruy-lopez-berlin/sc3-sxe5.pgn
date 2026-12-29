@@ -1,0 +1,26 @@
+[Event "Ruy Lopez, Berlin Defense: 4.Sc3 Sd4 5.Sxe5 De7 6.f4 Sxb5 7.Sxb5 d6"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Stell dich symmetrisch in die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Decke e5 mit einer Figur.] }
+3. Bb5 { Spanisch: Weiß drückt auf den Verteidiger von e5. [%cal Rb5c6] }
+3... Nf6 { Die Berliner Verteidigung: Du greifst sofort e4 an. [%cal Gf6e4] [%hint Entwickle mit Gegenangriff.] }
+4. Nc3 { Weiß deckt e4: ein Vierspringerspiel. [%cal Rc3e4] }
+4... Nd4 { Du greifst den Lb5 an und weichst dem Tausch aus. [%cal Gd4b5] [%hint Spring ins Zentrum.] }
+5. Nxe5 { Weiß nimmt den Bauern. [%cal Re5f7] }
+5... Qe7 { Du greifst den Springer an und schaust auf e4. [%cal Ge7e5] [%hint Greif den Se5 an.] }
+6. f4 { Weiß deckt ihn. [%cal Rf4e5] }
+6... Nxb5 { Du nimmst den Läufer. [%cal Gb5c3] [%hint Tausche den Läufer.] }
+( 6... c6?! { 7.Ld3 rettet den Läufer, Weiß behält den Bauern. Nimm b5. [%cal Rb5d3] } )
+7. Nxb5 { Weiß greift c7 an. [%cal Rb5c7] }
+7... d6 { Du vertreibst den Se5 und deckst c7. [%cal Gd6e5,Ge7c7] [%hint Greif den Se5 an und öffne der Dame die Reihe.] }
+( 7... Qc5?! { 8.a4 deckt den Sb5. Spiel 7...d6. [%cal Ra2a4] } )
+8. Nf3 { Der Springer zieht zurück. [%cal Rf3d4] }
+8... Qxe4+ { Du holst den Bauern mit Schach. [%cal Ge4e1] [%hint Nimm e4 mit Schach.] }
+( 8... Nxe4?! { 9.0-0 bringt den König weg, Te1 droht. Nimm mit der Dame. [%cal Re1g1] } )
+9. Kf2 { Weiß verliert die Rochade. [%cal Rh1e1] }
+9... Ng4+ { Du hältst den König in Bewegung. [%cal Gg4f2] [%hint Gib noch ein Schach.] }
+( 9... Qxf4? { 10.Sxc7+ Kd8 11.d3 greift deine Dame an, a8 hängt. Gib Schach. [%cal Rb5c7] } )
+*

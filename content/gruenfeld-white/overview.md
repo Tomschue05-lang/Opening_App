@@ -12,7 +12,7 @@ text: Schwarz drückt auf d4 und will Lc4 vertreiben. Tb1 geht von der langen Di
 ## Bauernhebel
 - **d4-d5**: schafft oft einen starken Freibauern.
 - **f2-f4**: Angriff auf den schwarzen König.
-- **h2-h4**: gegen die Lücken um g6.
+- **h2-h4**: greift mit h5 den Bauern g6 an und öffnet die h-Linie.
 - Schwarz spielt **...cxd4**, ...e5 oder ...b5.
 
 ## Wichtige Felder
@@ -41,3 +41,7 @@ text: Mit Sf3 musst du ...Lg4 beachten. d5 ist dein Hebel.
 ## Risiken
 - Bricht d4 zusammen, ist das Endspiel für Schwarz gut.
 - Dein Vorteil ist klein. Ein ungenauer Zug im Zentrum verschenkt ihn.
+
+## Praxis statt Engine
+Stockfish gibt dir rund +0,4. Deine Mitte wirkt stark, muss aber ständig gedeckt werden. Unter 1800 Elo greifen viele Gegner sie zu spät an.
+

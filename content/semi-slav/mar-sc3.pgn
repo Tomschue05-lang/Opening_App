@@ -1,0 +1,21 @@
+[Event "Semi-Slav Defense: 5.Sxe4 Lb4+ 6.Sc3 c5 7.a3 La5"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 an. [%cal Rc4d5] }
+2... c6 { Du stützt d5 mit dem c-Bauern. [%cal Gc6d5] [%hint Stütz d5, ohne den e-Bauern zu ziehen.] }
+3. Nc3 { Weiß entwickelt den Damenspringer zuerst. [%cal Rc3d5] }
+3... e6 { Die Dreieck-Stellung: ...dxc4 mit ...b5 wird zur echten Drohung. [%cal Gd5c4] [%hint Stütz d5 ein zweites Mal.] }
+4. e4 { Das Marshall-Gambit: Weiß opfert einen Bauern für Angriff. [%cal Re4e5] }
+4... dxe4 { Du nimmst an. [%cal Ge4c3] [%hint Nimm auf e4.] }
+5. Nxe4 { Weiß nimmt zurück. [%cal Re4d6] }
+5... Bb4+ { Das Schach stellt die Frage. [%cal Gb4e1] [%hint Gib Schach mit dem Läufer.] }
+6. Nc3 { Weiß spielt ruhig ohne Opfer. [%cal Rc3b5] }
+6... c5 { Du greifst d4 an. [%cal Gc5d4] [%hint Greif d4 mit dem c-Bauern an.] }
+7. a3 { Weiß fragt den Läufer. [%cal Ra3b4] }
+7... Ba5 { Du behältst die Fesselung. [%cal Ga5c3] [%hint Bleib auf der Diagonale.] }
+( 7... cxd4? { 8.axb4 dxc3 9.Dxd8+ Kxd8 10.Sf3 gibt Weiß Entwicklung und Raum. Behalte den Läufer. [%cal Ra3b4] } )
+8. Be3 { Weiß deckt d4. [%cal Re3c5] }
+8... Nf6 { Du entwickelst und rochierst bald. [%cal Ge8g8] [%hint Entwickle den Königsspringer.] }
+*

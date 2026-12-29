@@ -1,0 +1,23 @@
+[Event "Jobava London: 3...c5 4...cxd4 5...Lf5?: Sb5 sofort"]
+[Result "*"]
+
+1. d4 { Du besetzt die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz hält in der Mitte dagegen. [%cal Rd5e4] }
+2. Nc3 { Der Springer will nach b5, nicht nur nach e4. [%cal Gc3b5] [%hint Entwickle den Damenspringer vor den c-Bauern.] }
+2... Nf6 { Schwarz entwickelt und bewacht e4. [%cal Rf6e4] }
+3. Bf4 { Läufer und Springer zielen bald gemeinsam auf c7. [%cal Gf4c7] [%hint Stell den Läufer auf die Diagonale nach c7.] }
+3... c5 { Schwarz greift d4 an. [%cal Rc5d4] }
+4. e3 { Du deckst d4 und öffnest dem Lf1 den Weg nach b5. [%cal Ge3d4,Gf1b5] [%hint Stütze zuerst die Mitte.] }
+( 4. Nb5? { Zu früh: 4...Da5+ 5.Sc3 cxd4 6.Dxd4 Sc6 greift deine Dame an, danach kommt ...e5. Spiel erst 4.e3. [%cal Rd8a5] } )
+4... cxd4 { Schwarz löst die Spannung auf. [%cal Rc5d4] }
+5. exd4 { Der e-Bauer schlägt, und die e-Linie ist halb offen für deine Türme. [%cal Ge3d4] [%hint Nimm mit dem Bauern zurück.] }
+( 5. Qxd4?! { 5...Sc6 greift deine Dame an und Schwarz gewinnt ein Tempo. Nimm mit 5.exd4. [%cal Rb8c6] } )
+5... Bf5 { Der Läufer kommt heraus, lässt aber b5 frei. [%cal Rf5c2] }
+6. Nb5 { Du drohst wieder Sc7+. [%cal Gb5c7,Gf4c7] [%hint Greif sofort c7 an.] }
+( 6. Bd3?! { 6...Lxd3 7.Dxd3 tauscht nur, und dein Vorteil ist weg. Greif mit 6.Sb5 an. [%cal Rf5d3] } )
+6... Na6 { Der Springer deckt c7. [%cal Ra6c7] }
+7. c3 { Du nimmst dem Sa6 das Feld b4. [%cal Gc3b4] [%hint Sichere b4 mit einem kleinen Bauernzug.] }
+( 7. Nc3?! { 7...Sb4 greift c2 zusammen mit dem Lf5 an. Bleib auf b5 und spiel 7.c3. [%cal Ra6b4] } )
+7... e6 { Schwarz öffnet dem Lf8 den Weg. [%cal Rf8e7] }
+8. Qa4 { Hinter dem Springer zielt die Dame auf den König: Sd6 droht Doppelschach. [%cal Ga4e8,Gb5d6] [%hint Stell die Dame hinter den Springer.] }
+*

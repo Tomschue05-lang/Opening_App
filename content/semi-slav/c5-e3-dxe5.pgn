@@ -1,0 +1,21 @@
+[Event "Semi-Slav Defense: 5.e3 Sbd7 6.c5 e5 7.dxe5 Se4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 an. [%cal Rc4d5] }
+2... c6 { Du stützt d5 mit dem c-Bauern. [%cal Gc6d5] [%hint Stütz d5, ohne den e-Bauern zu ziehen.] }
+3. Nf3 { Weiß entwickelt. [%cal Rf3e5] }
+3... Nf6 { Du bewachst e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+4. Nc3 { Weiß greift d5 noch einmal an. [%cal Rc3d5] }
+4... e6 { Das Halbslawische: Dein Zentrum steht fest, ...dxc4 mit ...b5 droht. [%cal Gd5c4,Ge6d5] [%hint Stütz d5 ein zweites Mal.] }
+5. e3 { Weiß deckt c4. [%cal Rf1c4] }
+5... Nbd7 { Du bereitest ...e5 und ...c5 vor. [%cal Ge6e5] [%hint Entwickle den Damenspringer.] }
+6. c5 { Weiß schließt den Damenflügel. [%cal Rc5b6] }
+6... e5 { Auf den Flügelzug antwortest du in der Mitte. [%cal Ge5e4,Ge5d4] [%hint Stoß mit dem e-Bauern vor.] }
+7. dxe5 { Weiß nimmt und greift f6 an. [%cal Re5f6] }
+7... Ne4 { Der Springer greift c5 an. [%cal Ge4c5] [%hint Bring den Springer mit Angriff auf c5 in Sicherheit.] }
+( 7... Nxe5? { 8.Sxe5 gewinnt eine Figur, denn f6 deckt nicht. Rette den anderen Springer. [%cal Rf3e5] } )
+8. Nxe4 { Weiß tauscht. [%cal Re4d6] }
+8... dxe4 { Dein Bauer greift den Springer f3 an. [%cal Ge4f3] [%hint Nimm mit dem Bauern zurück.] }
+*

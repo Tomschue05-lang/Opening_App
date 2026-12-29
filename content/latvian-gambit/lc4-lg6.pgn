@@ -1,0 +1,36 @@
+[Event "Latvian Gambit: 5.d4 Dxg2 6.Dh5+ g6 7.Lf7+ Kd8 8.Lxg6!: Angriff gegen Material"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... f5 { Das Lettische Gambit: Statt e5 zu decken, greifst du sofort e4 an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+3. Bc4 { Der Läufer zielt auf g8 und f7. [%cal Rc4g8] }
+3... fxe4 { Du nimmst e4 mit Angriff auf den Springer. [%cal Ge4f3] [%hint Nimm e4 mit Angriff.] }
+( 3... Nf6? { 4.Sxe5 nimmt den Bauern, und Sf7 droht. [%cal Rf3e5] } )
+4. Nxe5 { Weiß droht Dh5+ und Sf7. [%cal Rd1h5,Re5f7] }
+4... Qg5 { Doppelangriff auf den Springer und g2. [%cal Gg5e5,Gg5g2] [%hint Greif zwei Ziele mit der Dame an.] }
+( 4... Nf6? { 5.Sf7 greift Dame und Turm an. [%cal Re5f7] } )
+( 4... Nh6? { 5.Dh5+ g6 6.Sxg6 gewinnt Material. [%cal Rd1h5] } )
+5. d4 { Weiß deckt den Springer und greift deine Dame an. [%cal Rd4e5,Rc1g5] }
+5... Qxg2 { Du nimmst g2 und greifst den Turm an. [%cal Gg2h1] [%hint Nimm mit Angriff auf den Turm.] }
+6. Qh5+ { Weiß lässt den Turm stehen und greift an. [%cal Rh5e8] }
+6... g6 { Du greifst die Dame an. [%cal Gg6h5] [%hint Blocke das Schach mit dem Bauern.] }
+7. Bf7+ { Das nächste Schach. [%cal Rf7e8] }
+7... Kd8 { Das richtige Feld: Auf e7 käme Dg5+. [%cal Ge8d8] [%hint Geh mit dem König zur Damenseite.] }
+( 7... Ke7? { 8.Dg5+ Dxg5 9.Lxg5+: Weiß tauscht und steht klar besser. [%cal Rh5g5] } )
+8. Bxg6 { Der beste Zug: Weiß gibt den Turm und droht Sf7+. [%cal Re5f7] }
+8... Qxh1+ { Du nimmst den Turm mit Schach. [%cal Gh1e1] [%hint Nimm den Turm mit Schach.] }
+9. Ke2 { Der König weicht aus. [%cal Re1e2] }
+9... Qxc1 { Du nimmst den Läufer, der nach g5 wollte. [%cal Gh1c1] [%hint Nimm die Figur, die beim Angriff hilft.] }
+( 9... Nf6? { 10.Sf7+ Ke8: Danach kostet dich jedes Abzugsschach Material. [%cal Re5f7] } )
+10. Nf7+ { Weiß holt den Turm mit Schach. [%cal Rf7d8,Rf7h8] }
+10... Ke8 { Das einzige gute Feld. [%cal Gd8e8] [%hint Weiche dem Matt aus.] }
+( 10... Ke7? { 11.De5 ist matt. [%cal Rh5e5] } )
+11. Nxh8+ { Abzugsschach vom Läufer. [%cal Rg6e8] }
+11... hxg6 { Du nimmst den Läufer. [%cal Gh7g6] [%hint Nimm die Figur, die Schach gibt.] }
+( 11... Ke7? { 12.De5+ Kd8 13.Sf7 ist matt. [%cal Rh5e5] } )
+12. Qxg6+ { Weiß gibt weiter Schach. [%cal Rg6e8] }
+12... Kd8 { Der König läuft zur Damenseite. [%cal Ge8d8] [%hint Lauf zur Damenseite.] }
+( 12... Ke7? { Nach 13.Dxe4+ Kd8 14.Sf7 bist du matt. [%cal Rg6e4] } )
+*

@@ -29,7 +29,7 @@ text: ...e4 greift den Springer an, du übernimmst das Zentrum.
 
 ## Stärken
 - Weiß entwickelt langsam, du kommst zuerst.
-- In fast allen Linien stehst du besser, sonst mindestens gleich gut.
+- Bei genauem Spiel stehst du in allen Linien mindestens gleich gut.
 
 ## Schwächen
 - Die Vuković-Linie ist sehr scharf.
@@ -37,8 +37,19 @@ text: ...e4 greift den Springer an, du übernimmst das Zentrum.
 
 ## Langfristige Chancen
 - Nach 4.d3 d5 rochierst du lang und stürmst mit den g- und h-Bauern.
-- Im 5.d5 Abspiel bleibt der weiße König in der Mitte.
+- Nach 4.d4 Sxe4 5.d5 Lc5 6.dxc6 Lxf2+ verliert Weiß das Rochaderecht, und sein König bleibt in der Mitte.
 
 ## Risiken
 - Lerne die Zugfolge 6...Lxf2+ und 7...Lb6 genau.
 - Wenn dir das zu wild ist, kannst du 5...Se7 spielen.
+
+## Praxis statt Engine
+Stockfish sieht dich nach 3...Sf6 minimal vorn (−0,2 aus weißer Sicht). Gefährlich ist nur Unkenntnis: Mit ...Sf6 und ...d5 schlägst du sofort in der Mitte zurück.
+
+## Fallen zum Bestrafen
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
+
+- Nach 1.e4 e5 2.Sf3 Sc6 3.c3 Sf6 4.d4 Sxe4 5.dxe5 Lc5 6.Le3 Lxe3 7.fxe3 Sg5: **8.Sxg5?** Antwort: **8...Dxg5** (+2,6 für dich, Häufigkeit etwa 40 %). Die Dame greift e3 und g2 an.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.c3 Sf6 4.Ld3 d5 5.exd5 Dxd5: **6.0-0?** Antwort: **6...Dxd3** (+7,9 für dich, Häufigkeit etwa 13 %). Der Läufer d3 hängt.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.c3 Sf6 4.d4 Sxe4 5.d5 Lc5 6.dxc6 Lxf2+ 7.Ke2 Lb6: **8.cxd7+?** Antwort: **8...Lxd7** (+3,4 für dich, Häufigkeit etwa 23 %). Weiß hilft nur deiner Entwicklung.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.c3 Sf6 4.Ld3 d5 5.exd5 Dxd5 6.Lc2 e4: **7.Sh4?** Antwort: **7...g5** (+6,5 für dich, Häufigkeit etwa 13 %). Der Springer hat kein gutes Feld.

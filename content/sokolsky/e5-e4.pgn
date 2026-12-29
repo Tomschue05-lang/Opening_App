@@ -1,0 +1,20 @@
+[Event "Polish Opening: 2...e4"]
+[Result "*"]
+
+1. b4 { Der Orang-Utan: Du nimmst Raum am Damenflügel und machst b2 für den Läufer frei. [%cal Gc1b2,Gb4b5] [%hint Rück den b-Bauern zwei Felder vor.] }
+1... e5 { Schwarz nimmt die Mitte und greift b4 an. [%cal Rf8b4] }
+2. Bb2 { Du greifst e5 an, statt b4 zu decken. [%cal Gb2e5] [%hint Greif e5 mit dem Läufer an.] }
+( 2. b5? { Verpass Lb2 nicht: Der Zug greift e5 an. [%cal Gc1b2] } )
+2... e4 { Schwarz geht der Diagonale aus dem Weg. [%cal Rf8b4] }
+3. a3 { Du deckst b4. [%cal Ga3b4] [%hint Deck b4 mit dem a-Bauern.] }
+3... d5 { Schwarz stützt e4. [%cal Rd5e4] }
+4. e3 { Du machst den Läufer frei und stoppst ...e3. [%cal Gc2c4] [%hint Öffne den Königsläufer.] }
+4... Nf6 { Schwarz entwickelt sich. [%cal Rf8d6] }
+5. c4 { Du greifst die Kette an der Basis an. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] }
+5... c6 { Schwarz stützt d5. [%cal Rc6d5] }
+6. cxd5 { Du öffnest die c-Linie. [%cal Gd5c6] [%hint Tausch auf d5.] }
+6... cxd5 { Schwarz nimmt zurück. [%cal Rb8c6] }
+7. d3 { Du greifst die Spitze der Kette an. [%cal Gd3e4] [%hint Greif e4 mit dem d-Bauern an.] }
+7... a5 { Schwarz greift b4 an. [%cal Ra5b4] }
+8. b5 { Du weichst aus und nimmst c6. [%cal Gb5c6] [%hint Rück den b-Bauern vor.] }
+*

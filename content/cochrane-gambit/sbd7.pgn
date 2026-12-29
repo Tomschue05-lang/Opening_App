@@ -1,0 +1,19 @@
+[Event "Cochrane Gambit: 5...Sbd7"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4e5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält dagegen. [%cal Re5d4] }
+2. Nf3 { Du greifst e5 an. [%cal Gf3e5] [%hint Greif e5 mit dem Springer an.] }
+2... Nf6 { Russisch: Schwarz greift e4 an, statt e5 zu decken. [%cal Rf6e4] }
+3. Nxe5 { Du nimmst den Bauern. [%cal Ge5f7] [%hint Nimm auf e5.] }
+3... d6 { Schwarz jagt den Springer. [%cal Rd6e5] }
+4. Nxf7 { Das Cochrane-Gambit: Du opferst den Springer für zwei Bauern und den offenen König. [%cal Gf7d8,Gf7h8] [%hint Schlag dort zu, wo nur der König deckt.] }
+4... Kxf7 { Der König muss nehmen und verliert die Rochade. [%cal Rf6e4] }
+5. d4 { Du baust die volle Mitte, alle Läufer sind frei. [%cal Gf1c4,Gd4d5] [%hint Nimm die ganze Mitte.] }
+5... Nbd7 { Der Springer nimmt dem Läufer c8 den Weg. [%cal Rd7b6] }
+6. Bc4+ { Das Schach stört den König. [%cal Gc4f7] [%hint Gib Schach mit dem Läufer.] }
+6... Ke8 { Der König bleibt in der Mitte. [%cal Rd7b6] }
+7. Nc3 { Du deckst e4. [%cal Gc3e4] [%hint Entwickle den Damenspringer.] }
+7... Nb6 { Der Springer jagt deinen Läufer. [%cal Rb6c4] }
+8. Bb3 { Du weichst auf derselben Diagonale aus. [%cal Gb3f7,Gb3g8] [%hint Zieh den Läufer auf der Diagonale zurück.] }
+*

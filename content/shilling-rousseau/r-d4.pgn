@@ -1,0 +1,24 @@
+[Event "Shilling and Rousseau: 5.Sxe5 d5 6.Lb5 Dd6 7.c4 a6 8.Lxc6+ bxc6 9.Sc3"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Rf1c4] }
+1... e5 { Du hältst dagegen. [%cal Gf8c5] [%hint Besetz ebenfalls die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern e5.] }
+3. Bc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+3... f5 { Rousseau: Du greifst e4 sofort an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+4. d4 { Weiß öffnet die Mitte, das ist am stärksten. [%cal Rd4e5] }
+4... fxe4 { Du nimmst und greifst den Springer an. [%cal Ge4f3] [%hint Nimm auf e4.] }
+5. Nxe5 { Weiß droht Dh5+. [%cal Rd1h5] }
+5... d5 { Du deckst e4 und greifst den Läufer an. [%cal Gd5c4] [%hint Greif den Läufer an.] }
+( 5... Nxe5? { dxe5 nimmt deinem Springer das Feld f6. [%cal Rd4e5] } )
+6. Bb5 { Weiß fesselt den Springer c6. [%cal Rb5c6] }
+6... Qd6 { Du deckst c6 und greifst e5 an. [%cal Gd6e5] [%hint Deck den Springer mit der Dame.] }
+( 6... Bd7? { Nach Lxc6 kommt Dh5+ mit starkem Angriff. [%cal Rd1h5] } )
+7. c4 { Weiß greift d5 an. [%cal Rc4d5] }
+7... a6 { Du fragst den Läufer. [%cal Ga6b5] [%hint Frag den Läufer.] }
+8. Bxc6+ { Weiß tauscht. [%cal Rc4c5] }
+8... bxc6 { Dein Zentrum ist gestützt. [%cal Gc6d5] [%hint Nimm zurück.] }
+9. Nc3 { Weiß greift d5 noch einmal an. [%cal Rc3d5] }
+9... Nf6 { Du deckst d5 und e4. [%cal Gf6d5,Gf6e4] [%hint Deck die Mitte.] }
+*

@@ -1,0 +1,18 @@
+[Event "Chigorin Defense: 4.e3 e6 5.Le2 Sf6 6.0-0 Ld6"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. Nf3 { Weiß deckt d4. [%cal Rf3d4] }
+3... Bg4 { Du fesselst den Verteidiger. [%cal Gg4f3,Gc6d4] [%hint Fessle den Springer f3.] }
+4. e3 { Weiß stützt d4. [%cal Rf1e2] }
+4... e6 { Du stützt d5. [%cal Gf8b4] [%hint Deck d5 mit dem e-Bauern.] }
+5. Be2 { Weiß löst die Fesselung früh. [%cal Re2f3] }
+5... Nf6 { Du deckst d5. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
+6. O-O { Weiß rochiert. [%cal Rb1c3] }
+6... Bd6 { Der Läufer zielt auf h2. [%cal Gd6h2] [%hint Entwickle den Königsläufer.] }
+7. Nc3 { Weiß greift d5 an. [%cal Rc3d5] }
+7... O-O { Du bereitest ...dxc4 und ...e5 vor. [%cal Gd5c4,Ge6e5] [%hint Rochiere.] }
+*

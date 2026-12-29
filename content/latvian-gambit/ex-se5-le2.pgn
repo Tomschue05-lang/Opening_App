@@ -1,0 +1,30 @@
+[Event "Latvian Gambit: 4.Se5 Sf6 5.Le2 Le7: der Springer in der Ecke"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... f5 { Das Lettische Gambit: Statt e5 zu decken, greifst du sofort e4 an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+3. exf5 { Weiß nimmt den Bauern. [%cal Re4f5] }
+3... e4 { Du jagst den Springer und gewinnst Raum. [%cal Ge4f3] [%hint Vertreibe den Springer.] }
+4. Ne5 { Weiß droht Dh5+. [%cal Rd1h5] }
+4... Nf6 { Du nimmst der Dame das Feld h5. [%cal Gf6h5] [%hint Verhindere Dh5+.] }
+( 4... d6? { 5.Dh5+ g6 6.fxg6 bricht deinen Königsflügel auf. [%cal Rd1h5] } )
+( 4... Qf6? { 5.Dh5+ g6 6.fxg6 bricht deinen Königsflügel auf. [%cal Rd1h5] } )
+5. Be2 { Die stärkste Antwort: Lh5+ droht. [%cal Re2h5] }
+5... Be7 { Du machst deinem König das Feld f8 frei. [%cal Ge8f8] [%hint Mach dem König ein Feld frei.] }
+( 5... d5? { 6.Lh5+ Ke7: Dein König bleibt in der Mitte stecken. [%cal Re2h5] } )
+( 5... Qe7? { 6.Lh5+ g6 7.fxg6 Dxe5 8.g7+ gewinnt für Weiß. [%cal Re2h5] } )
+6. Bh5+ { Weiß gibt Schach und nimmt dir die Rochade. [%cal Rh5e8] }
+6... Kf8 { Du weichst aus und lässt den Läufer stehen. [%cal Ge8f8] [%hint Weiche mit dem König aus.] }
+( 6... Nxh5? { 7.Dxh5+ g6 8.fxg6 gibt Weiß einen gewonnenen Angriff. [%cal Rd1h5] } )
+( 6... g6? { 7.fxg6 hxg6 8.Lxg6+: Dein König steht ohne Bauern da. [%cal Rf5g6] } )
+7. Nc3 { Weiß greift e4 an. [%cal Rc3e4] }
+7... d6 { Du vertreibst den Springer. [%cal Gd6e5] [%hint Greif den Springer an.] }
+( 7... Nxh5? { 8.Dxh5 droht Matt auf f7. [%cal Rd1h5,Re5f7] } )
+8. Nf7 { Der Springer greift Dame und Turm an. [%cal Rf7d8,Rf7h8] }
+8... Qe8 { Nimmt der Springer den Turm, fällt der Lh5. [%cal Ge8f7] [%hint Stell die Dame auf die Diagonale zum Lh5.] }
+( 8... Qd7? { 9.Sxh8 Sxh5 10.Dxh5 kostet dich den Turm für nichts. [%cal Rf7h8] } )
+9. Nxh8 { Weiß nimmt den Turm. [%cal Rf7h8] }
+9... Qxh5 { Du hast den Läufer, und der Sh8 kommt nicht mehr heraus. [%cal Gf8g8] [%hint Nimm den Läufer.] }
+*

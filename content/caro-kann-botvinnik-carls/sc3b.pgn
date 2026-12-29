@@ -1,0 +1,18 @@
+[Event "Caro-Kann Defense, Botvinnik-Carls: 4.Sc3 cxd4 5.Dxd4 e6 6.Sf3 Sc6"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c6 { Du bereitest ...d5 vor. [%cal Gc6d5] [%hint Bereite ...d5 mit dem c-Bauern vor.] }
+2. d4 { Weiß baut die volle Mitte auf. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
+3. e5 { Weiß nimmt Raum. Jetzt hängt alles an d4. [%cal Re5d6,Re5f6] }
+3... c5 { Du greifst d4 sofort an, statt erst den Läufer zu entwickeln. [%cal Gc5d4] [%hint Greif die Basis der weißen Kette an.] }
+4. Nc3 { Weiß greift d5 an und gibt d4 auf. [%cal Rc3d5] }
+4... cxd4 { Du nimmst mit Angriff auf c3. [%cal Gd4c3] [%hint Nimm auf d4.] }
+5. Qxd4 { Weiß nimmt zurück und greift d5 an. [%cal Rd4d5] }
+5... e6 { Erst d5 decken, dann ...Sc6 mit Tempo. [%cal Gb8c6] [%hint Deck d5, bevor du die Dame jagst.] }
+6. Nf3 { Weiß entwickelt. [%cal Rf1b5] }
+6... Nc6 { Du greifst Dame und e5 an. [%cal Gc6d4,Gc6e5] [%hint Greif die Dame an.] }
+7. Bb5 { Weiß fesselt den Springer. [%cal Rb5c6] }
+7... Ne7 { Du löst die Fesselung. [%cal Ge7c6] [%hint Deck c6.] }
+*

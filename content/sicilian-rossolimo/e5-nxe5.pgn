@@ -1,0 +1,19 @@
+[Event "Rossolimo and Moscow: 3...e5 4.0-0 Ld6 5.c3 Sge7 6.d4 cxd4 7.cxd4 exd4"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nf3 { Du entwickelst dich und schaust auf d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+2... Nc6 { Schwarz schaut auf d4 und e5. [%cal Rc6d4] }
+3. Bb5 { Rossolimo: Du willst auf c6 tauschen oder schnell rochieren. [%cal Gb5c6,Ge1g1] [%hint Greif den Springer c6 an.] }
+3... e5 { Schwarz hält d4 auf, schwächt aber d5. [%cal Re5d4] }
+4. O-O { Du rochierst. [%cal Gf1e1] [%hint Rochiere.] }
+4... Bd6 { Schwarz deckt e5, sperrt aber den d-Bauern. [%cal Rd6e5] }
+5. c3 { Du bereitest d4 vor. [%cal Gd2d4] [%hint Bereite d4 vor.] }
+5... Nge7 { Schwarz will rochieren. [%cal Re8g8] }
+6. d4 { Du öffnest die Mitte. [%cal Gd4e5,Gd4c5] [%hint Stoß in der Mitte vor.] }
+6... cxd4 { Schwarz nimmt. [%cal Re5d4] }
+7. cxd4 { Du nimmst zurück. [%cal Gd4e5] [%hint Nimm mit dem Bauern.] }
+7... exd4 { Schwarz nimmt noch einmal. [%cal Rc6d4] }
+8. Nxd4 { Schwarz bleibt auf dem Bauern d7 sitzen. [%cal Gd4f5,Gd4c6] [%hint Nimm mit dem Springer.] }
+*

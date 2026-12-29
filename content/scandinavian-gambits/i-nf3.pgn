@@ -1,0 +1,23 @@
+[Event "Scandinavian Gambits: 5.Sf3 De7 6.Le2 Lxc4 7.d3 La6 8.0-0 Sc6 9.Te1"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... d5 { Du greifst e4 sofort an. [%cal Gd5e4] [%hint Greif den Bauern e4 an.] }
+2. exd5 { Weiß nimmt. [%cal Rd5e6] }
+2... Nf6 { Du holst den Bauern nicht sofort, sondern entwickelst dich. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
+3. c4 { Weiß hält den Mehrbauern fest. [%cal Rc4d5] }
+3... e6 { Isländisch: Du opferst einen Bauern für schnelle Figuren. [%cal Ge6d5] [%hint Öffne die Mitte.] }
+4. dxe6 { Weiß nimmt an. [%cal Re6f7] }
+4... Bxe6 { Dein Läufer ist entwickelt und greift c4 an. [%cal Ge6c4] [%hint Nimm mit dem Läufer.] }
+5. Nf3 { Weiß entwickelt sich. [%cal Rf3d4] }
+5... Qe7 { Du drohst ...Lxc4 mit Abzugsschach. [%cal Ge7e1] [%hint Stell die Dame auf die e-Linie.] }
+6. Be2 { Weiß schließt die e-Linie. [%cal Re2c4] }
+6... Bxc4 { Der Bauer ist zurück, denn e2 ist gefesselt. [%cal Gc4e2] [%hint Nimm auf c4.] }
+( 6... Nc6? { Dann rochiert Weiß in Ruhe. Nimm zuerst auf c4. [%cal Ge6c4] } )
+7. d3 { Weiß greift den Läufer an. [%cal Rd3c4] }
+7... Ba6 { Der Läufer schaut weiter auf d3. [%cal Ga6d3] [%hint Bleib auf der Diagonale.] }
+8. O-O { Weiß rochiert. [%cal Rf1e1] }
+8... Nc6 { Du entwickelst dich. [%cal Gc6d4] [%hint Entwickle den Springer.] }
+9. Re1 { Weiß droht auf der e-Linie. [%cal Re1e7] }
+9... O-O-O { Dein Turm greift d3 an. [%cal Gd8d3] [%hint Rochiere lang.] }
+*

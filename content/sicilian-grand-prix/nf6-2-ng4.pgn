@@ -1,0 +1,14 @@
+[Event "Grand Prix: 2...Sf6 3.e5 Sg4 4.Dxg4 d5"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nc3 { Du kontrollierst d5 und bereitest f4 vor. [%cal Gc3d5] [%hint Entwickle erst den Damenspringer.] }
+2... Nf6 { Schwarz greift e4 indirekt an. [%cal Rf6e4] }
+3. e5 { Du jagst den Springer sofort. [%cal Ge5f6] [%hint Stoß vor.] }
+3... Ng4 { Der Springer springt vor, ohne Deckung. [%cal Rg4e5] }
+4. Qxg4 { Der d-Bauer steht noch auf d7: Der Springer hängt einfach. [%cal Gg4g7] [%hint Schau, wer g4 deckt.] }
+( 4. Nf3? { Schau zuerst, ob g4 gedeckt ist: Dxg4 gewinnt eine Figur. [%cal Gd1g4] } )
+4... d5 { Jetzt erst greift der Läufer c8 deine Dame an. [%cal Rc8g4] }
+5. Qf3 { Du ziehst und greifst d5 an. [%cal Gf3d5] [%hint Zieh die Dame mit Angriff.] }
+*

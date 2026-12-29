@@ -1,0 +1,29 @@
+[Event "Sicilian Defense, Dragon Variation: 6.f4 Sc6 7.Sxc6 bxc6 8.e5 Sd7"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... d6 { Du nimmst Weiß das Feld e5. [%cal Gd6e5] [%hint Kontrolliere e5 mit einem Bauern.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc5d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... g6 { Der Drache: Dein Läufer kommt auf die lange Diagonale. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+6. f4 { Der Lewenfisch-Angriff: Weiß droht e5. [%cal Re4e5] }
+6... Nc6 { Du deckst e5, bevor du den Läufer entwickelst. [%cal Gc6e5,Gc6d4] [%hint Kontrolliere zuerst e5.] }
+( 6... Bg7?! { 7.e5 dxe5 8.fxe5 Sd5 9.Lb5+ wird gefährlich. Decke zuerst e5. [%cal Re4e5] } )
+7. Nxc6 { Weiß tauscht für den Vorstoß. [%cal Re4e5] }
+7... bxc6 { Du stärkst die Mitte. [%cal Gc6d5] [%hint Nimm mit dem Bauern.] }
+8. e5 { Weiß greift den Springer an. [%cal Re5f6] }
+8... Nd7 { Der Springer weicht aus und greift e5 an. [%cal Gd7e5] [%hint Zieh den Springer zurück gegen e5.] }
+( 8... Nd5?! { 9.Sxd5 cxd5 10.Dxd5 gewinnt einen Bauern. Spiel 8...Sd7. [%cal Rc3d5] } )
+9. exd6 { Weiß nimmt. [%cal Rd1d6] }
+9... exd6 { Du nimmst zurück. [%cal Gf8e7] [%hint Nimm mit dem Bauern.] }
+10. Be3 { Weiß entwickelt und zielt auf d4. [%cal Re3d4] }
+10... Be7 { Bescheiden, aber richtig: Der Läufer deckt d6. [%cal Ge7d6] [%hint Decke den Bauern d6.] }
+( 10... Bg7? { 11.Dxd6 nimmt den ungedeckten Bauern. Spiel 10...Le7. [%cal Rd1d6] } )
+11. Qd2 { Weiß bereitet die lange Rochade vor. [%cal Rd2d6] }
+11... O-O { Dein König steht sicher, danach folgt ...d5. [%cal Gd6d5] [%hint Bring den König in Sicherheit.] }
+*

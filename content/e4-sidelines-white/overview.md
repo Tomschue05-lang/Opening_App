@@ -1,7 +1,7 @@
 > Nimm mit d4 das Zentrum, decke e4 gut und rück erst vor, wenn die Figuren stehen.
 
 ## Die Idee
-Gegen 1...b6, 1...Sc6 und 1...a6 überlässt Schwarz dir die Mitte. Du spielst d4, entwickelst Sf3 und Ld3 und rochierst kurz. Schwarz will dein Zentrum später angreifen. Hält es, hast du mehr Platz.
+Mit 1...b6, 1...Sc6 oder 1...a6 überlässt Schwarz dir die Mitte. Du spielst d4, entwickelst Sf3 und Ld3 und rochierst kurz. Schwarz will dein Zentrum später angreifen. Hält es, hast du mehr Platz.
 
 ```brett
 züge: 1.e4 b6 2.d4 Bb7 3.Bd3
@@ -39,5 +39,14 @@ text: Gegen Nimzowitsch mit ...e5 wächst dein Raum am Damenflügel.
 - Damenflügel öffnen mit a4 oder b4.
 
 ## Risiken
-- Nach 2...e6 und ...Dh4 musst du genau rochieren.
+- Kommt nach 1...Sc6 2.d4 e6 später die Dame nach h4, rochiere kurz: Turm und König decken dann f2 und h2.
 - Bauern nicht vorschieben, solange Figuren fehlen.
+
+## Praxis statt Engine
+Gegen seltene Züge zeigt Stockfish meist +0,5 bis +1 für dich. Such keine Widerlegung: Mitte, Entwicklung und Rochade reichen.
+
+## Fallen zum Bestrafen
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
+
+- Nach 1.e4 Sc6 2.d4 e5 3.d5: **3...Sd4?** Antwort: **4.c3 Sc6 5.dxc6** (+6,5 für dich, Häufigkeit etwa 48 %). Der Springer hat kein sicheres Feld.
+- Nach 1.e4 b6 2.d4 Lb7 3.Ld3 e6 4.Sf3 Sf6 5.e5 Sd5 6.c4: **6...Lb4+?** Antwort: **7.Kf1 Se7 8.a3 La5 9.b4** (+5,7 für dich, Häufigkeit etwa 12 %). Der Läufer findet nach a3 und b4 keinen Ausweg.

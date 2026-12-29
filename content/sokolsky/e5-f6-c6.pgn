@@ -1,0 +1,18 @@
+[Event "Polish Opening: 2...f6 3.b5 c6"]
+[Result "*"]
+
+1. b4 { Der Orang-Utan: Du nimmst Raum am Damenflügel und machst b2 für den Läufer frei. [%cal Gc1b2,Gb4b5] [%hint Rück den b-Bauern zwei Felder vor.] }
+1... e5 { Schwarz nimmt die Mitte und greift b4 an. [%cal Rf8b4] }
+2. Bb2 { Du greifst e5 an, statt b4 zu decken. [%cal Gb2e5] [%hint Greif e5 mit dem Läufer an.] }
+( 2. b5? { Verpass Lb2 nicht: Der Zug greift e5 an. [%cal Gc1b2] } )
+2... f6 { Schwarz deckt e5, nimmt aber dem Springer sein Feld. [%cal Rf8b4] }
+3. b5 { Du bringst den Bauern in Sicherheit und nimmst c6. [%cal Gb5c6] [%hint Rück den b-Bauern vor.] }
+3... c6 { Schwarz greift b5 an. [%cal Rc6b5] }
+4. e3 { Der Läufer f1 deckt jetzt b5. [%cal Gf1b5] [%hint Öffne den Königsläufer.] }
+4... d5 { Schwarz baut eine große Mitte. [%cal Rd5d4] }
+5. c4 { Du greifst die Mitte von der Seite an. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] }
+5... Ne7 { Schwarz stützt d5. [%cal Re7d5] }
+6. d4 { Du greifst auch e5 an. [%cal Gd4e5] [%hint Greif e5 mit dem d-Bauern an.] }
+6... exd4 { Schwarz tauscht. [%cal Rd5c4] }
+7. Bxd4 { Dein Läufer steht stark in der Mitte. [%cal Gd4f6] [%hint Nimm mit dem Läufer.] }
+*

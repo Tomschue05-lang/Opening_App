@@ -1,0 +1,26 @@
+[Event "Scandinavian Gambits: 5.c4 e6 6.dxe6 Sc6 7.exf7+ Kxf7 8.d5?"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... d5 { Du greifst e4 sofort an. [%cal Gd5e4] [%hint Greif den Bauern e4 an.] }
+2. exd5 { Weiß nimmt. [%cal Rd5e6] }
+2... Nf6 { Du holst den Bauern nicht sofort, sondern entwickelst dich. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
+3. d4 { Weiß baut die Mitte auf. [%cal Rc2c4] }
+3... Bg4 { Portugiesisch: Dein Läufer greift die Dame an. [%cal Gg4d1] [%hint Entwickle den Läufer mit Angriff.] }
+4. f3 { Weiß vertreibt den Läufer und schwächt seinen König. [%cal Rf3g4] }
+4... Bf5 { Der Läufer bleibt aktiv und schaut auf c2. [%cal Gf5c2] [%hint Zieh den Läufer auf die Diagonale nach c2.] }
+5. c4 { Weiß hält den Mehrbauern fest. [%cal Rc4d5] }
+5... e6 { Du opferst einen Bauern und öffnest Linien gegen den König auf e1. [%cal Ge6d5] [%hint Öffne die Stellung mit einem Bauern.] }
+6. dxe6 { Weiß nimmt an. [%cal Re6f7] }
+6... Nc6 { Entwicklung zählt mehr als der Bauer. Du greifst d4 an. [%cal Gc6d4] [%hint Entwickle dich mit Angriff auf d4.] }
+7. exf7+ { Weiß nimmt noch einen Bauern. [%cal Rf7e8] }
+7... Kxf7 { Dein König steht hier sicherer als der weiße in der Mitte. [%cal Gf8b4] [%hint Nimm mit dem König.] }
+8. d5 { Weiß jagt den Springer, das ist zu gierig. [%cal Rd5c6] }
+8... Nb4 { Der Springer droht die Gabel auf c2. [%cal Gb4c2,Gf5c2] [%hint Spring dorthin, wo c2 angreifbar ist.] }
+9. Na3 { Weiß deckt c2. [%cal Ra3c2] }
+9... Bc5 { Der Läufer zielt auf f2 und g1. [%cal Gc5f2] [%hint Entwickle den Läufer zum weißen König.] }
+10. Be2 { Weiß will endlich entwickeln. [%cal Re2d3] }
+10... Re8 { Alle deine Figuren zielen auf den König. [%cal Ge8e2] [%hint Besetz die e-Linie.] }
+11. Kf1 { Der König kann nicht mehr rochieren. [%cal Rf1f2] }
+11... Kg8 { Erst der eigene König, dann der Angriff. [%cal Gd8h4] [%hint Bring deinen König in Sicherheit.] }
+*

@@ -1,14 +1,35 @@
 [Event "Caro-Kann: Zweispringer 2.Sc3 3.Sf3"]
 [Result "*"]
 
-1. e4 c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. Nc3 d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
-3. Nf3 Bg4 { Fesselt den Springer. [%cal Gg4d1] [%hint Fessle den Königsspringer.] }
-4. h3 Bxf3 { Tausch, bevor Weiß das Läuferpaar gratis bekommt. [%hint Tausch den Läufer gegen den Springer.] }
-5. Qxf3 e6 { Solide: Die Dame findet kein Ziel. [%hint Öffne den Läufer f8.] }
-6. d4 Nf6 { Entwickelt und drückt auf e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
-7. Bd3 dxe4 { Jetzt tauschen, deine Figuren haben Felder. [%hint Schlag auf e4.] }
-8. Nxe4 Nxe4 { Der Tausch macht die Stellung einfach. [%hint Tausch die Springer.] }
-9. Qxe4 Nd7 { Der Springer will nach f6 und vertreibt die Dame. [%cal Gd7f6] [%hint Entwickle den Damenspringer.] }
-10. c3 Nf6 { Mit Tempo auf die Dame, dann ...Ld6 und ...0-0. [%cal Gf6e4] [%hint Greif die Dame an.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. Nc3 { Weiß entwickelt, ohne sich mit d4 festzulegen. }
+2... d5 { Gleiche Idee: Greif e4 an, c6 deckt d5. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
+3. Nf3 { Weiß entwickelt weiter und lässt d4 noch offen. }
+3... Bg4 { Raus vor ...e6. f5 deckt noch der Bauer e4, also g4: Dort fesselt er den Sf3 an die Dame. [%cal Gg4d1] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] }
+( 3... Bf5?? { Noch deckt der Bauer e4 das Feld f5: 4.exf5 nimmt den Läufer. Darum geht er nach g4. [%cal Re4f5] } 4. exf5 )
+( 3... e6 { Spielbar, aber etwas ungenauer: Dein Läufer c8 bleibt eingesperrt. Erst nach g4, dann ...e6. [%csl Rc8] } 4. d4 4... Bb4 )
+( 3... Nf6 { Auch gut: 4.e5 jagt dann den Springer. Mit ...Lg4 löst du zuerst das Problem deines Läufers. [%cal Re4e5] } 4. e5 4... Ne4 5. Ne2 )
+4. h3 { Weiß fragt den Läufer. [%cal Rh3g4] }
+4... Bxf3 { Tausch ihn: Zurückziehen ließe g4 zu. Nach dem Tausch hat Weiß das Läuferpaar, aber keinen Angriff. [%hint Lohnt sich Zurückziehen, oder tauschst du?] }
+( 4... Bh5?! { 5.exd5 cxd5 6.Lb5+ Sc6 7.g4 jagt den Läufer, dann drückt Se5 auf c6. Der Tausch ist einfacher. [%cal Rf1b5,Rg2g4] } 5. exd5 5... cxd5 6. Bb5+ 6... Nc6 7. g4 )
+5. Qxf3 { Die Dame steht aktiv und greift d5 an. Droht: exd5. [%cal Re4d5] }
+5... e6 { Erst jetzt ...e6: Der Läufer ist getauscht, d5 steht fest. [%cal Ge6d5] [%hint Welcher Bauer stützt d5, ohne etwas einzusperren?] }
+( 5... Nf6 { Auch gut: Hier ist die Reihenfolge egal, denn ...e6 und ...Sf6 brauchst du beide. [%cal Ge7e6] } 6. d4 6... e6 )
+6. d4 { Weiß besetzt die Mitte. }
+6... Nf6 { Entwickle und greife e4 an, Weiß muss den Bauern decken oder tauschen. [%cal Gf6e4] [%hint Welche Figur greift e4 und entwickelt gleichzeitig?] }
+( 6... c5?? { 7.exd5 cxd4 8.Lb5+ reißt deine Stellung auf. Entwickle zuerst mit ...Sf6. [%cal Re4d5] } 7. exd5 7... cxd4 8. Bb5+ )
+( 6... dxe4 { Auch gut: Hier ist die Reihenfolge egal, den Tausch auf e4 spielst du ohnehin gleich. [%cal Gg8f6] } 7. Bd3 7... Nf6 )
+7. Bd3 { Weiß deckt e4 mit dem Läufer. }
+7... dxe4 { Jetzt tauschen, sonst jagt e5 deinen Sf6 weg. Danach kannst du weitere Figuren abtauschen. [%cal Re4e5] [%hint Was droht der Bauer e4 deinem Springer?] }
+( 7... c5? { 8.exd5 öffnet die Stellung für das Läuferpaar. Tausch zuerst auf e4. [%cal Re4d5] } 8. exd5 8... Nxd5 9. Nxd5 )
+( 7... Be7?! { 8.e5 jagt deinen Springer zurück nach d7, und Weiß hat viel Raum. Tausch vorher auf e4. [%cal Re4e5] } 8. e5 8... Nfd7 9. Ne2 )
+8. Nxe4 { Weiß nimmt zurück. }
+8... Nxe4 { Gegen das Läuferpaar hilft jeder Tausch, der die Stellung einfach macht. [%hint Was bringt ein weiterer Tausch?] }
+( 8... Qxd4 { Auch gut: Du nimmst einen Bauern, aber Weiß ist schneller entwickelt. Der Tausch auf e4 ist ruhiger. [%cal Gd8d4] } 9. c3 9... Qd8 )
+9. Qxe4 { Die Dame kommt in die Mitte und wird gleich angegriffen. }
+9... Nd7 { Von d7 geht es nach f6 mit Tempo auf die Dame. [%cal Gd7f6] [%hint Wie bereitest du einen Angriff auf die Dame vor?] }
+( 9... Qxd4?? { Jetzt deckt die weiße Dame d4: 10.Dxd4 gewinnt deine Dame. Vertreib sie mit ...Sd7-f6. [%cal Re4d4] } 10. Qxd4 )
+10. c3 { Weiß stützt d4 gegen ...c5. }
+10... Nf6 { Mit Tempo gegen die Dame, dann ...Ld6 und ...0-0. [%cal Gf6e4] [%hint Wie vertreibst du die Dame?] }
 *

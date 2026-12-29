@@ -1,0 +1,30 @@
+[Event "Sicilian Defense, Sveshnikov Variation: 9.Sab1 Le7 10.Lxf6 Lxf6 11.a4 b4"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... Nc6 { Du kontrollierst d4 und e5. [%cal Gc6d4,Gc6e5] [%hint Entwickle den Damenspringer.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc6d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... e5 { Der Sweschnikow: Du vertreibst den Springer und überlässt Weiß das Feld d5. [%cal Ge5d4] [%hint Greif den Sd4 mit einem Bauern an.] }
+6. Ndb5 { Die beste Antwort: Weiß droht Sd6+. [%cal Rb5d6] }
+6... d6 { Du sperrst d6 und deckst e5. [%cal Gd6e5] [%hint Verhindere das Schach auf d6.] }
+( 6... a6?! { 7.Sd6+ Lxd6 8.Dxd6 nimmt dir den wichtigen Läufer. Sperre d6 zuerst. [%cal Rb5d6] } )
+7. Bg5 { Weiß fesselt den Verteidiger von d5. [%cal Rg5f6] }
+7... a6 { Der Springer muss an den Rand. [%cal Ga6b5] [%hint Vertreib den Sb5.] }
+( 7... Be7? { 8.Lxf6 gxf6 9.Sd5 lässt dir viele Schwächen, der Sb5 bleibt stark. Vertreib ihn zuerst. [%cal Rg5f6] } )
+8. Na3 { Der Springer steht am Rand schlecht. [%cal Ra3c4] }
+8... b5 { Du sperrst c4 und drohst die Gabel ...b4. [%cal Gb5b4] [%hint Nimm dem Sa3 das Feld c4.] }
+9. Nab1 { Weiß weicht der Gabel ...b4 aus. [%cal Rc3d5] }
+9... Be7 { Du löst die Fesselung. [%cal Gf6e4] [%hint Entwickle den Läufer.] }
+10. Bxf6 { Weiß tauscht den Verteidiger von d5. [%cal Rc3d5] }
+10... Bxf6 { Du behältst eine gesunde Bauernstellung. [%cal Gf6g5] [%hint Nimm mit dem Läufer.] }
+11. a4 { Weiß greift b5 an. [%cal Ra4b5] }
+11... b4 { Du gewinnst Zeit gegen den Sc3. [%cal Gb4c3] [%hint Zieh am a-Bauern vorbei.] }
+12. Nd5 { Der Springer besetzt d5. [%cal Rd5b4] }
+12... O-O { Du rochierst, danach kommt ...Le6. [%cal Gc8e6] [%hint Bring den König in Sicherheit.] }
+*

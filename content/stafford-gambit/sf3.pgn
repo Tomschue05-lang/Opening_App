@@ -1,0 +1,24 @@
+[Event "Stafford Gambit: 4.Sf3: Weiß lehnt ab"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nf6 { Statt e5 zu decken, greifst du e4 an. [%cal Gf6e4] [%hint Greif zurück an, statt zu decken.] }
+3. Nxe5 { Weiß nimmt den Bauern. [%cal Re5f7] }
+3... Nc6 { Das Stafford-Gambit: Du gibst einen Bauern für schnelle Entwicklung und viele Fallen. [%cal Gc6e5] [%hint Fordere den Springer mit deinem Damenspringer heraus.] }
+4. Nf3 { Weiß lehnt das Gambit ab. [%cal Re5f3] }
+4... Nxe4 { Du holst den Bauern zurück. [%cal Gf6e4] [%hint Hol den Bauern zurück.] }
+( 4... Bc5? { 5.d4 greift den Läufer an, Weiß behält Bauer und Mitte. [%cal Rd2d4] } )
+5. Qe2 { Weiß greift den Springer an. [%cal Re2e4] }
+5... Qe7 { Deine Dame stellt sich gegenüber und deckt den Springer. [%cal Ge7e4] [%hint Stell deine Dame gegenüber auf.] }
+( 5... d5? { 6.d3 greift den gefesselten Springer an, du bekommst zu wenig dafür. [%cal Rd2d3] } )
+6. d3 { Weiß vertreibt den Springer. [%cal Rd3e4] }
+6... Nf6 { Der Springer geht zurück, die Damen stehen sich gegenüber. [%cal Ge7e2] [%hint Zieh den Springer zurück.] }
+7. Bg5 { Weiß greift den Springer an. [%cal Rg5f6] }
+7... Qxe2+ { Du tauschst die Damen und bist alle Sorgen los. [%cal Ge7e2] [%hint Tausche die Damen.] }
+8. Bxe2 { Weiß nimmt zurück. [%cal Rf1e2] }
+8... Be7 { Du deckst den Springer und bereitest die Rochade vor. [%cal Ge7f6] [%hint Entwickle den Läufer.] }
+9. Nc3 { Weiß entwickelt sich. [%cal Rc3d5] }
+9... h6 { Der Läufer muss sich entscheiden. [%cal Gh6g5] [%hint Greif den Läufer an.] }
+*

@@ -1,0 +1,32 @@
+[Event "French Defense, Winawer Variation: 9.Dxh7 cxd4 10.cxd4? Dc3+ 11.Kd1 Dxa1"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e6 { Du bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+2. d4 { Weiß baut das volle Zentrum. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif das Zentrum an.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... Bb4 { Die Winawer-Variante: Du fesselst den Verteidiger von e4. [%cal Gb4c3,Gd5e4] [%hint Fessle den Sc3.] }
+4. e5 { Weiß schließt die Mitte. [%cal Re5f6] }
+4... c5 { Du greifst d4 an. [%cal Gc5d4] [%hint Greif die Bauernkette an.] }
+5. a3 { Weiß fragt den Läufer. [%cal Ra3b4] }
+5... Bxc3+ { Du verdoppelst die weißen Bauern. [%cal Gc3e1] [%hint Tausche auf c3.] }
+6. bxc3 { Weiß hat das Läuferpaar und schwache Bauern. [%cal Rc3d4] }
+6... Ne7 { Der Springer will nach f5 und c6. [%cal Ge7f5] [%hint Entwickle den Königsspringer nach e7.] }
+7. Qg4 { Weiß greift g7 an. [%cal Rg4g7] }
+7... Qc7 { Du opferst g7 und zielst auf c3 und e5. [%cal Gc7c3,Gc7e5] [%hint Geh zum Gegenangriff über, statt g7 zu decken.] }
+8. Qxg7 { Weiß nimmt den vergifteten Bauern. [%cal Rg7h8] }
+8... Rg8 { Du greifst die Dame an. [%cal Gg8g7] [%hint Greif die Dame mit dem Turm an.] }
+( 8... Rf8? { 9.Ld2 deckt c3, dein Turm steht passiv. Greif die Dame an. [%cal Rc1d2] } )
+( 8... Ng6? { 9.Ld2 deckt c3, und Weiß behält den Bauern sicher. Greif die Dame an. [%cal Rc1d2] } )
+9. Qxh7 { Weiß nimmt auch h7. [%cal Rh7g8] }
+9... cxd4 { Du reißt die Mitte auf. [%cal Gd4c3,Gc7c3] [%hint Öffne die c-Linie.] }
+10. cxd4 { Jeder zweite Gegner nimmt so und verliert einen Turm. [%cal Rd4e5] }
+10... Qc3+ { Die Dame greift König und Turm an. [%cal Gc3e1,Gc3a1] [%hint Gib ein Schach mit Doppelangriff.] }
+( 10... Qxc2? { 11.Dxc2 nimmt deine Dame. Gib Schach auf c3. [%cal Rh7c2] } )
+( 10... Nbc6? { 11.Dd3 deckt c3. Gib sofort Schach. [%cal Rh7d3] } )
+11. Kd1 { Der König weicht aus. [%cal Rd1d2] }
+11... Qxa1 { Du gewinnst den Turm. [%cal Ga1c1] [%hint Nimm den Turm.] }
+12. Nf3 { Weiß entwickelt. [%cal Rf3g5] }
+12... Nbc6 { Du entwickelst und rochierst dann lang. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+*

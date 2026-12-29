@@ -1,0 +1,26 @@
+[Event "Queen's Gambit Accepted: 4.Sf3 exd4 5.Sxd4 Sf6 6.Sc3 Lc5"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. e4 { Weiß nimmt die ganze Mitte. [%cal Rf1c4] }
+3... e5 { Du brichst das Zentrum sofort auf. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+4. Nf3 { Die beste Antwort: Der Springer greift e5 an. [%cal Rf3e5] }
+4... exd4 { Du nimmst einen zweiten Bauern. [%cal Gd8d4] [%hint Nimm auf d4.] }
+( 4... Bg4? { 5.Lxc4 greift f7 an, und Lxf7+ droht. Nimm auf d4. [%cal Rf1c4] } )
+5. Nxd4 { Weiß nimmt zurück. [%cal Rd4b5] }
+5... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff auf e4.] }
+( 5... Nc6? { 6.Sxc6 Dxd1+ 7.Kxd1 bxc6 schwächt deine Bauern. Greif e4 an. [%cal Rd4c6] } )
+6. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+6... Bc5 { Du greifst den Springer d4 an. [%cal Gc5d4] [%hint Entwickle mit Angriff auf d4.] }
+( 6... Bb4? { 7.Da4+ gewinnt ein Tempo gegen den Läufer. Ziele auf d4. [%cal Rd1a4] } )
+7. Be3 { Weiß deckt. [%cal Re3d4] }
+7... O-O { Dein König ist sicher. [%cal Gf8e8] [%hint Rochiere.] }
+8. Bxc4 { Der Bauer ist zurück. [%cal Rc4f7] }
+8... Ng4 { Du greifst den Läufer e3 an. [%cal Gg4e3] [%hint Greif den Läufer e3 an.] }
+( 8... Re8? { 9.Db3 greift f7 zweimal an. Jage den Läufer e3. [%cal Rd1b3] } )
+9. Nc2 { Weiß deckt e3 noch einmal. [%cal Rc2e3] }
+9... Bxe3 { Du tauschst das Läuferpaar weg. [%cal Ge3f2] [%hint Tausche auf e3.] }
+*

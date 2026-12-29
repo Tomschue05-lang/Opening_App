@@ -1,0 +1,20 @@
+[Event "Old Indian: 3.f3 e5 4.d5"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Kontrolliere e4.] }
+2. c4 { Weiß nimmt Raum am Damenflügel. [%cal Rc4d5] }
+2... d6 { Du bereitest ...e5 vor. [%cal Ge7e5] [%hint Stütze e5.] }
+3. f3 { Weiß will e4 spielen. [%cal Re2e4] }
+3... e5 { Du greifst d4 an. [%cal Ge5d4] [%hint Schlag sofort in der Mitte zu.] }
+4. d5 { Weiß schließt die Mitte. [%cal Rd5e6] }
+4... Be7 { Du bereitest die Rochade vor. [%cal Ge8g8] [%hint Entwickle dich für die Rochade.] }
+5. e4 { Weiß baut die Kette aus. [%cal Re4d5] }
+5... O-O { Dein König ist sicher. [%cal Gf7f5] [%hint Rochiere.] }
+6. Nc3 { Weiß entwickelt sich. [%cal Rc3b5] }
+6... Nh5 { f3 schwächt die Diagonale, ...f5 kommt. [%cal Gf7f5,Gh5f4] [%hint Mach dem f-Bauern Platz.] }
+7. g3 { Weiß nimmt dir f4 und Dh4+. [%cal Rg3f4] }
+7... f5 { Du greifst e4 an. [%cal Gf5e4] [%hint Der Hebel gegen die Kette.] }
+8. exf5 { Weiß nimmt. [%cal Rf5e6] }
+8... Bxf5 { Dein Läufer steht aktiv. [%cal Gf5b1,Gf8f3] [%hint Nimm mit dem Läufer.] }
+*

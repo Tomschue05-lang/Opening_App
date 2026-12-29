@@ -1,0 +1,28 @@
+[Event "Stafford Gambit: 7.c3!: so spielt Weiß richtig"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nf6 { Statt e5 zu decken, greifst du e4 an. [%cal Gf6e4] [%hint Greif zurück an, statt zu decken.] }
+3. Nxe5 { Weiß nimmt den Bauern. [%cal Re5f7] }
+3... Nc6 { Das Stafford-Gambit: Du gibst einen Bauern für schnelle Entwicklung und viele Fallen. [%cal Gc6e5] [%hint Fordere den Springer mit deinem Damenspringer heraus.] }
+4. Nxc6 { Weiß tauscht und hat einen Bauern mehr. [%cal Re5c6] }
+4... dxc6 { Deine Dame und der Lc8 haben jetzt freie Bahn. [%cal Gc8g4] [%hint Nimm so zurück, dass deine Figuren frei werden.] }
+5. d3 { Weiß deckt e4. [%cal Rd3e4] }
+5... Bc5 { Der Läufer zielt auf f2, gleich kommt ...Sg4. [%cal Gc5f2] [%hint Entwickle den Läufer gegen den schwächsten Punkt.] }
+6. Be2 { Weiß bewacht g4 und will rochieren. [%cal Re2g4] }
+6... h5 { Du stützt ...Sg4 und willst später die h-Linie öffnen. [%cal Gh5g4] [%hint Bereite den Sprung nach g4 vor.] }
+( 6... O-O?! { Zu ruhig: Weiß rochiert auch und hat einfach einen Bauern mehr. } )
+( 6... Qd4?! { 7.0-0 deckt f2, danach verliert deine Dame Zeit. [%cal Re1g1] } )
+7. c3 { Die stärkste Antwort: Weiß will mit d4 den Lc5 vertreiben. [%cal Rc3d4] }
+7... Ng4 { Du greifst f2 an, bevor d4 kommt. [%cal Gg4f2] [%hint Greif sofort f2 an.] }
+8. d4 { Weiß baut die Mitte auf und greift den Läufer an. [%cal Rd4c5] }
+8... Bd6 { Der Läufer zielt jetzt auf h2. [%cal Gd6h2] [%hint Ziel weiter auf den Königsflügel.] }
+( 8... Bb6? { 9.h3 vertreibt den Springer, und dein Angriff ist vorbei. [%cal Rh2h3] } )
+( 8... Qh4? { 9.g3 greift die Dame an, und der Lc5 hängt weiter. [%cal Rg2g3,Rd4c5] } )
+9. e5 { Weiß jagt den Läufer weiter. [%cal Re5d6] }
+9... Be7 { Der Läufer weicht aus und schaut nach h4. [%cal Ge7h4] [%hint Zieh den Läufer zurück.] }
+10. h3 { Weiß vertreibt den Springer. [%cal Rh3g4] }
+10... Nh6 { Der Springer will nach f5. [%cal Gh6f5] [%hint Zieh den Springer in Richtung f5.] }
+*

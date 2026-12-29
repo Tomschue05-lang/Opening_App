@@ -1,12 +1,23 @@
 [Event "Blackmar-Diemer: Vienna-Verteidigung 4...Lf5"]
 [Result "*"]
 
-1. d4 { [%hint Besetze das Zentrum mit dem d-Bauern.] } 1... d5
-2. e4 { Das Gambit. [%cal Ge2e4] [%hint Greif das Zentrum mit dem e-Bauern an.] } 2... dxe4
-3. Nc3 { [%cal Gc3e4] [%hint Entwickle den Damenspringer mit Druck.] } 3... Nf6
-4. f3 { Das Gambit. [%cal Gf2f3] [%hint Greif den e-Bauern im Zentrum an.] } 4... Bf5
-5. g4 { Jagt den Läufer. [%cal Gg4f5] [%hint Vertreib den Läufer mit dem Bauern.] } 5... Bg6
-6. g5 { Vertreibt den Springer. [%cal Gg5f6] [%hint Vertreib den Springer mit dem Bauern.] } 6... Nfd7
-7. fxe4 { Du hast den Bauern zurück. [%hint Tausche Bauern und öffne die f-Linie.] } 7... e6
-8. Nf3 { [%hint Entwickle den Königsspringer aktiv.] } 8... Nc6
-9. Be3 { [%hint Befreie den Läufer auf eine aktive Diagonale.] } *
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem d-Bauern.] }
+1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
+2. e4 { Das Gambit. [%cal Ge2e4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
+2... dxe4 { Schwarz nimmt den Bauern an. }
+3. Nc3 { Du entwickelst und greifst e4 an. [%cal Gc3e4] [%hint Entwickle den Damenspringer mit Druck.] }
+3... Nf6 { Schwarz deckt den Bauern e4. }
+4. f3 { Das Gambit: Du willst e4 zurückgewinnen. [%cal Gf2f3] [%hint Greif den e-Bauern im Zentrum an.] }
+4... Bf5 { Schwarz hält den Mehrbauern mit dem Läufer. Du gewinnst Zeit mit g4. }
+5. g4 { Dein Bauer jagt den Läufer. [%cal Gg4f5] [%hint Vertreib den Läufer mit dem Bauern.] }
+5... Bg6 { Der Läufer weicht aus und schützt den König auf der Diagonale. }
+6. g5 { Dein Bauer vertreibt den Springer. [%cal Gg5f6] [%hint Vertreib den Springer mit dem Bauern.] }
+6... Nfd7 { Schwarz stellt den Springer passiv, statt ihn nach d5 zu bringen. Droht: e5. [%cal Re7e5] }
+7. fxe4 { Du hast den Bauern zurück. [%hint Tausche Bauern und öffne die f-Linie.] }
+7... e6 { Schwarz stoppt d5, lässt aber dein großes Zentrum stehen. }
+8. Nf3 { Du entwickelst und deckst h4 und d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer aktiv.] }
+( 8. e5? { 8...c5 zerlegt dein Zentrum. Entwickle zuerst mit 8.Sf3. [%cal Rc7c5] } )
+( 8. d5? { 8...Lb4 nutzt die offenen Linien gegen deinen König. Entwickle zuerst mit 8.Sf3. [%cal Rf8b4] } )
+8... Nc6 { Schwarz greift d4 an. }
+9. Be3 { Du stützt d4. Mit Dd2 und 0-0-0 bist du fertig. [%cal Ge3d4] [%hint Befreie den Läufer auf eine aktive Diagonale.] }
+*

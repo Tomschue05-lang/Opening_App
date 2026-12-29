@@ -1,0 +1,19 @@
+[Event "Sicilian Wing Gambit: 2...e5"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4e5] [%hint Beginne mit dem Königsbauern.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. b4 { Das ist das Flügelgambit: Du lockst den c-Bauern von d4 weg. [%cal Gb4c5] [%hint Greif c5 mit dem b-Bauern an.] }
+2... e5 { Schwarz deckt c5 mit dem Läufer. [%cal Rf8c5] }
+3. bxc5 { Du tauschst. [%cal Gc5d6] [%hint Tausch auf c5.] }
+3... Bxc5 { Schwarz nimmt zurück. [%cal Rc5f2] }
+4. Nf3 { Du greifst e5 an. [%cal Gf3e5] [%hint Greif e5 an.] }
+4... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+5. Nc3 { Du deckst e4. [%cal Gc3e4] [%hint Deck e4.] }
+5... d5 { Schwarz greift e4 noch einmal an. [%cal Rd5e4] }
+6. Bb5+ { Du entwickelst dich mit Schach. [%cal Gb5e8] [%hint Gib Schach.] }
+6... Nbd7 { Schwarz verstellt. [%cal Rd7b6] }
+7. exd5 { Du nimmst den Bauern. [%cal Gd5d6] [%hint Nimm auf d5.] }
+7... O-O { Schwarz holt ihn später zurück. [%cal Rf8e8] }
+8. O-O { Dein König ist sicher. [%cal Gf1e1] [%hint Rochiere.] }
+*

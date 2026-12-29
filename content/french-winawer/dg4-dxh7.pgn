@@ -1,0 +1,27 @@
+[Event "French Defense, Winawer Variation: 5.Dg4 Se7 6.Dxg7 Tg8 7.Dxh7 cxd4 8.a3 Da5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e6 { Du bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+2. d4 { Weiß baut das volle Zentrum. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif das Zentrum an.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... Bb4 { Die Winawer-Variante: Du fesselst den Verteidiger von e4. [%cal Gb4c3,Gd5e4] [%hint Fessle den Sc3.] }
+4. e5 { Weiß schließt die Mitte. [%cal Re5f6] }
+4... c5 { Du greifst d4 an. [%cal Gc5d4] [%hint Greif die Bauernkette an.] }
+5. Qg4 { Weiß greift g7 sofort an. [%cal Rg4g7] }
+5... Ne7 { Du opferst g7 wie im vergifteten Bauern. [%cal Ge7f5] [%hint Entwickle, statt g7 zu decken.] }
+( 5... cxd4? { 6.Dxg7 gewinnt den Turm h8. Entwickle zuerst. [%cal Rg4g7] } )
+6. Qxg7 { Weiß nimmt. [%cal Rg7h8] }
+6... Rg8 { Du greifst die Dame an. [%cal Gg8g7] [%hint Greif die Dame mit dem Turm an.] }
+( 6... Rf8?! { 7.Sf3 deckt d4, dein Turm steht passiv. Greif die Dame an. [%cal Rg1f3] } )
+( 6... Ng6? { 7.Ld3 droht Lxg6, dein Th8 hängt dann. Greif die Dame an. [%cal Rf1d3] } )
+( 6... Kd7? { 7.a3 lässt deinen König in der Mitte stehen. Greif die Dame an. [%cal Ra2a3] } )
+7. Qxh7 { Weiß nimmt gierig weiter. [%cal Rh7g8] }
+7... cxd4 { Du greifst den gefesselten Sc3 an. [%cal Gd4c3] [%hint Greif den Sc3 an.] }
+( 7... Nbc6?! { 8.a3 löst die Fesselung auf. Greif den Sc3 an. [%cal Ra2a3] } )
+8. a3 { Weiß greift zurück an. [%cal Ra3b4] }
+8... Qa5 { Der a-Bauer ist gefesselt: Hinter ihm steht der Turm. [%cal Ga5a1,Gd4c3] [%hint Fessle den a-Bauern.] }
+( 8... Bxc3+?! { 9.bxc3 lässt den Vorteil verschwinden. Stell die Dame nach a5. [%cal Rb2c3] } )
+( 8... dxc3? { 9.axb4 lässt dir einen offenen König ohne Ausgleich. Stell die Dame nach a5. [%cal Ra3b4] } )
+*

@@ -6,8 +6,10 @@
   import type { Key } from '@lichess-org/chessground/types';
   import Board from '../components/Board.svelte';
   import ErrorNotice from '../components/ErrorNotice.svelte';
+  import '../components/lesson-layout.css';
   import { toApiError, type ApiError, type Opening, type OpeningOverview } from '../lib/api';
   import { START_FEN, uciMove } from '../lib/chess';
+  import { loadLesson } from '../lib/lessons/load';
   import { loadOpening, loadOverview, peekOpening, peekOverview } from '../lib/opening-cache';
   import { weakQueue } from '../lib/progress-core';
   import { progress, save } from '../lib/progress.svelte';
@@ -37,6 +39,8 @@
     }
   }
   if (!untrack(() => full && info)) load();
+  // Kapiteltexte vorladen: Beim Klick auf „Lernen“ steht das Brett dann ohne Lücke da
+  loadLesson(untrack(() => openingId)).catch(() => undefined);
 
   // ---------- Brett ----------
   interface Shown {
@@ -141,17 +145,6 @@
 {/if}
 
 <style>
-  /* Eigenes Raster, bis lesson-layout.css aus Z1 da ist: links frei für die Kapitel, Brett, rechts der Text */
-  .lesson-stage {
-    --gap: clamp(var(--s-4), 2vw, var(--s-6));
-    --board: min(100dvh - 8.5rem, 100vw - 40rem);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--board) minmax(0, 1fr);
-    align-items: center;
-    gap: var(--gap);
-    min-height: calc(100dvh - 7rem);
-  }
-
   /* Hereingleiten: nur seitlich, startet rechts außerhalb des Fensters */
   .fly {
     position: relative;
@@ -167,7 +160,6 @@
   .text {
     display: grid;
     gap: var(--s-4);
-    max-width: 24rem;
   }
   .text.enter {
     animation-delay: var(--dur-2);
@@ -205,27 +197,5 @@
     color: var(--ink);
     text-decoration: underline;
     text-underline-offset: 0.2em;
-  }
-
-  /* Mittlere Breite: Brett links, Text rechts. Handy: Brett oben. */
-  @media (max-width: 1023px) {
-    .lesson-stage {
-      --board: min(100dvh - 8.5rem, 58vw);
-      grid-template-columns: var(--board) minmax(0, 1fr);
-      min-height: 0;
-    }
-    .lesson-left {
-      display: none;
-    }
-  }
-  @media (max-width: 760px) {
-    .lesson-stage {
-      --board: min(100%, 100dvh - 22rem);
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .lesson-board {
-      width: var(--board);
-      margin-inline: auto;
-    }
   }
 </style>

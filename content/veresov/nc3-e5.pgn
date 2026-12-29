@@ -1,0 +1,19 @@
+[Event "Veresov: 2...e5 3.dxe5 d4 4.Se4 Sc6 5.Sf3 Lf5 6.Sg3 Lg6 7.a3 f6"]
+[Result "*"]
+
+1. d4 { Du nimmst die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz stoppt e4. [%cal Rd5e4] }
+2. Nc3 { Du willst trotzdem e4 spielen. [%cal Gc3e4] [%hint Unterstütze e4.] }
+2... e5 { Schwarz opfert einen Bauern. [%cal Re5d4] }
+3. dxe5 { Du nimmst an. [%cal Ge5d6] [%hint Nimm den Bauern.] }
+3... d4 { Schwarz jagt den Springer. [%cal Rd4c3] }
+4. Ne4 { Der Springer steht in der Mitte. [%cal Ge4f6,Ge4d6] [%hint Geh in die Mitte.] }
+4... Nc6 { Schwarz greift e5 an. [%cal Rc6e5] }
+5. Nf3 { Du deckst e5 und greifst d4 an. [%cal Gf3e5,Gf3d4] [%hint Deck e5.] }
+5... Bf5 { Schwarz greift e4 an. [%cal Rf5e4] }
+6. Ng3 { Du greifst den Läufer an. [%cal Gg3f5] [%hint Weich mit Angriff aus.] }
+6... Bg6 { Der Läufer weicht aus. [%cal Rg6c2] }
+7. a3 { Du nimmst Schwarz b4. [%cal Ga3b4] [%hint Verhindere ...Sb4 und ...Lb4+.] }
+7... f6 { Schwarz greift e5 an. [%cal Rf6e5] }
+8. e3 { Du löst die Mitte auf und behältst den Mehrbauern. [%cal Ge3d4] [%hint Greif d4 an.] }
+*

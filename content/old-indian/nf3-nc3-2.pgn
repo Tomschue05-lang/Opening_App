@@ -1,0 +1,20 @@
+[Event "Old Indian: 2.Sf3 d6 3.Sc3"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Kontrolliere e4.] }
+2. Nf3 { Weiß verzögert c4. [%cal Rf3e5] }
+2... d6 { Du bereitest ...e5 vor. [%cal Gd6e5] [%hint Nimm e5.] }
+3. Nc3 { Weiß will e4 spielen. [%cal Re2e4] }
+3... Nbd7 { Du bereitest ...e5 vor. [%cal Ge7e5] [%hint Stütze e5.] }
+4. e4 { Weiß nimmt die Mitte. [%cal Re4e5] }
+4... e5 { Du greifst d4 an. [%cal Ge5d4] [%hint Schlag in der Mitte zu.] }
+5. Bc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+5... Be7 { Du bereitest die Rochade vor. [%cal Ge8g8] [%hint Entwickle dich für die Rochade.] }
+6. O-O { Weiß rochiert. [%cal Rf1e1] }
+6... O-O { Dein König ist sicher, f7 ist gedeckt. [%cal Gf8f7] [%hint Rochiere.] }
+7. Re1 { Weiß stützt e4. [%cal Re1e4] }
+7... c6 { Du nimmst d5 und bereitest ...b5 vor. [%cal Gc6d5,Gb7b5] [%hint Nimm d5.] }
+8. a4 { Weiß stoppt ...b5. [%cal Ra4b5] }
+8... Re8 { Der Turm drückt nach ...exd4 auf e4. [%cal Ge8e4] [%hint Stelle den Turm gegen e4.] }
+*

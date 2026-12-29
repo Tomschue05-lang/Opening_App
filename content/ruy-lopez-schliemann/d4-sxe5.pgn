@@ -1,0 +1,24 @@
+[Event "Schliemann: 5.Sxe5 Sxe5 6.dxe5 c6 7.Sc3 cxb5"]
+[Result "*"]
+
+1. e4 { Weiß nimmt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Antworte symmetrisch.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern.] }
+3. Bb5 { Weiß greift den Wächter von e5 an. [%cal Rb5c6] }
+3... f5 { Du schlägst sofort gegen e4 zu. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+4. d4 { Weiß schlägt in der Mitte zurück. [%cal Rd4e5] }
+4... fxe4 { Du greifst den Springer an. [%cal Ge4f3] [%hint Nimm e4.] }
+( 4... exd4? { Nach exf5 steht dein Königsflügel offen. [%cal Re4f5] } )
+5. Nxe5 { Weiß nimmt zurück. [%cal Re5c6] }
+5... Nxe5 { Du tauschst den starken Springer. [%cal Ge5c4] [%hint Tausch.] }
+6. dxe5 { Weiß hat einen Bauern auf e5. [%cal Re5e6] }
+6... c6 { Du jagst den Läufer. [%cal Gc6b5] [%hint Frag den Läufer.] }
+7. Nc3 { Weiß opfert den Läufer. [%cal Rc3e4] }
+7... cxb5 { Du nimmst an. [%cal Gb5b4] [%hint Nimm den Läufer.] }
+8. Nxe4 { Weiß droht Sd6+. [%cal Re4d6] }
+8... d5 { Du nimmst Weiß das Feld d6. [%cal Gd5e4] [%hint Verhindere Sd6+.] }
+( 8... Nf6? { Weiß nimmt den Springer, sofort oder mit Sd6+. [%cal Re5f6] } )
+9. exd6 { Weiß nimmt im Vorbeigehen. [%cal Rd6d7] }
+9... Nf6 { Du greifst den Springer an. [%cal Gf6e4] [%hint Entwickle dich.] }
+*

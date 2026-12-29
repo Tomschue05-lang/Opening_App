@@ -48,4 +48,13 @@ text: Rubinstein: Der Springer greift den Läufer an und lässt e5 ungedeckt.
 
 ## Risiken
 - Achte nach der langen Rochade auf Sb5.
-- In den ruhigen 4.d3 und 4.d4 Linien ist das Spiel ausgeglichen.
+- Nach 4.d3 oder 4.d4 gibt es keinen Gabeltrick, und das Spiel ist ausgeglichen.
+
+## Praxis statt Engine
+Stockfish sieht +0,2, gut die Hälfte der Meisterpartien endet remis. Unter 1800 Elo entscheidet, wer die Gabeltricks auf e4 und d5 kennt.
+
+## Fallen zum Bestrafen
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
+
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Sc3 Sf6 4.Lc4 Sxe4 5.Lxf7+ Kxf7 6.Sxe4 d5 7.Seg5+ Kg8: **8.0-0?** Antwort: **8...h6** (+6,2 für dich, Häufigkeit etwa 16 %). Der Springer hat kein sicheres Feld.
+- Nach 1.e4 e5 2.Lc4 Sf6 3.Sc3 Sxe4 4.Sxe4 d5 5.Lxd5 Dxd5 6.d3 Sc6 7.Sf3 Lf5: **8.c4?** Antwort: **8...Dd7** (+3,9 für dich, Häufigkeit etwa 18 %). Der Bauer d3 bleibt schwach auf der offenen Linie.

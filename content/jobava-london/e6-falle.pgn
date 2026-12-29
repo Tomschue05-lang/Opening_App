@@ -1,0 +1,25 @@
+[Event "Jobava London: 3...e6 4.Sb5 Lb4+ 5.c3 La5 6.Sf3 c6?"]
+[Result "*"]
+
+1. d4 { Du besetzt die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz hält in der Mitte dagegen. [%cal Rd5e4] }
+2. Nc3 { Der Springer will nach b5, nicht nur nach e4. [%cal Gc3b5] [%hint Entwickle den Damenspringer vor den c-Bauern.] }
+2... Nf6 { Schwarz entwickelt und bewacht e4. [%cal Rf6e4] }
+3. Bf4 { Läufer und Springer zielen bald gemeinsam auf c7. [%cal Gf4c7] [%hint Stell den Läufer auf die Diagonale nach c7.] }
+3... e6 { Schwarz baut solide auf, sperrt aber den Lc8 ein. [%cal Rf8d6] }
+4. Nb5 { Du greifst c7 mit zwei Figuren an. [%cal Gb5c7,Gf4c7] [%hint Spring auf das Feld, von dem du c7 angreifst.] }
+4... Bb4+ { Schwarz will den Läufer nach a5 bringen und c7 decken. [%cal Rb4e1] }
+5. c3 { Du blockst das Schach und greifst den Läufer an. [%cal Gc3b4] [%hint Block das Schach mit einem Bauern.] }
+5... Ba5 { Von a5 deckt der Läufer c7. [%cal Ra5c7] }
+6. Nf3 { Du entwickelst und hältst den Druck auf c7. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+( 6. b4?! { 6...Lb6 bringt den Läufer in Sicherheit, und dein Damenflügel hat Löcher. Entwickle mit 6.Sf3. [%cal Ra5b6] } )
+6... c6 { Ein häufiger Fehler: Das Feld d6 ist offen. [%cal Rc6b5] }
+7. Nd6+ { Der Lf4 deckt den Springer, und der König verliert die Rochade. [%cal Gd6e8,Gf4d6] [%hint Spring mit Schach nach vorn statt zurück.] }
+( 7. b4? { 7...cxb5 8.bxa5 Dxa5 gewinnt einen Bauern für Schwarz. Spring mit 7.Sd6+ hinein. [%cal Rc6b5] } )
+( 7. Na3 { Spielbar, aber 7.Sd6+ gewinnt Material. [%cal Gb5a3] } )
+7... Ke7 { Der König deckt f7. [%cal Re7f7] }
+8. Qb3 { Du greifst b7 an und bereitest Da3 mit Abzugsschach vor. [%cal Gb3b7,Gb3a3] [%hint Bring die Dame an den Damenflügel.] }
+( 8. Nxc8+? { 8...Dxc8 befreit Schwarz von deinem stärksten Springer. Bring mit 8.Db3 die Dame dazu. [%cal Rd8c8] } )
+8... Bb6 { Der Läufer verstellt der Dame den Weg nach b7. [%cal Ra5b6] }
+9. Qa3 { Jeder Springerzug gibt jetzt Abzugsschach. [%cal Ga3e7,Gd6c8] [%hint Stell die Dame hinter den Springer.] }
+*

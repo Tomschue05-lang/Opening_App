@@ -1,0 +1,21 @@
+[Event "Old Indian: 4.dxe5 dxe5 5.Dxd8+ Kxd8 6.e4"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Kontrolliere e4.] }
+2. c4 { Weiß nimmt Raum am Damenflügel. [%cal Rc4d5] }
+2... d6 { Du bereitest ...e5 vor. [%cal Ge7e5] [%hint Stütze e5.] }
+3. Nc3 { Weiß will e4 spielen. [%cal Re2e4] }
+3... e5 { Du greifst d4 an, bevor Weiß fertig ist. [%cal Ge5d4] [%hint Schlag sofort in der Mitte zu.] }
+4. dxe5 { Weiß will die Damen tauschen. [%cal Re5f6,Rd1d8] }
+4... dxe5 { Du nimmst, der König darf nach d8. [%cal Ge5d4] [%hint Nimm zurück, keine Angst vor dem Tausch.] }
+( 4... Ng4? { Der Bauer fehlt dir. Nimm einfach zurück. [%cal Gd6e5] } )
+5. Qxd8+ { Weiß nimmt dir die Rochade. [%cal Rd8e8] }
+5... Kxd8 { Ohne Damen steht dein König in der Mitte gut. [%cal Gd8c7] [%hint Nimm mit dem König.] }
+6. e4 { Weiß nimmt Raum, schwächt aber d4. [%cal Re4d5] }
+6... Be6 { Du greifst c4 an. [%cal Ge6c4] [%hint Greif c4 an.] }
+7. Be3 { Weiß entwickelt sich. [%cal Re3a7] }
+7... Ng4 { Du jagst den Läufer. [%cal Gg4e3] [%hint Frag den Läufer.] }
+8. Bd2 { Der Läufer weicht aus. [%cal Rd2e1] }
+8... Bc5 { Du greifst f2 zweimal an. [%cal Gc5f2,Gg4f2] [%hint Ziel auf f2.] }
+*

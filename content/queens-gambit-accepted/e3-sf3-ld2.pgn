@@ -1,0 +1,23 @@
+[Event "Queen's Gambit Accepted: 4.Sf3 exd4 5.Lxc4 Lb4+ 6.Ld2 Lxd2+"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. e3 { Weiß will einfach auf c4 nehmen. [%cal Rf1c4] }
+3... e5 { Du nutzt aus, dass Weiß e5 nicht bewacht. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+( 3... b5? { 4.a4 greift b5 an, und nach 4...c6 5.axb5 cxb5 6.Df3 fällt a8. Halte c4 nicht fest. [%cal Ra2a4] } )
+4. Nf3 { Weiß entwickelt und gibt d4 frei. [%cal Rf3e5] }
+4... exd4 { Du nimmst den Bauern. [%cal Gd4e3] [%hint Nimm auf d4.] }
+5. Bxc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+5... Bb4+ { Du entwickelst mit Schach. [%cal Gb4e1] [%hint Gib Schach mit dem Läufer.] }
+( 5... dxe3? { 6.Lxf7+ Ke7 7.Db3 bringt deinen König in Not. Gib zuerst Schach. [%cal Rc4f7] } )
+6. Bd2 { Die ruhige Antwort. [%cal Rd2b4] }
+6... Bxd2+ { Du tauschst eine Figur. [%cal Gd2e1] [%hint Tausche die Läufer.] }
+( 6... dxe3? { 7.Lxb4 nimmt deinen Läufer, die Dame ist gedeckt. Tausche zuerst. [%cal Rd2b4] } )
+7. Qxd2 { Weiß nimmt mit der Dame. [%cal Rd2d4] }
+7... Nf6 { Du entwickelst statt Bauern zu jagen. [%cal Ge8g8] [%hint Entwickle den Königsspringer.] }
+8. exd4 { Weiß holt den Bauern. [%cal Rd4d5] }
+8... O-O { Dein König ist sicher, d4 bleibt allein. [%cal Gf8e8] [%hint Rochiere.] }
+*

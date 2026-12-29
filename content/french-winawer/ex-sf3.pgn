@@ -1,0 +1,23 @@
+[Event "French Defense, Winawer Variation: 4.exd5 exd5 5.Sf3 Sf6 6.Ld3 0-0 7.0-0 Lg4 8.Lg5 c6"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e6 { Du bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+2. d4 { Weiß baut das volle Zentrum. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif das Zentrum an.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... Bb4 { Die Winawer-Variante: Du fesselst den Verteidiger von e4. [%cal Gb4c3,Gd5e4] [%hint Fessle den Sc3.] }
+4. exd5 { Weiß tauscht in der Mitte. [%cal Rd1e2] }
+4... exd5 { Dein Lc8 ist frei. [%cal Gc8g4] [%hint Nimm mit dem Bauern.] }
+5. Nf3 { Weiß entwickelt. [%cal Rf3e5] }
+5... Nf6 { Du bereitest die Rochade vor. [%cal Ge8g8] [%hint Entwickle den Königsspringer.] }
+6. Bd3 { Weiß bereitet die Rochade vor. [%cal Re1g1] }
+6... O-O { Du rochierst. [%cal Gf8e8] [%hint Bring den König in Sicherheit.] }
+7. O-O { Weiß rochiert auch. [%cal Rc1g5] }
+7... Bg4 { Du fesselst den Sf3. [%cal Gg4f3] [%hint Fessle den Springer.] }
+8. Bg5 { Weiß fesselt auch und greift d5 an. [%cal Rg5f6,Rc3d5] }
+8... c6 { Du deckst d5. [%cal Gc6d5] [%hint Decke d5.] }
+( 8... h6? { 9.Lxf6 Dxf6 10.Sxd5 gewinnt einen Bauern. Decke d5. [%cal Rg5f6] } )
+( 8... Nbd7? { 9.Sxd5 gewinnt einen Bauern. Decke d5 mit dem c-Bauern. [%cal Rc3d5] } )
+( 8... Nc6?! { 9.Lxf6 gxf6 zerreißt deinen Königsflügel. Decke d5. [%cal Rg5f6] } )
+*

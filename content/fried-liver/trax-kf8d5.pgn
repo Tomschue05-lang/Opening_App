@@ -1,0 +1,27 @@
+[Event "Fried Liver Attack: 4...Lc5 5.Lxf7+ Kf8 mit 6...d5"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und gibst dem Läufer den Weg nach c4, Richtung f7. [%cal Gf1c4] [%hint Welcher Bauer macht deinem Königsläufer den Weg frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du greifst e5 an. Schwarz muss reagieren, bevor er in Ruhe aufbauen kann. [%cal Gf3e5] [%hint Was kann Schwarz jetzt nicht ignorieren?] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { f7 deckt nur der König. Darum zielt dein Läufer genau dorthin. [%cal Gc4f7] [%hint Welches schwarze Feld hat nur einen Verteidiger?] }
+3... Nf6 { Schwarz greift e4 an und lässt dafür Sg5 gegen f7 zu. [%cal Rf6e4] }
+4. Ng5 { Sg5 und Lc4 greifen f7 zweimal an. Jetzt, weil Schwarz noch nicht rochiert hat. [%cal Gg5f7,Gc4f7] [%hint Dein Läufer braucht Hilfe auf f7. Welche Figur kommt hin?] }
+( 4. d3 { Auch gut: Du deckst e4 und spielst ruhig weiter. [%cal Gd3e4] } )
+4... Bc5 { Der Traxler: Schwarz lässt f7 hängen und droht selbst auf f2. [%cal Rc5f2] }
+5. Bxf7+ { Mit Schach nimmst du f7, bevor Schwarz auf f2 schlagen kann. [%cal Gf7e8] [%hint Wie nimmst du auf f7, ohne Schwarz Zeit zu geben?] }
+( 5. Nxf7 { Auch gut, aber nach ...Lxf2+ wird es wild. [%cal Rc5f2] } )
+5... Kf8 { Der König geht zur Seite und greift den Läufer an. [%cal Rf8f7] }
+6. Bb3 { Von b3 bleibt der Läufer auf der Diagonale nach f7. [%cal Gb3f7] [%hint Wohin zieht der Läufer, um auf der Diagonale zu bleiben?] }
+6... d5 { Schwarz sperrt den Läufer und öffnet Linien. [%cal Rd5e4] }
+7. exd5 { Du nimmst den zweiten Bauern und greifst den Sc6 an. [%cal Gd5c6] [%hint Kannst du Material mit Tempo nehmen?] }
+7... Nd4 { Der Springer greift den Lb3 an. [%cal Rd4b3] }
+8. O-O { Zwei Bauern mehr: Jetzt geht die Sicherheit vor. [%cal Gf1f2] [%hint Was brauchst du, bevor du weiter Material jagst?] }
+( 8. d6? { 8...cxd6, und du gibst den Vorteil fast her. Rochiere. [%cal Rc7d6] } )
+8... Nxb3 { Schwarz tauscht deinen Läufer. [%cal Rd4b3] }
+9. axb3 { Du nimmst zur Mitte und öffnest die a-Linie. [%cal Ga1a7] [%hint Welcher Rückschlag öffnet eine Linie für den Turm?] }
+9... Qxd5 { Die Dame greift den Sg5 an. [%cal Rd5g5] }
+10. Nc3 { Entwickle mit Angriff auf die Dame. Auf ...Dxg5 gabelt d4 Dame und Läufer. [%cal Gc3d5] [%hint Wie entwickelst du dich mit Tempo?] }
+( 10. c4? { 10...Dd3 bringt die Dame tief in deine Stellung. Entwickle mit Sc3. [%cal Rd5d3] } )
+*

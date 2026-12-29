@@ -1,0 +1,21 @@
+[Event "Van Geet Opening: 2...d4 3.Sce2 d3"]
+[Result "*"]
+
+1. Nc3 { Der Van Geet: Du entwickelst zuerst den Springer und lässt deinen Plan offen. [%cal Gc3d5,Gc3e4] [%hint Entwickle den Damenspringer.] }
+1... d5 { Schwarz besetzt die Mitte. [%cal Rd5d4] }
+2. e4 { Du greifst d5 sofort an. [%cal Ge4d5] [%hint Greif d5 mit dem e-Bauern an.] }
+2... d4 { Schwarz jagt deinen Springer. [%cal Rd4c3] }
+3. Nce2 { Der Springer weicht aus und will nach g3. [%cal Ge2g3] [%hint Zieh den Springer nach e2.] }
+( 3. Nd5? { Der Springer steht dort allein, ...e5 und ...c6 fangen ihn. [%cal Re7e5] } )
+( 3. Nb5? { Mit ...a6 oder ...c6 muss der Springer weiter an den Rand. [%cal Rc7c6] } )
+3... d3 { Schwarz opfert einen Bauern, um dich zu bremsen. [%cal Rd3e2] }
+4. cxd3 { Du nimmst ihn und stärkst die Mitte. [%cal Gd3d4] [%hint Nimm mit dem c-Bauern.] }
+4... e5 { Schwarz bremst d4. [%cal Re5d4] }
+5. Nf3 { Du greifst e5 an. [%cal Gf3e5] [%hint Greif e5 mit dem Springer an.] }
+5... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+6. d4 { Du löst den Doppelbauern auf. [%cal Gd4e5] [%hint Rück den d-Bauern vor.] }
+6... exd4 { Schwarz nimmt. [%cal Rc8d7] }
+7. Qa4 { Du fesselst den Springer c6, d4 fällt gleich. [%cal Ga4c6,Ge2d4] [%hint Fessle den Springer c6 mit der Dame.] }
+7... Bd7 { Schwarz löst die Fesselung. [%cal Rc6b4] }
+8. Nexd4 { Du hast einen Mehrbauern und die Mitte. [%cal Gd4c6] [%hint Nimm auf d4 mit dem e-Springer.] }
+*

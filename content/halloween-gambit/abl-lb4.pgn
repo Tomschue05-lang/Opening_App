@@ -1,0 +1,20 @@
+[Event "Halloween Gambit: 4...Lb4"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4e5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält dagegen. [%cal Re5d4] }
+2. Nf3 { Du greifst e5 an. [%cal Gf3e5] [%hint Greif e5 an.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Nc3 { Du entwickelst dich ruhig, noch ahnt Schwarz nichts. [%cal Gc3e4] [%hint Entwickle den Damenspringer.] }
+3... Nf6 { Das Vierspringerspiel. [%cal Rf6e4] }
+4. Nxe5 { Das ist das Halloween-Gambit: ein Springer für die ganze Mitte. [%cal Ge5c6] [%hint Opfere den Springer auf e5.] }
+4... Bb4 { Schwarz greift e4 an. [%cal Rb4c3] }
+5. Nxc6 { Du hast einen Bauern mehr. [%cal Gc6d8] [%hint Tausch auf c6.] }
+( 5. Nd3? { Dann ist der Mehrbauer in Gefahr. Tausch auf c6. [%cal Rb4c3] } )
+5... bxc6 { Schwarz nimmt zurück. [%cal Rf6e4] }
+6. e5 { Du jagst den Springer. [%cal Ge5f6] [%hint Greif den Springer an.] }
+6... Qe7 { Schwarz fesselt den Bauern. [%cal Re7e5] }
+7. Qe2 { Du löst die Fesselung. [%cal Ge2e5] [%hint Stell die Dame hinter e5.] }
+7... Nd5 { Schwarz weicht aus. [%cal Rd5c3] }
+8. Nxd5 { Du tauschst, der Mehrbauer bleibt. [%cal Gd5e7] [%hint Tausch auf d5.] }
+*

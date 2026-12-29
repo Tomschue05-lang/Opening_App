@@ -1,0 +1,20 @@
+[Event "Ragozin: 5.e3 0-0 6.Ld3 c5 7.0-0"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stoppst e4. [%cal Gd5e4] [%hint Stell den Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 an. [%cal Rc4d5] }
+2... e6 { Du stützt d5. [%cal Ge6d5] [%hint Deck d5 mit dem e-Bauern.] }
+3. Nc3 { Weiß drückt auf d5 und will e4. [%cal Rc3d5,Rc3e4] }
+3... Nf6 { Du bewachst d5 und e4. [%cal Gf6d5,Gf6e4] [%hint Entwickle den Königsspringer.] }
+4. Nf3 { Weiß entwickelt sich. [%cal Rf3e5] }
+4... Bb4 { Das ist Ragozin: Du fesselst den Springer c3. [%cal Gb4c3] [%hint Fessle den Springer.] }
+5. e3 { Weiß baut sich ruhig auf. [%cal Re3d4] }
+5... O-O { Dein König ist sicher. [%cal Gc7c5] [%hint Rochiere.] }
+6. Bd3 { Weiß will rochieren. [%cal Rd3h7] }
+6... c5 { Du greifst d4 an. [%cal Gc5d4] [%hint Greif die Mitte an.] }
+7. O-O { Weiß rochiert. [%cal Rf1e1] }
+7... dxc4 { Der Läufer muss ein zweites Mal ziehen. [%cal Gc4d3] [%hint Tausch auf c4.] }
+8. Bxc4 { Weiß nimmt zurück. [%cal Rc4e6] }
+8... Nbd7 { Du stützt c5 und planst ...b6. [%cal Gb7b6,Gc8b7] [%hint Entwickle den Damenspringer nach d7.] }
+*

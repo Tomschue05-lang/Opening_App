@@ -1,0 +1,21 @@
+[Event "Schliemann: 7.c3 d6 8.b4 Lb6"]
+[Result "*"]
+
+1. e4 { Weiß nimmt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Antworte symmetrisch.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern.] }
+3. Bb5 { Weiß greift den Wächter von e5 an. [%cal Rb5c6] }
+3... f5 { Du schlägst sofort gegen e4 zu. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+4. d3 { Weiß stützt e4 ruhig. [%cal Rd3e4] }
+4... fxe4 { Du öffnest die f-Linie für deinen Turm. [%cal Ge4f3] [%hint Tausch auf e4.] }
+5. dxe4 { Weiß nimmt zurück. [%cal Rd1d8] }
+5... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle dich mit Angriff.] }
+6. O-O { Weiß rochiert und greift e5 wirklich an. [%cal Rf3e5,Rb5c6] }
+6... Bc5 { Dein Läufer zielt auf f2, die f-Linie hilft ihm. [%cal Gc5f2] [%hint Ziel auf f2.] }
+( 6... Nxe4? { Danach kommt Dd5 oder Te1 mit starkem Druck. [%cal Rd1d5,Rf1e1] } )
+7. c3 { Weiß plant b4 oder d-Linie. [%cal Rb2b4] }
+7... d6 { Du deckst e5. [%cal Gd6e5,Gc8g4] [%hint Deck e5.] }
+8. b4 { Weiß jagt den Läufer. [%cal Rb4c5] }
+8... Bb6 { Der Läufer bleibt auf der Diagonale. [%cal Gb6f2] [%hint Bleib auf der Diagonale.] }
+*

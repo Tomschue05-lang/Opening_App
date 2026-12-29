@@ -1,0 +1,22 @@
+[Event "Old Indian: 4.dxe5 dxe5 5.Sd5? Le6"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Kontrolliere e4.] }
+2. c4 { Weiß nimmt Raum am Damenflügel. [%cal Rc4d5] }
+2... d6 { Du bereitest ...e5 vor. [%cal Ge7e5] [%hint Stütze e5.] }
+3. Nc3 { Weiß will e4 spielen. [%cal Re2e4] }
+3... e5 { Du greifst d4 an, bevor Weiß fertig ist. [%cal Ge5d4] [%hint Schlag sofort in der Mitte zu.] }
+4. dxe5 { Weiß will die Damen tauschen. [%cal Re5f6,Rd1d8] }
+4... dxe5 { Du nimmst, der König darf nach d8. [%cal Ge5d4] [%hint Nimm zurück, keine Angst vor dem Tausch.] }
+( 4... Ng4? { Der Bauer fehlt dir. Nimm einfach zurück. [%cal Gd6e5] } )
+5. Nd5 { Weiß springt zu früh vor. [%cal Rd5f6] }
+5... Be6 { Du greifst den Springer an und entwickelst dich. [%cal Ge6d5,Gf6d5] [%hint Greif d5 noch einmal an.] }
+( 5... Nxd5? { Spielbar, aber ...Le6 behält den Druck. [%cal Gc8e6] } )
+6. Qa4+ { Weiß sucht ein Schach. [%cal Ra4e8] }
+6... c6 { Du verstellst und greifst d5 an. [%cal Gc6d5] [%hint Verstelle mit Angriff.] }
+7. Nc3 { Der Springer geht zurück. [%cal Rc3d5] }
+7... Na6 { Du entwickelst dich und zielst auf c5 und b4. [%cal Ga6c5,Ga6b4] [%hint Entwickle mit Blick auf die Dame.] }
+8. g3 { Weiß will Lg2 spielen. [%cal Rf1g2] }
+8... Bf5 { Der Läufer zielt auf c2, ...Sb4 droht. [%cal Gf5c2,Ga6b4] [%hint Ziel auf c2.] }
+*

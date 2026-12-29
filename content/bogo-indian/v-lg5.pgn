@@ -1,0 +1,20 @@
+[Event "Bogo-Indian Defense: 3.Lg5 Lb4+ 4.Sc3 h6 5.Lh4 c5"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Kontrollier das Feld e4.] }
+2. c4 { Weiß nimmt sich Raum. [%cal Rc4d5] }
+2... e6 { Du öffnest dem Läufer f8 den Weg. [%cal Gf8b4] [%hint Mach Platz für den Königsläufer.] }
+3. Bg5 { Weiß fesselt, bevor er sich deckt. [%cal Rg5f6] }
+3... Bb4+ { Du gibst Schach. [%cal Gb4e1] [%hint Gib Schach mit dem Läufer.] }
+4. Nc3 { Weiß stellt den Springer dazwischen. [%cal Rc3e4] }
+4... h6 { Du fragst den Läufer. [%cal Gh6g5] [%hint Vertreib den Läufer.] }
+5. Bh4 { Weiß hält die Fesselung. [%cal Rh4f6] }
+5... c5 { Du greifst d4 an. [%cal Gc5d4] [%hint Greif d4 mit dem c-Bauern an.] }
+6. d5 { Weiß weicht aus. [%cal Rd5e6] }
+6... d6 { Du hältst die Mitte fest. [%cal Gd6e5] [%hint Stütz deine Bauernkette.] }
+7. e3 { Weiß entwickelt sich. [%cal Rf1d3] }
+7... Bxc3+ { Du verdoppelst die Bauern. [%cal Gc3e1] [%hint Tausch auf c3.] }
+8. bxc3 { Weiß nimmt zurück. [%cal Rf1d3] }
+8... e5 { Die Mitte ist zu, die Bauern c3 und c4 bleiben schwach. [%cal Gb8d7] [%hint Schließ die Mitte.] }
+*

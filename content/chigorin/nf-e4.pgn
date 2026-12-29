@@ -1,0 +1,20 @@
+[Event "Chigorin Defense: 4.cxd5 Lxf3 5.gxf3 Dxd5 6.e4? Dxd4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. Nf3 { Weiß deckt d4. [%cal Rf3d4] }
+3... Bg4 { Du fesselst den Verteidiger. [%cal Gg4f3,Gc6d4] [%hint Fessle den Springer f3.] }
+4. cxd5 { Weiß greift den Springer an. [%cal Rd5c6] }
+4... Bxf3 { Du nimmst zuerst auf f3. [%cal Gf3d5] [%hint Schlag zuerst auf f3.] }
+5. gxf3 { Weiß nimmt mit dem g-Bauern. [%cal Rd5c6] }
+5... Qxd5 { Du holst d5 und greifst d4 an. [%cal Gd5d4] [%hint Nimm auf d5.] }
+6. e4 { Weiß greift die Dame an, d4 fällt. [%cal Re4d5] }
+6... Qxd4 { Du nimmst den Bauern. [%cal Gd4d1] [%hint Nimm auf d4.] }
+7. Qxd4 { Weiß tauscht in eine Springergabel. [%cal Rd4g7] }
+7... Nxd4 { Du drohst auf c2 und f3. [%cal Gd4c2,Gd4f3] [%hint Nimm mit dem Springer.] }
+8. Kd1 { Der König deckt c2. [%cal Rd1c2] }
+8... O-O-O { Du drohst ein Abzugsschach auf der d-Linie. [%cal Gd8d1,Gd4f3] [%hint Rochiere mit Drohung.] }
+*

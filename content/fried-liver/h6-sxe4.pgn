@@ -1,0 +1,31 @@
+[Event "Fried Liver Attack: 4...h6? 5.Sxf7 mit 6...Sxe4?: die Zwickmühle"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und gibst dem Läufer den Weg nach c4, Richtung f7. [%cal Gf1c4] [%hint Welcher Bauer macht deinem Königsläufer den Weg frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du greifst e5 an. Schwarz muss reagieren, bevor er in Ruhe aufbauen kann. [%cal Gf3e5] [%hint Was kann Schwarz jetzt nicht ignorieren?] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { f7 deckt nur der König. Darum zielt dein Läufer genau dorthin. [%cal Gc4f7] [%hint Welches schwarze Feld hat nur einen Verteidiger?] }
+3... Nf6 { Schwarz greift e4 an und lässt dafür Sg5 gegen f7 zu. [%cal Rf6e4] }
+4. Ng5 { Sg5 und Lc4 greifen f7 zweimal an. Jetzt, weil Schwarz noch nicht rochiert hat. [%cal Gg5f7,Gc4f7] [%hint Dein Läufer braucht Hilfe auf f7. Welche Figur kommt hin?] }
+( 4. d3 { Auch gut: Du deckst e4 und spielst ruhig weiter. [%cal Gd3e4] } )
+4... h6 { Schwarz vertreibt den Springer und vergisst f7. [%cal Rh6g5] }
+5. Nxf7 { Die Gabel trifft Dame und Turm, der Lc4 deckt. [%cal Gf7d8,Gf7h8] [%hint Du wirst angegriffen. Ist f7 noch gedeckt?] }
+( 5. Nf3?? { 5...Sxe4, und die Gabel ist verpasst. [%cal Rf6e4] } )
+( 5. Bxf7+?? { Nach 5...Ke7 6.Lg6 hxg5 hast du eine Figur weniger. [%cal Rh6g5] } )
+5... Qe7 { Die Dame rettet sich, der Turm nicht. [%cal Re7f7] }
+6. Nxh8 { Du gewinnst den Turm. [%cal Gh8g6] [%hint Was hat die Gabel eingebracht?] }
+6... Nxe4 { Schwarz nimmt einen Bauern und öffnet den Weg zum König. [%cal Re4f2] }
+7. Qh5+ { Der Weg zum König ist offen: Das Schach treibt ihn nach d8. [%cal Gh5e8] [%hint Wo ist der schwarze König ungeschützt?] }
+7... Kd8 { Der König läuft in die Springergabel. [%cal Re8d8] }
+8. Nf7+ { Schach, der König muss zurück. [%cal Gf7d8] [%hint Welche Figur steckt in der Ecke und kann mit Schach heraus?] }
+8... Ke8 { Jetzt steht der König hinter deinem Springer. [%cal Rd8e8] }
+9. Nxh6+ { Abzugsschach: Der Springer holt nebenbei einen Bauern. [%cal Gh5e8] [%hint Was passiert, wenn der Springer aus der Diagonale zieht?] }
+( 9. Nxe5+? { Holt den Bauern e5, verpasst aber mehr. Nimm mit dem Abzugsschach auf h6. [%cal Gh5e8] } )
+9... Kd8 { Der König muss wieder weg. [%cal Re8d8] }
+10. Nf7+ { Zurück nach f7, um das Abzugsschach neu zu laden. [%cal Gf7d8] [%hint Wie stellst du den Abzug wieder her?] }
+10... Ke8 { Der König steht wieder im Abzug. [%cal Rd8e8] }
+11. Ng5+ { Abzugsschach, diesmal greift der Springer e4 an. [%cal Gh5e8,Gg5e4] [%hint Wohin zieht der Springer mit Schach und Angriff?] }
+11... Kd8 { Der König weicht aus, e4 fällt. [%cal Re8d8] }
+12. Nxe4 { Du hast Turm und Springer mehr. [%cal Ge4f6] [%hint Was bringt das letzte Schach ein?] }
+*

@@ -1,0 +1,20 @@
+[Event "Tennison: 4...e5 5.Sf7 Dh4 6.Sxh8 Sh6 7.g3 Dh3"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte und machst Läufer und Dame Platz. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... d5 { Skandinavisch: Schwarz greift e4 sofort an. [%cal Rd5e4] }
+2. Nf3 { Du lässt e4 stehen und lockst den Bauern nach e4. [%cal Gf3g5] [%hint Entwickle, statt zu schlagen.] }
+2... dxe4 { Schwarz nimmt und greift den Springer an. [%cal Re4f3] }
+3. Ng5 { Der Springer greift e4 und f7 an. [%cal Gg5e4,Gg5f7] [%hint Spring nach vorn.] }
+3... f5 { Schwarz deckt e4, schwächt aber den König. [%cal Rf5e4] }
+4. Bc4 { Der Läufer schaut auf f7 und g8. [%cal Gc4g8,Gc4f7] [%hint Ziel auf den schwachen Königsflügel.] }
+4... e5 { Schwarz greift g5 mit der Dame an. [%cal Rd8g5] }
+5. Nf7 { Du gabelst Dame und Turm. [%cal Gf7d8,Gf7h8] [%hint Der Springer greift zwei Figuren an.] }
+( 5. Nxe4? { Verpass die Gabel nicht: Sf7 greift Dame und Turm an. [%cal Gg5f7] } )
+5... Qh4 { Schwarz droht Matt auf f2 nur scheinbar. [%cal Rh4f2] }
+6. Nxh8 { Du nimmst den Turm, der Läufer greift dazu g8 an. [%cal Gc4g8] [%hint Nimm den Turm.] }
+6... Nh6 { Schwarz deckt f7. [%cal Rh6g4] }
+7. g3 { Du jagst die Dame. [%cal Gg3h4] [%hint Frag die Dame.] }
+7... Qh3 { Die Dame verhindert deine Rochade. [%cal Rh3g2] }
+8. Bf1 { Der Läufer vertreibt die Dame. [%cal Gf1h3] [%hint Jag sie noch einmal.] }
+*

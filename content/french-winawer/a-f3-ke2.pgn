@@ -1,0 +1,19 @@
+[Event "French Defense, Winawer Variation: 4.f3? dxe4 5.fxe4 Dh4+ 6.Ke2 Lxc3"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e6 { Du bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+2. d4 { Weiß baut das volle Zentrum. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif das Zentrum an.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... Bb4 { Die Winawer-Variante: Du fesselst den Verteidiger von e4. [%cal Gb4c3,Gd5e4] [%hint Fessle den Sc3.] }
+4. f3 { Weiß stützt e4 und schwächt den König. [%cal Rf3e4] }
+4... dxe4 { Du nimmst. [%cal Ge4f3] [%hint Nimm auf e4.] }
+( 4... Qh4+?! { 5.g3 vertreibt die Dame. Tausche zuerst auf e4. [%cal Rg2g3] } )
+5. fxe4 { Jetzt ist die Diagonale zum König offen. [%cal Re4e5] }
+5... Qh4+ { Du gibst Schach und schaust auf e4. [%cal Gh4e1,Gh4e4] [%hint Gib Schach auf der offenen Diagonale.] }
+( 5... Nf6?! { 6.a3 löst die Fesselung auf. Gib Schach. [%cal Ra2a3] } )
+6. Ke2 { Die beste Antwort, der König steht aber offen. [%cal Rg1f3] }
+6... Bxc3 { Du schaltest den Verteidiger von e4 aus. [%cal Gh4e4] [%hint Schlag den Verteidiger von e4.] }
+( 6... Qxe4+? { 7.Sxe4 nimmt die Dame: Der Sc3 ist nicht mehr gefesselt. Tausche ihn zuerst. [%cal Rc3e4] } )
+*

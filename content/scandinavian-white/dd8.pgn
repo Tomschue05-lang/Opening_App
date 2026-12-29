@@ -1,17 +1,29 @@
 [Event "Skandinavisch mit Weiß: 3...Dd8"]
 [Result "*"]
 
-1. e4 { [%hint Der Königsbauer zwei Felder.] }
-1... d5 2. exd5 { [%hint Schlag auf d5.] }
-2... Qxd5 3. Nc3 { Tempo auf die Dame. [%cal Gc3d5] [%hint Entwickle mit Angriff auf die Dame.] }
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
+1... d5 { Schwarz greift e4 sofort an. Droht: dxe4. [%cal Rd5e4] }
+2. exd5 { Nimm den Bauern. [%hint Schlag auf d5.] }
+2... Qxd5 { Schwarz nimmt zurück, die Dame steht früh im Freien. }
+3. Nc3 { Dein Springer greift die Dame an und gewinnt Zeit. [%cal Gc3d5] [%hint Entwickle mit Angriff auf die Dame.] }
 3... Qd8 { Die Dame geht ganz zurück. }
 4. d4 { Freies Zentrum. [%csl Yd4] [%hint Besetze das Zentrum.] }
-4... Nf6 5. Nf3 { [%hint Entwickle den Königsspringer.] }
-5... Bg4 6. h3 { Frag den Läufer. [%cal Gh3g4] [%hint Stell dem Läufer auf g4 eine Frage.] }
+4... Nf6 { Schwarz entwickelt und kontrolliert e4. }
+5. Nf3 { Du entwickelst und kontrollierst e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+5... Bg4 { Schwarz fesselt den Sf3. }
+6. h3 { Frag den Läufer. [%cal Gh3g4] [%hint Stell dem Läufer auf g4 eine Frage.] }
 ( 6. Be2 { Auch gut, ruhiger. } )
-6... Bxf3 7. Qxf3 { Läuferpaar für dich. [%hint Nimm mit der Dame zurück.] }
-7... c6 8. Be3 { Deckt d4. [%cal Ge3d4] [%hint Decke d4 mit dem Läufer.] }
-8... e6 9. Bd3 { [%cal Gd3h7] [%hint Entwickle den Läufer Richtung Königsflügel.] }
-9... Nbd7 10. O-O { [%hint Rochiere.] }
-10... Bd6 11. Rad1 { Turm hinter d4. [%cal Gd1d4] [%hint Stell den Turm auf die d-Linie.] }
+6... Bxf3 { Schwarz tauscht. Du bekommst das Läuferpaar. Droht: Lxd1. [%cal Rf3d1] }
+7. Qxf3 { Läuferpaar für dich. [%hint Nimm mit der Dame zurück.] }
+7... c6 { Schwarz deckt b7 gegen deine Dame. }
+( 7... Qxd4?? { 8.Dxb7 nimmt den Bauern und gewinnt danach den Turm a8. Schwarz muss b7 mit 7...c6 decken. [%cal Rf3b7] } )
+( 7... Nc6? { 8.Lb5 fesselt den Springer, danach gewinnt ihn d5. Schwarz muss b7 mit 7...c6 decken. [%cal Rf1b5] } )
+( 7... e6? { 8.Dxb7 nimmt den Bauern umsonst. Schwarz muss b7 mit 7...c6 decken. [%cal Rf3b7] } )
+8. Be3 { Dein Läufer deckt d4. [%cal Ge3d4] [%hint Decke d4 mit dem Läufer.] }
+8... e6 { Schwarz öffnet dem Lf8 den Weg. }
+9. Bd3 { Dein Läufer schaut nach h7. [%cal Gd3h7] [%hint Entwickle den Läufer Richtung Königsflügel.] }
+9... Nbd7 { Schwarz deckt den Sf6. }
+10. O-O { Dein König ist sicher. [%cal Ga1d1] [%hint Bring den König in Sicherheit.] }
+10... Bd6 { Schwarz macht die Rochade frei. }
+11. Rad1 { Turm hinter d4. [%cal Gd1d4] [%hint Stell den Turm auf die d-Linie.] }
 *

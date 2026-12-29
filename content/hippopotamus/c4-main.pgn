@@ -1,0 +1,24 @@
+[Event "Hippopotamus: 4.e4 e6 5.Sf3 Se7 6.Le2"]
+[Result "*"]
+
+1. d4 { Weiß beginnt mit dem Damenbauern. [%cal Rd4e5] }
+1... g6 { Dein Aufbau bleibt derselbe. [%cal Gf8g7] [%hint Bereite ...Lg7 vor.] }
+2. c4 { Weiß nimmt Raum am Damenflügel. [%cal Rc4d5] }
+2... Bg7 { Der Läufer schaut auf d4. [%cal Gg7d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+3. Nc3 { Weiß stützt e4 und d5. [%cal Rc3e4,Rc3d5] }
+3... d6 { Du nimmst Weiß das Feld e5. [%cal Gd6e5] [%hint Kontrolliere e5.] }
+4. e4 { Weiß hat drei Bauern in der Mitte. [%cal Re4e5] }
+4... e6 { Du hältst d5 und f5. [%cal Ge6d5] [%hint Baue die Mauer weiter.] }
+5. Nf3 { Weiß entwickelt sich. [%cal Rf3e5] }
+5... Ne7 { Du entwickelst dich. [%cal Ge7c6,Ge8g8] [%hint Entwickle den Springer.] }
+6. Be2 { Weiß bereitet die Rochade vor. [%cal Re1g1] }
+6... O-O { Dein König ist sicher. [%cal Gf7f5] [%hint Bring den König weg.] }
+7. O-O { Weiß rochiert. [%cal Rf1e1] }
+7... b6 { Der Läufer c8 bekommt b7. [%cal Gc8b7] [%hint Mach b7 frei.] }
+8. Be3 { Weiß stützt d4. [%cal Re3d4] }
+8... Bb7 { Du greifst e4 an. [%cal Gb7e4] [%hint Greif e4 an.] }
+9. Qd2 { Weiß plant Lh6. [%cal Re3h6] }
+9... Nd7 { Du deckst e5 und c5. [%cal Gd7e5,Gd7f6] [%hint Entwickle den zweiten Springer.] }
+10. Bh6 { Weiß will deinen Läufer tauschen. [%cal Rh6g7] }
+10... Nf6 { Du greifst e4 zweimal an. [%cal Gf6e4,Gb7e4] [%hint Greif e4 an.] }
+*

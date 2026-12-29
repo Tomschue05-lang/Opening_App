@@ -2,21 +2,22 @@
 [Result "*"]
 
 1. d4 { Du besetzt das Zentrum und öffnest den Lc1. [%cal Gd4c5] [%hint Eröffne mit dem Damenbauern.] }
-1... c5
+1... c5 { Schwarz greift d4 sofort von der Seite an. Droht: cxd4. [%cal Rc5d4] }
 2. d5 { Der Bauer rückt vor und nimmt c6 und e6. [%cal Gd5c6,Gd5e6] [%hint Weich dem Tausch aus und gewinne Raum.] }
 2... e6 { Schwarz rüttelt sofort an deinem d5. [%cal Re6d5] }
 3. c4 { Der c-Bauer stützt d5 und hält den Keil. [%cal Gc4d5] [%hint Deck deinen Vorposten mit einem Nachbarbauern.] }
-3... exd5
+( 3. d6? { 3...Db6 greift d6 noch einmal an, und der Bauer geht verloren. Stütze d5 mit 3.c4. [%cal Rd8b6] } )
+3... exd5 { Schwarz öffnet die e-Linie. Du nimmst mit dem c-Bauern zurück und behältst d5. }
 4. cxd5 { Du schlägst zurück und behältst deinen Raumkeil. [%cal Gd5e6] [%hint Schlag so, dass der d-Bauer bleibt.] }
-4... d6
+4... d6 { Schwarz stoppt d6 und stützt c5. }
 5. Nc3 { Der Springer stützt d5 und macht e4 möglich. [%cal Gc3d5,Gc3e4] [%hint Bring eine Figur hinter deinen Vorposten.] }
 ( 5. e4 )
-5... Nf6
+5... Nf6 { Schwarz entwickelt und schaut auf e4 und d5. }
 6. e4 { Du nimmst die Mitte und deckst d5. [%cal Ge4d5] [%hint Stell den zweiten Zentrumsbauern auf.] }
-6... g6
+6... g6 { Schwarz macht dem Lf8 den Weg nach g7 frei. Dein Plan f4 und e5 kommt trotzdem. }
 7. f4 { Der f-Bauer bereitet den Vorstoß e5 vor. [%cal Ge4e5] [%hint Rüste den Durchbruch in der Mitte.] }
-7... Bg7
+7... Bg7 { Der Läufer bremst e5. Genau dieser Durchbruch ist aber dein Plan. }
 8. Bb5+ { Das Schach stört, der Sf6 muss oft zurück. [%cal Gb5e8] [%hint Nutze das Schachfeld für deinen Läufer.] }
-8... Nfd7
-9. a4 { Deckt den Lb5 und bremst den schwarzen Damenflügel. [%cal Ga4b5] [%hint Sichere deinen Läufer mit einem Randbauern.] }
+8... Nfd7 { Der Springer blockt, steht dort aber dem Lc8 im Weg. Das ist der Sinn deines Schachs. }
+9. a4 { Dein Bauer deckt den Lb5 und bremst den schwarzen Damenflügel. [%cal Ga4b5] [%hint Sichere deinen Läufer mit einem Randbauern.] }
 *

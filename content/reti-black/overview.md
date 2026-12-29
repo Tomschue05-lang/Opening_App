@@ -50,3 +50,12 @@ text: Tennison-Gambit: ...f5 jagt den Springer, du hast die Mitte.
 ## Risiken
 - ...e6 sperrt den Läufer c8 ein. Wenn möglich, zieh ihn vorher heraus.
 - Im Tennison öffnet ...f5 deinen König, rochiere lang und achte auf Lb5+.
+
+## Praxis statt Engine
+Stockfish gibt Weiß nur +0,2. Weiß droht früh nichts, will dich aber in eine fremde Struktur lenken. Mit ...d5 und einem festen Aufbau bleibst du auf bekanntem Boden.
+
+## Fallen zum Bestrafen
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
+
+- Nach 1.Sf3 d5 2.d3 Sf6 3.g3 c5 4.c4 g6 5.Da4+ Ld7 6.Db3 dxc4: **7.Dxb7?** Antwort: **7...Lc6 8.Dxa8 Lxa8** (+7,9 für dich, Häufigkeit etwa 31 %). Die Dame findet keinen guten Ausweg.
+- Nach 1.Sf3 d5 2.e4 dxe4 3.Sg5 e5 4.Sxe4 f5 5.Sg3 Le6: **6.Dh5+?** Antwort: **6...g6** (+2,6 für dich, Häufigkeit etwa 10 %). Die Dame verliert Zeit und du entwickelst mit Tempo.

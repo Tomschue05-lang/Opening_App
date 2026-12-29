@@ -1,0 +1,26 @@
+[Event "Scandinavian Gambits: 5.d4 Lb4+ 6.Ld2 De7 7.Le2"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... d5 { Du greifst e4 sofort an. [%cal Gd5e4] [%hint Greif den Bauern e4 an.] }
+2. exd5 { Weiß nimmt. [%cal Rd5e6] }
+2... Nf6 { Du holst den Bauern nicht sofort, sondern entwickelst dich. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
+3. c4 { Weiß hält den Mehrbauern fest. [%cal Rc4d5] }
+3... e6 { Isländisch: Du opferst einen Bauern für schnelle Figuren. [%cal Ge6d5] [%hint Öffne die Mitte.] }
+4. dxe6 { Weiß nimmt an. [%cal Re6f7] }
+4... Bxe6 { Dein Läufer ist entwickelt und greift c4 an. [%cal Ge6c4] [%hint Nimm mit dem Läufer.] }
+5. d4 { Weiß baut die Mitte auf. [%cal Rd4d5] }
+5... Bb4+ { Wieder ein Zug mit Tempo. [%cal Gb4e1] [%hint Gib Schach.] }
+6. Bd2 { Weiß stellt den Läufer dazwischen. [%cal Rd2b4] }
+6... Qe7 { Die Dame droht ein Abzugsschach auf der e-Linie. [%cal Ge7e1,Ge6c4] [%hint Stell die Dame gegen den König.] }
+( 6... Qxd4? { Lxb4 gewinnt eine Figur, denn c4 versperrt deiner Dame den Weg. [%cal Rd2b4] } )
+7. Be2 { Weiß schließt die e-Linie. [%cal Re2f3] }
+7... O-O { Dein König ist sicher, c4 läuft nicht weg. [%cal Gf8e8] [%hint Rochiere zuerst.] }
+( 7... Bxc4? { Da4+ gewinnt eine Figur. [%cal Rd1a4] } )
+8. Bxb4 { Weiß tauscht. [%cal Rb4e7] }
+8... Qxb4+ { Du nimmst mit Schach. [%cal Gb4e1] [%hint Nimm mit der Dame.] }
+9. Qd2 { Weiß bietet Damentausch an. [%cal Rd2b4] }
+9... Nc6 { Du greifst d4 an. [%cal Gc6d4] [%hint Greif d4 an.] }
+10. Nf3 { Weiß deckt d4. [%cal Rf3d4] }
+10... Ne4 { Dein Springer greift die Dame an. [%cal Ge4d2] [%hint Greif die Dame an.] }
+*

@@ -1,0 +1,18 @@
+[Event "Rossolimo and Moscow: 4...a6 5.Lxc6+ bxc6 6.e5 f6"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nf3 { Du entwickelst dich und schaust auf d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+2... Nc6 { Schwarz schaut auf d4 und e5. [%cal Rc6d4] }
+3. Bb5 { Rossolimo: Du willst auf c6 tauschen oder schnell rochieren. [%cal Gb5c6,Ge1g1] [%hint Greif den Springer c6 an.] }
+3... d6 { Schwarz hält e5 auf. [%cal Rc8d7] }
+4. O-O { Du rochierst. [%cal Gf1e1] [%hint Rochiere.] }
+4... a6 { Schwarz lässt den Tausch mit Schach zu. [%cal Ra6b5] }
+5. Bxc6+ { Du verdoppelst die Bauern. [%cal Gf3e5] [%hint Tausch mit Schach.] }
+( 5. Ba4? { ...b5 gewinnt Zeit, und ...c4 sperrt den Läufer ein. [%cal Rb7b5,Rc5c4] } )
+5... bxc6 { Schwarz hat einen Doppelbauern. [%cal Re7e5] }
+6. e5 { Bauernopfer auf Zeit: Nach ...dxe5 kommt Sxe5. [%cal Ge5d6,Gf3e5] [%hint Reiß die Bauern auf.] }
+6... f6 { Schwarz stützt e5 und schwächt seinen König. [%cal Rf6e5] }
+7. exd6 { Du öffnest die e-Linie. [%cal Gf1e1] [%hint Nimm auf d6.] }
+*

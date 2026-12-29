@@ -2,19 +2,19 @@
 [Result "*"]
 
 1. e4 { Du belegst die Mitte und öffnest dem Lf1 die Tür. [%hint Beginne mit dem Königsbauern.] }
-1... e5
-2. Nf3 { Greift sofort e5 an. [%cal Gf3e5] [%hint Entwickle und setz das Zentrum unter Druck.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Dein Springer greift sofort e5 an. [%cal Gf3e5] [%hint Entwickle und setz das Zentrum unter Druck.] }
 2... f6 { Grober Fehler: Der f-Bauer öffnet die Diagonale zum König. [%csl Yh5] }
 3. Nxe5 { Du opferst scheinbar: Die Diagonale zum König ist offen. [%csl Yh5] [%hint Schlag den Bauern, den f6 decken sollte.] }
 ( 3. Nc3? { Zu zahm: Der schwache f-Bauer bleibt ohne Strafe. } )
 3... fxe5 { Grober Fehler: Nach dem Schlagen kommt Dh5+. [%cal Gd1h5] }
 4. Qh5+ { Schach, und e5 hängt gleich mit. [%cal Gh5e8,Gh5e5] [%hint Nutze die offene Diagonale mit der Dame.] }
-4... g6
+4... g6 { Schwarz blockt und greift die Dame an. Droht: gxh5. [%cal Rg6h5] }
 5. Qxe5+ { Mit Schach holst du e5 und schaust auf h8. [%cal Ge5h8] [%hint Nimm den Bauern mit Schach.] }
-5... Qe7
+5... Qe7 { Schwarz blockt mit der Dame, aber der Th8 hängt. Droht: Dxe5. [%cal Re7e5] }
 6. Qxh8 { Du gewinnst den Turm und greifst h7 an. [%cal Gh8h7] [%hint Ernte die Ecke am Königsflügel.] }
-6... Qxe4+
+6... Qxe4+ { Schwarz holt sich einen Bauern mit Schach. Du hast aber den Turm. }
 7. Kd1 { Der König weicht aus und deckt c2. [%hint Geh mit dem König zur Seite.] }
-7... d5
-8. f3 { Vertreibt die Dame aus der Mitte. [%cal Gf3e4] [%hint Jag die Dame mit einem Bauern.] }
+7... d5 { Schwarz öffnet den Lc8. Droht: Lg4+. [%cal Rc8g4] }
+8. f3 { Dein Bauer vertreibt die Dame aus der Mitte. [%cal Gf3e4] [%hint Jag die Dame mit einem Bauern.] }
 *

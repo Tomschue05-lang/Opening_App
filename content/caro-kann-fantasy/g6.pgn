@@ -1,0 +1,21 @@
+[Event "Fantasy: 3...g6 4.Sc3 Lg7 5.Le3 Db6 6.Dd2 Dxb2 7.Tb1 Da3 8.h4 h5"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. f3 { Fantasy: Du deckst e4 mit einem Bauern. [%cal Gf3e4] [%hint Deck e4 mit einem Bauern.] }
+3... g6 { Schwarz will den Läufer nach g7 stellen. [%cal Rf8g7] }
+4. Nc3 { Du deckst e4. [%cal Gc3e4] [%hint Entwickle den Damenspringer.] }
+4... Bg7 { Der Läufer greift d4 an. [%cal Rg7d4] }
+5. Be3 { Du deckst d4. [%cal Ge3d4] [%hint Deck d4.] }
+5... Qb6 { Schwarz greift b2 an. [%cal Rb6b2] }
+6. Qd2 { Du opferst b2 für schnelle Entwicklung. [%cal Ga1b1,Ge1c1] [%hint Entwickle dich weiter.] }
+6... Qxb2 { Schwarz nimmt den Bauern. [%cal Rb2a1] }
+7. Rb1 { Du jagst die Dame. [%cal Gb1b2] [%hint Jag die Dame.] }
+7... Qa3 { Die Dame steht abseits. [%cal Ra3a2] }
+8. h4 { Du greifst an, während die Dame fehlt. [%cal Gh4h5] [%hint Greif am Königsflügel an.] }
+8... h5 { Schwarz stoppt den Bauern. [%cal Rh5g4] }
+9. Bd3 { Du entwickelst dich weiter. [%cal Gg1e2] [%hint Entwickle den Läufer.] }
+*

@@ -1,0 +1,20 @@
+[Event "Shilling and Rousseau: 5.Sxf7 Dxg2 6.Tf1 Dxe4+ 7.De2"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Rf1c4] }
+1... e5 { Du hältst dagegen. [%cal Gf8c5] [%hint Besetz ebenfalls die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern e5.] }
+3. Bc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+3... Nd4 { Shilling: Du bietest e5 als Köder an. [%cal Gd4f3] [%hint Spring in die Mitte.] }
+4. Nxe5 { Weiß nimmt den Köder. [%cal Re5f7] }
+4... Qg5 { Die Dame greift e5 und g2 zugleich an. [%cal Gg5e5,Gg5g2] [%hint Greif zwei Ziele mit der Dame an.] }
+5. Nxf7 { Weiß gabelt Dame und Turm, das verliert. [%cal Rf7g5,Rf7h8] }
+5... Qxg2 { Du ignorierst die Gabel und greifst den Turm h1 an. [%cal Gg2h1,Gg2e4] [%hint Nimm auf g2.] }
+6. Rf1 { Weiß rettet den Turm. [%cal Rf7h8] }
+6... Qxe4+ { Schach auf der offenen e-Linie. [%cal Ge4e1] [%hint Gib Schach.] }
+7. Qe2 { Weiß gibt die Dame, um das Matt zu verhindern. [%cal Re2e4] }
+7... Nxe2 { Du nimmst die Dame. [%cal Ge2c1] [%hint Nimm die Dame.] }
+8. Bxe2 { Weiß nimmt zurück. [%cal Rf7h8] }
+8... Kxf7 { Jetzt nimmst du auch den Springer. [%cal Ge4c2] [%hint Nimm den Springer.] }
+*

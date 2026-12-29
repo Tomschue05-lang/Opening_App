@@ -1,0 +1,18 @@
+[Event "Ruy Lopez, Berlin Defense: 4.Lxc6 dxc6 5.d3 Ld6 6.0-0 Lg4"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Stell dich symmetrisch in die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Decke e5 mit einer Figur.] }
+3. Bb5 { Spanisch: Weiß drückt auf den Verteidiger von e5. [%cal Rb5c6] }
+3... Nf6 { Die Berliner Verteidigung: Du greifst sofort e4 an. [%cal Gf6e4] [%hint Entwickle mit Gegenangriff.] }
+4. Bxc6 { Weiß tauscht sofort. [%cal Rf3e5] }
+4... dxc6 { Dein Lc8 wird frei. [%cal Gc8g4,Gd8d4] [%hint Nimm mit dem d-Bauern.] }
+5. d3 { Weiß deckt e4 und droht Sxe5. [%cal Rf3e5] }
+5... Bd6 { Du deckst e5. [%cal Gd6e5] [%hint Decke e5 mit dem Läufer.] }
+6. O-O { Weiß rochiert. [%cal Rc1g5] }
+6... Bg4 { Du fesselst den Sf3. [%cal Gg4f3] [%hint Fessle den Springer.] }
+7. h3 { Weiß fragt den Läufer. [%cal Rh3g4] }
+7... Bh5 { Du hältst die Fesselung. [%cal Gh5f3] [%hint Halte die Fesselung.] }
+*

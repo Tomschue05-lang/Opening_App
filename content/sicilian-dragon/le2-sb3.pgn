@@ -1,0 +1,29 @@
+[Event "Sicilian Defense, Dragon Variation: 6.Le2 Lg7 7.0-0 0-0 8.Le3 Sc6 9.Sb3 Le6"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... d6 { Du nimmst Weiß das Feld e5. [%cal Gd6e5] [%hint Kontrolliere e5 mit einem Bauern.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc5d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... g6 { Der Drache: Dein Läufer kommt auf die lange Diagonale. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+6. Be2 { Der ruhige Aufbau: Weiß rochiert kurz. [%cal Re1g1] }
+6... Bg7 { Der Läufer drückt auf d4. [%cal Gg7d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+7. O-O { Weiß rochiert. [%cal Rf2f4] }
+7... O-O { Du rochierst auch. [%hint Bring den König in Sicherheit.] }
+8. Be3 { Weiß stützt d4. [%cal Re3d4] }
+8... Nc6 { Du entwickelst und greifst d4 an. [%cal Gc6d4] [%hint Entwickle mit Druck auf d4.] }
+9. Nb3 { Weiß verhindert ...d5 und vermeidet den Tausch. [%cal Rb3c5] }
+9... Be6 { Der Läufer will nach c4 und kontrolliert d5. [%cal Ge6c4] [%hint Entwickle den Läufer mit Blick auf c4.] }
+10. f4 { Weiß droht f5 mit Angriff auf deinen Läufer. [%cal Rf4f5] }
+10... Rc8 { Der Turm kommt auf die offene Linie. [%cal Gc8c3] [%hint Stell den Turm auf die offene Linie.] }
+( 10... d5?! { 11.f5 greift deinen Läufer an und öffnet den Königsflügel. Spiel 10...Tc8. [%cal Rf4f5] } )
+11. Kh1 { Der König verlässt die Diagonale. [%cal Rf4f5] }
+11... a6 { Du bereitest ...b5 vor. [%cal Gb7b5] [%hint Bereite den Vorstoß am Damenflügel vor.] }
+12. Bf3 { Der Läufer stützt e4. [%cal Rf3e4] }
+12... b5 { Du nimmst Raum, ...Lc4 oder ...b4 folgt. [%cal Gb5b4,Ge6c4] [%hint Nimm Raum am Damenflügel.] }
+*

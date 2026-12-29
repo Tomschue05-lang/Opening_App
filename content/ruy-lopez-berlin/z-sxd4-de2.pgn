@@ -1,0 +1,21 @@
+[Event "Ruy Lopez, Berlin Defense: 5.Sxd4? Sxe4 6.De2 Sxd4 7.Dxe4+ De7"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Stell dich symmetrisch in die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Decke e5 mit einer Figur.] }
+3. Bb5 { Spanisch: Weiß drückt auf den Verteidiger von e5. [%cal Rb5c6] }
+3... Nf6 { Die Berliner Verteidigung: Du greifst sofort e4 an. [%cal Gf6e4] [%hint Entwickle mit Gegenangriff.] }
+4. d4 { Weiß öffnet die Mitte. [%cal Rd4e5] }
+4... exd4 { Du nimmst. [%cal Gf8e7] [%hint Tausche auf d4.] }
+5. Nxd4 { Weiß lässt e4 ungedeckt. [%cal Rd4c6] }
+5... Nxe4 { Du nimmst den Bauern. [%cal Gc6d4] [%hint Nimm e4.] }
+6. Qe2 { Weiß fesselt den Springer. [%cal Re2e4,Re2e8] }
+6... Nxd4 { Du tauschst mit Angriff auf die Dame. [%cal Gd4e2,Gd4b5] [%hint Nimm d4 mit Angriff auf die Dame.] }
+( 6... d5? { 7.Sxc6 nutzt die Fesselung aus. Nimm d4. [%cal Rd4c6] } )
+7. Qxe4+ { Weiß nimmt mit Schach. [%cal Re4e8,Re4d4] }
+7... Qe7 { Du bietest den Damentausch an. [%cal Ge7e4] [%hint Stell die Dame dazwischen.] }
+8. Qxe7+ { Weiß tauscht. [%cal Re7e8] }
+8... Bxe7 { Jetzt hängen Lb5 und c2. [%cal Gd4b5,Gd4c2] [%hint Nimm mit dem Läufer.] }
+*

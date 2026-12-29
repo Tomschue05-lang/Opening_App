@@ -1,0 +1,22 @@
+[Event "Sicilian Defense, Accelerated Dragon: 6.Sxc6 bxc6 7.Lc4 Dc7"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... Nc6 { Du kontrollierst d4 noch einmal. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc6d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... g6 { Der beschleunigte Drache: Ohne ...d6 kannst du später ...d5 in einem Zug spielen. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+5. Nc3 { Weiß entwickelt und lässt c4 aus. [%cal Rc3d5] }
+5... Bg7 { Dein Läufer greift d4 an. [%cal Gg7d4,Gc6d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+6. Nxc6 { Weiß tauscht früh. [%cal Rd1d4] }
+6... bxc6 { Du stärkst die Mitte. [%cal Gc6d5] [%hint Nimm mit dem Bauern.] }
+7. Bc4 { Der Läufer zielt auf f7. [%cal Rc4f7] }
+7... Qc7 { Du verhinderst e5, bevor der Springer kommt. [%cal Gc7e5] [%hint Kontrolliere e5 mit der Dame.] }
+8. O-O { Weiß rochiert. [%cal Re4e5] }
+8... Nf6 { Jetzt kann der Springer ruhig kommen. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+9. Qe2 { Weiß bereitet e5 vor. [%cal Re4e5] }
+9... d6 { Du stoppst e5 endgültig. [%cal Gd6e5] [%hint Nimm Weiß das Feld e5.] }
+*

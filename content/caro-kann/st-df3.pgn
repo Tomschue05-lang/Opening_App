@@ -1,12 +1,27 @@
-[Event "Caro-Kann: 2.Df3: 5.Sxd5? verliert den Springer"]
+[Event "?"]
 [Result "*"]
 
-1. e4 c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. Qf3 d5 { Einfach die Mitte besetzen. [%hint Greif e4 mit dem d-Bauern an.] }
-3. exd5 cxd5 { Zurück mit dem c-Bauern, die c-Linie wird halboffen. [%hint Nimm mit dem Bauern zurück.] }
-4. Nc3 Nf6 { Deckt d5 ein zweites Mal: mit Dame und Springer. [%cal Gf6d5] [%hint Decke d5 mit dem Königsspringer.] }
-5. Nxd5 { Ein Fehler: d5 ist zweimal gedeckt, der Springer geht für einen Bauern verloren. [%cal Gd8d5,Gf6d5] } Qxd5 { Mit der Dame zuerst, dann tauschst du die Damen. [%hint Nimm den Springer mit der Figur, die den Damentausch anbietet.] }
-6. Qxd5 Nxd5 { Eine Figur mehr ohne Damen: Jetzt nur noch tauschen. [%hint Nimm die Dame zurück.] }
-7. d4 Nc6 { Greift d4 an. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
-8. Nf3 e6 { Stützt den Sd5 und öffnet den Lf8. [%hint Öffne den Läufer f8.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. Qf3 { Weiß zieht die Dame früh heraus und hofft auf f7. Sie nimmt dem Sg1 sein Feld. }
+2... d5 { Greif die Mitte an, denn die Dame steht im Weg der eigenen Entwicklung. [%cal Gd5e4] [%hint Wie nutzt du die früh gezogene Dame?] }
+3. exd5 { Weiß tauscht. }
+3... cxd5 { Die c-Linie wird halboffen. [%cal Ga8c8] [%hint Womit nimmst du zurück und öffnest eine Linie?] }
+( 3... Qxd5?! { Nach dem Damentausch ist alles ruhig. Behalte die Damen, denn die weiße steht schlecht. [%cal Rf3d5] } 4. Nc3 4... Qxf3 )
+( 3... Bf5?? { Die Dame f3 schlägt den Läufer: 4.Dxf5. Sie bewacht die ganze f-Linie. [%cal Rf3f5] } 4. Qxf5 )
+4. Nc3 { Weiß greift d5 doppelt an. Droht: Dxd5. [%cal Rf3d5] }
+4... Nf6 { Die zweite Deckung: Dame und Springer halten d5. [%cal Gf6d5] [%hint Wie deckst du d5 ein zweites Mal und entwickelst?] }
+( 4... Bf5?? { Noch bewacht die Dame f5: 5.Dxf5. Erst wenn sie weg ist, kommt der Läufer dorthin. [%cal Rf3f5] } 5. Qxf5 )
+( 4... Nc6?! { Dein d5 hängt: 5.Dxd5. Deck ihn zuerst mit ...Sf6. [%cal Rf3d5] } 5. Qxd5 5... Bd7 6. Nf3 )
+5. Nxd5 { Ein Fehler: d5 ist doppelt gedeckt, der Springer geht für einen Bauern verloren. [%cal Gd8d5,Gf6d5] }
+5... Qxd5 { Nimm mit der Dame, sie bietet gleich den Damentausch an. [%hint Mit welcher Figur erzwingst du den Damentausch?] }
+( 5... Nxd5 { Auch gut: Die Figur gewinnst du so oder so. Mit der Dame erzwingst du gleich den Damentausch. [%cal Gd8d5] } 6. b3 6... Nf6 7. Bb2 )
+( 5... e6?? { 6.Sxf6+ rettet den Springer mit Schach. Nimm ihn sofort, solange er hängt. [%cal Rd5f6] } 6. Nxf6+ )
+6. Qxd5 { Weiß muss die Dame nehmen. }
+6... Nxd5 { Eine Figur mehr ohne Damen: Der Rest ist Tauschen. [%hint Wie holst du die Dame zurück?] }
+7. d4 { Weiß hält nur noch die Mitte. }
+7... Nc6 { Entwickeln mit Angriff auf d4. [%cal Gc6d4] [%hint Welche Figur entwickelst du gegen d4?] }
+( 7... e6 { Auch gut: Hier ist die Reihenfolge egal. Mit einer Figur mehr entwickelst du einfach alles. [%cal Gb8c6] } 8. Nf3 8... Nc6 )
+8. Nf3 { Weiß deckt d4. }
+8... e6 { Stützt den Sd5 und öffnet den Lf8. [%hint Wie stützt du den Springer?] }
 *

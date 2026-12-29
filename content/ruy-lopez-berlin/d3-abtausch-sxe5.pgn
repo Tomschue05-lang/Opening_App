@@ -1,0 +1,24 @@
+[Event "Ruy Lopez, Berlin Defense: 5.Lxc6 dxc6 6.Sxe5? Dd4: Figur gewonnen"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Stell dich symmetrisch in die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Decke e5 mit einer Figur.] }
+3. Bb5 { Spanisch: Weiß drückt auf den Verteidiger von e5. [%cal Rb5c6] }
+3... Nf6 { Die Berliner Verteidigung: Du greifst sofort e4 an. [%cal Gf6e4] [%hint Entwickle mit Gegenangriff.] }
+4. d3 { Weiß deckt e4 und spielt ruhig. [%cal Rd3e4] }
+4... Bc5 { Der Läufer zielt auf f2. [%cal Gc5f2] [%hint Entwickle den Läufer aktiv.] }
+( 4... a6? { 5.Lxc6 dxc6 6.Sxe5 gewinnt einen Bauern, denn e4 ist gedeckt. Entwickle den Läufer. [%cal Rb5c6,Rf3e5] } )
+5. Bxc6 { Weiß tauscht und schaut auf e5. [%cal Rf3e5] }
+5... dxc6 { Dein Lc8 wird frei. [%cal Gc8g4,Gd8d4] [%hint Nimm mit dem d-Bauern.] }
+6. Nxe5 { Mehr als jeder Zweite nimmt hier und verliert. [%cal Re5f7] }
+6... Qd4 { Du drohst Matt auf f2 und den Se5. [%cal Gd4f2,Gd4e5] [%hint Greif zwei Ziele mit der Dame an.] }
+( 6... O-O?! { 7.0-0 rettet alles. Spiel 6...Dd4. [%cal Re1g1] } )
+7. Be3 { Weiß deckt f2. [%cal Re3d4] }
+7... Qxe5 { Du gewinnst den Springer. [%cal Gc5e3] [%hint Nimm die Figur.] }
+( 7... Qxb2?! { 8.Sc4 greift die Dame an, du gewinnst weniger. Nimm den Springer. [%cal Re5c4] } )
+8. d4 { Weiß greift Dame und Läufer an. [%cal Rd4e5,Rd4c5] }
+8... Qxe4 { Du nimmst e4 und greifst g2 an. [%cal Ge4g2] [%hint Nimm einen Bauern mit Angriff auf g2.] }
+( 8... Bxd4?! { 9.Dxd4 Dxe4 lässt viel vom Vorteil liegen. Nimm e4. [%cal Rd1d4] } )
+*

@@ -1,0 +1,30 @@
+[Event "Latvian Gambit: 4.Sf3 fxe4 5.De2 De7 6.Sg1 Sc6 7.d3?: Turm gewonnen"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... f5 { Das Lettische Gambit: Statt e5 zu decken, greifst du sofort e4 an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+3. Nxe5 { Die beste Antwort: Weiß nimmt e5 und droht Dh5+. [%cal Rd1h5] }
+3... Qf6 { Du greifst den Springer an und machst Dh5+ harmlos. [%cal Gf6e5] [%hint Greif den Springer mit der Dame an.] }
+( 3... fxe4? { 4.Dh5+ g6 5.Sxg6 gewinnt Material. [%cal Rd1h5] } )
+( 3... d6? { 4.Dh5+ g6 5.Sxg6 gewinnt Material. [%cal Rd1h5] } )
+4. Nf3 { Der Springer geht nach f3 zurück. [%cal Re5f3] }
+4... fxe4 { Du nimmst e4 mit Angriff auf den Springer. [%cal Ge4f3] [%hint Nimm e4 mit Angriff.] }
+5. Qe2 { Weiß fesselt den Bauern e4. [%cal Re2e4] }
+5... Qe7 { Du deckst e4 und hebst die Fesselung auf. [%cal Ge7e4] [%hint Stell deine Dame gegenüber auf.] }
+( 5... d5?! { 6.d3 greift den gefesselten Bauern an. [%cal Rd2d3] } )
+6. Ng1 { Der Springer geht ganz zurück. [%cal Rf3g1] }
+6... Nc6 { Du entwickelst und schaust nach d4. [%cal Gc6d4] [%hint Entwickle mit Blick auf d4.] }
+( 6... Nf6?! { Auch gut, aber nur mit dem Sc6 droht ...Sd4. [%cal Rd2d3] } )
+7. d3 { Weiß greift e4 an und übersieht den Springersprung. [%cal Rd3e4] }
+7... Nd4 { Der Springer greift die Dame und c2 an. [%cal Gd4e2,Gd4c2] [%hint Spring mit Angriff auf die Dame.] }
+( 7... exd3? { 8.Dxe7+ tauscht die Damen, und dein Angriff ist weg. [%cal Re2e7] } )
+( 7... Nf6? { 8.dxe4 nimmt den Bauern, und dein Vorteil ist fast weg. [%cal Rd3e4] } )
+8. Qxe4 { Weiß nimmt den Bauern. [%cal Re2e4] }
+8... Nxc2+ { Die Gabel: König und Turm sind angegriffen. [%cal Gc2e1,Gc2a1] [%hint Greif König und Turm zugleich an.] }
+9. Kd1 { Der König greift den Springer an. [%cal Rd1c2] }
+9... Nxa1 { Du gewinnst den Turm. [%cal Gc2a1] [%hint Nimm den Turm.] }
+10. Qxe7+ { Weiß tauscht die Damen. [%cal Re4e7] }
+10... Bxe7 { Du hast einen ganzen Turm mehr. [%cal Gf8e7] [%hint Nimm mit dem Läufer zurück.] }
+*

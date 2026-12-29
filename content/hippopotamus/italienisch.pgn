@@ -1,0 +1,20 @@
+[Event "Hippopotamus: 2.Sf3 Lg7 3.Lc4 e6 mit ...d5"]
+[Result "*"]
+
+1. e4 { Weiß nimmt die Mitte. [%cal Re4d5] }
+1... g6 { Du machst dem Läufer Platz und lässt Weiß kommen. [%cal Gf8g7] [%hint Bereite ...Lg7 vor.] }
+2. Nf3 { Weiß entwickelt sich. [%cal Rf3e5] }
+2... Bg7 { Der Läufer schaut auf b2. [%cal Gg7b2] [%hint Stell den Läufer auf die lange Diagonale.] }
+3. Bc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+3... e6 { Du machst die Diagonale zu. [%cal Ge6d5] [%hint Verstelle den Läufer.] }
+4. O-O { Weiß rochiert. [%cal Rf1e1] }
+4... Ne7 { Du bereitest ...d5 vor. [%cal Gd7d5] [%hint Stütze d5.] }
+5. d3 { Weiß spielt ohne d4. [%cal Rd3e4] }
+5... d5 { Ohne Bauer auf d4 schlägst du sofort zu. [%cal Gd5c4,Gd5e4] [%hint Nimm die Mitte mit Tempo.] }
+6. exd5 { Weiß tauscht. [%cal Rd5e6] }
+6... exd5 { Du greifst den Läufer an. [%cal Gd5c4] [%hint Nimm mit dem Bauern.] }
+7. Bb3 { Der Läufer weicht aus. [%cal Rb3d5] }
+7... O-O { Dein König ist sicher. [%cal Gf8e8] [%hint Rochiere.] }
+8. d4 { Weiß stoppt deinen d-Bauern. [%cal Rd4e5] }
+8... Bg4 { Du fesselst den Springer. [%cal Gg4f3] [%hint Fessle den Verteidiger von d4.] }
+*

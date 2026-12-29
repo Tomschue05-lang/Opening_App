@@ -1,0 +1,24 @@
+[Event "Chigorin Defense: 6.d5 Se5 7.Sxe5? Lxd1"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. Nc3 { Weiß greift d5 noch einmal an. [%cal Rc3d5] }
+3... dxc4 { Du nimmst, denn d4 hat gerade weniger Schutz. [%cal Gd8d4] [%hint Nimm auf c4.] }
+4. Nf3 { Weiß deckt d4. [%cal Rf3d4] }
+4... Nf6 { Du bremst den Vorstoß e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+( 4... Bg4? { Nach d5 und Se5 hängt der Läufer g4. [%cal Rd4d5,Rf3e5] } )
+5. e4 { Weiß nimmt sich die ganze Mitte. [%cal Rf1c4] }
+5... Bg4 { Du fesselst den Verteidiger von d4. [%cal Gg4f3,Gc6d4] [%hint Fessle den Springer f3.] }
+6. d5 { Weiß jagt den Springer. [%cal Rd5c6] }
+6... Ne5 { Du greifst f3 und c4 im Blick an. [%cal Ge5f3,Gg4f3] [%hint Stell den Springer in die Mitte.] }
+( 6... Nb4? { Da4+ greift König und Springer an. [%cal Rd1a4] } )
+7. Nxe5 { Weiß glaubt an einen Trick, aber seine Dame hängt. [%cal Re5g4] }
+7... Bxd1 { Du nimmst die Dame. [%cal Gd1g4] [%hint Nimm die Dame.] }
+8. Nxd1 { Weiß hat nur zwei Figuren dafür. [%cal Re5c4] }
+8... Nxe4 { Du holst dir auch noch e4. [%cal Gd8d5] [%hint Nimm den Bauern e4.] }
+9. Bxc4 { Weiß hofft auf f7. [%cal Rc4f7] }
+9... Nd6 { Du deckst f7 und greifst c4 an. [%cal Gd6c4,Gd6f7] [%hint Deck f7 mit Tempo.] }
+*

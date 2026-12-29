@@ -1,0 +1,24 @@
+[Event "Grand Prix: 5...Sf6 6.e5 Sg4 7.Lxc6 dxc6 8.h3 Sh6"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nc3 { Du kontrollierst d5 und bereitest f4 vor. [%cal Gc3d5] [%hint Entwickle erst den Damenspringer.] }
+2... Nc6 { Schwarz schaut auf d4. [%cal Rc6d4] }
+3. f4 { Grand Prix: Dein f-Bauer führt den Angriff an. [%cal Gf4f5] [%hint Stoß den f-Bauern vor.] }
+3... g6 { Schwarz will den Läufer nach g7 stellen. [%cal Rf8g7] }
+4. Nf3 { Dein Springer kontrolliert e5 und d4. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+4... Bg7 { Der Läufer zielt auf d4 und b2. [%cal Rg7d4] }
+5. Bb5 { Du drohst, auf c6 die Bauern zu verdoppeln. [%cal Gb5c6] [%hint Greif den Springer c6 an.] }
+5... Nf6 { Schwarz lädt e5 ein. [%cal Rf6e4] }
+6. e5 { Du nimmst Raum mit Tempo. [%cal Ge5f6] [%hint Jag den Springer.] }
+( 6. d3? { Nutz die Gelegenheit: e5 gewinnt Raum mit Tempo. [%cal Ge4e5] } )
+6... Ng4 { Der Springer steht unsicher. [%cal Rg4e3] }
+7. Bxc6 { Du tauschst zuerst. [%cal Gh2h3] [%hint Verdopple die Bauern.] }
+7... dxc6 { Schwarz öffnet den Läufer c8. [%cal Rc8f5] }
+8. h3 { Du jagst den Springer an den Rand. [%cal Gh3g4] [%hint Greif den Springer an.] }
+8... Nh6 { Am Rand hat der Springer wenig Felder. [%cal Rh6f5] }
+9. O-O { Du rochierst. [%cal Gf1f4] [%hint Rochiere.] }
+9... O-O { Schwarz rochiert. [%cal Rh6f5] }
+10. d3 { Dein Läufer c1 kommt ins Spiel. [%cal Gc3e4] [%hint Öffne den Läufer c1.] }
+*

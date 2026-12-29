@@ -1,0 +1,33 @@
+[Event "Stafford Gambit: 7.Lg5 Dd4: Doppelangriff auf h2 und g5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nf6 { Statt e5 zu decken, greifst du e4 an. [%cal Gf6e4] [%hint Greif zurück an, statt zu decken.] }
+3. Nxe5 { Weiß nimmt den Bauern. [%cal Re5f7] }
+3... Nc6 { Das Stafford-Gambit: Du gibst einen Bauern für schnelle Entwicklung und viele Fallen. [%cal Gc6e5] [%hint Fordere den Springer mit deinem Damenspringer heraus.] }
+4. Nxc6 { Weiß tauscht und hat einen Bauern mehr. [%cal Re5c6] }
+4... dxc6 { Deine Dame und der Lc8 haben jetzt freie Bahn. [%cal Gc8g4] [%hint Nimm so zurück, dass deine Figuren frei werden.] }
+5. d3 { Weiß deckt e4. [%cal Rd3e4] }
+5... Bc5 { Der Läufer zielt auf f2, gleich kommt ...Sg4. [%cal Gc5f2] [%hint Entwickle den Läufer gegen den schwächsten Punkt.] }
+6. Be2 { Weiß bewacht g4 und will rochieren. [%cal Re2g4] }
+6... h5 { Du stützt ...Sg4 und willst später die h-Linie öffnen. [%cal Gh5g4] [%hint Bereite den Sprung nach g4 vor.] }
+( 6... O-O?! { Zu ruhig: Weiß rochiert auch und hat einfach einen Bauern mehr. } )
+( 6... Qd4?! { 7.0-0 deckt f2, danach verliert deine Dame Zeit. [%cal Re1g1] } )
+7. Bg5 { Weiß fesselt den Springer. [%cal Rg5f6] }
+7... Qd4 { Die Dame verlässt die Fesselung und droht Matt auf f2. [%cal Gd4f2,Gd4b2] [%hint Geh mit der Dame in die Mitte.] }
+( 7... Nxe4? { Hier geht das nicht: Nach 8.Lxd8 Lxf2+ 9.Kf1 hat der König ein Fluchtfeld. [%cal Rg5d8,Re1f1] } )
+( 7... Bxf2+? { Nach 8.Kxf2 Sxe4+ 9.dxe4 Dxg5 fehlt dir eine Figur. [%cal Re1f2] } )
+8. O-O { Weiß deckt f2. [%cal Rf1f2] }
+8... Ng4 { Du greifst f2 noch einmal an. [%cal Gg4f2] [%hint Spring zum König.] }
+( 8... Bg4? { 9.c3 vertreibt die Dame, und Weiß behält den Mehrbauern. [%cal Rc2c3] } )
+9. Bxg4 { Weiß tauscht den Angreifer. [%cal Re2g4] }
+9... hxg4 { Die h-Linie ist offen. [%cal Gh8h2] [%hint Nimm mit dem h-Bauern.] }
+( 9... Bxg4?! { So bleibt die h-Linie zu, und dein Turm greift nicht mit an. [%cal Rd1c1] } )
+10. c3 { Weiß greift die Dame an und übersieht ihr nächstes Feld. [%cal Rc3d4] }
+10... Qe5 { Doppelangriff: Du drohst Matt auf h2 und greifst den Lg5 an. [%cal Ge5h2,Ge5g5] [%hint Such ein Feld mit zwei Drohungen.] }
+( 10... Qd6? { 11.e5 greift die Dame an und versperrt den Weg nach h2. [%cal Re4e5] } )
+11. Re1 { Der Turm macht f1 für den König frei. [%cal Rg1f1] }
+11... Qxg5 { Du gewinnst den Läufer. [%cal Ge5g5] [%hint Hol dir den Läufer.] }
+*

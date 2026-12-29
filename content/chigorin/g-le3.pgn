@@ -1,0 +1,29 @@
+[Event "Chigorin Defense: 5.e4 Lg4 6.Le3 e6 7.Lxc4 Lb4 8.Dc2"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. Nc3 { Weiß greift d5 noch einmal an. [%cal Rc3d5] }
+3... dxc4 { Du nimmst, denn d4 hat gerade weniger Schutz. [%cal Gd8d4] [%hint Nimm auf c4.] }
+4. Nf3 { Weiß deckt d4. [%cal Rf3d4] }
+4... Nf6 { Du bremst den Vorstoß e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+( 4... Bg4? { Nach d5 und Se5 hängt der Läufer g4. [%cal Rd4d5,Rf3e5] } )
+5. e4 { Weiß nimmt sich die ganze Mitte. [%cal Rf1c4] }
+5... Bg4 { Du fesselst den Verteidiger von d4. [%cal Gg4f3,Gc6d4] [%hint Fessle den Springer f3.] }
+6. Be3 { Weiß deckt d4 noch einmal. [%cal Re3d4] }
+6... e6 { Du öffnest den Weg für den Läufer f8. [%cal Gf8b4] [%hint Mach Platz für den Königsläufer.] }
+7. Bxc4 { Weiß holt den Bauern zurück. [%cal Rc4d5] }
+7... Bb4 { Du fesselst den Verteidiger von e4. [%cal Gb4c3,Gf6e4] [%hint Greif den Springer c3 an.] }
+8. Qc2 { Weiß deckt c3 und e4. [%cal Rc2e4] }
+( 8. O-O? { ...Lxc3 bxc3 Sxe4 gewinnt den Mittelbauern. [%cal Gb4c3,Gf6e4] } )
+8... O-O { Dein König ist sicher, der Druck bleibt. [%cal Gf6e4] [%hint Rochiere.] }
+( 8... Bxf3?! { Zu früh: Nach gxf3 öffnet ...e5 die Mitte gegen deinen eigenen König. [%cal Rg2f3] } )
+9. Rd1 { Weiß stützt d4 mit dem Turm. [%cal Rd1d4] }
+( 9. O-O? { ...Lxf3 gxf3 Sxd4 gewinnt den Mittelbauern. [%cal Gg4f3,Gc6d4] } )
+( 9. Be2? { ...Lxf3 Lxf3 Sxd4: d4 war nicht genug gedeckt. [%cal Gg4f3,Gc6d4] } )
+9... Bxf3 { Du reißt den weißen Königsflügel auf. [%cal Gf3d1] [%hint Tausch auf f3.] }
+10. gxf3 { Weiß nimmt zurück, sein König hat kein Zuhause mehr. [%cal Rf3g4] }
+10... Nh5 { Der Springer will nach f4, die Dame nach h4. [%cal Gh5f4,Gd8h4] [%hint Schick den Springer Richtung f4.] }
+*

@@ -1,0 +1,21 @@
+[Event "Caro-Kann Panov Attack: 4...dxc4 5.Lxc4 b5"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Nimm die zweite Hälfte der Mitte.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. exd5 { Du tauschst, um gleich mit c4 anzugreifen. [%cal Gd5c6] [%hint Tausch in der Mitte.] }
+3... cxd5 { Schwarz nimmt zurück, c6 ist wieder frei. [%cal Rb8c6] }
+4. c4 { Das ist der Panow-Angriff: Du greifst d5 sofort an. [%cal Gc4d5] [%hint Greif d5 mit einem Bauern an.] }
+4... dxc4 { Schwarz gibt die Mitte auf. [%cal Rc4d3] }
+5. Bxc4 { Du nimmst und zielst auf f7. [%cal Gc4f7] [%hint Nimm auf c4.] }
+5... b5 { Ein Fehler: Die Diagonale nach a8 ist offen. [%cal Rb5c4] }
+6. Qf3 { Doppelangriff auf f7 und a8. [%cal Gf3f7,Gf3a8] [%hint Ziel auf zwei Punkte zugleich.] }
+( 6. Bd5? { Dann nimmt die Dame den Läufer. [%cal Rd8d5] } )
+( 6. Bb3? { Verpass Df3 nicht: f7 und a8 hängen. [%cal Gd1f3] } )
+6... bxc4 { Schwarz nimmt den Läufer. [%cal Rc8b7] }
+7. Qxa8 { Du gewinnst den Turm. [%cal Ga8b8] [%hint Nimm den Turm.] }
+7... Qc7 { Die Dame deckt b8 und will deine Dame fangen. [%cal Rc8b7] }
+8. Nc3 { Du entwickelst dich, der Springer hilft der Dame heraus. [%cal Gc3d5,Gc3b5] [%hint Entwickle den Damenspringer.] }
+*

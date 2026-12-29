@@ -1,0 +1,31 @@
+[Event "Semi-Slav Defense: 3.Sc3 e6 4.Sf3 dxc4 5.a4 Lb4 6.e3 b5 7.Ld2 a5"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 an. [%cal Rc4d5] }
+2... c6 { Du stützt d5 mit dem c-Bauern. [%cal Gc6d5] [%hint Stütz d5, ohne den e-Bauern zu ziehen.] }
+3. Nc3 { Weiß entwickelt den Damenspringer zuerst. [%cal Rc3d5] }
+3... e6 { Die Dreieck-Stellung: ...dxc4 mit ...b5 wird zur echten Drohung. [%cal Gd5c4] [%hint Stütz d5 ein zweites Mal.] }
+4. Nf3 { Weiß lässt c4 ungedeckt. [%cal Rf3e5] }
+4... dxc4 { Die Noteboom-Variante: Du nimmst und hältst. [%cal Gb7b5] [%hint Nimm auf c4.] }
+5. a4 { Weiß verhindert ...b5. [%cal Ra4b5] }
+5... Bb4 { Der gefesselte Springer kann b5 nicht mehr angreifen. [%cal Gb4c3] [%hint Fessle den Springer c3.] }
+6. e3 { Weiß greift c4 an. [%cal Rf1c4] }
+6... b5 { Du deckst c4. [%cal Gb5c4] [%hint Decke den Bauern c4.] }
+7. Bd2 { Weiß löst die Fesselung und droht auf b5. [%cal Rc3b5] }
+7... a5 { Du stützt b4 und bereitest den Tausch vor. [%cal Ga5b4] [%hint Decke den Läufer b4.] }
+8. axb5 { Weiß nimmt. [%cal Rb5c6] }
+8... Bxc3 { Erst tauschen, dann nehmen. [%cal Gc3d2] [%hint Tausche zuerst auf c3.] }
+( 8... cxb5? { 9.Sxb5 nimmt den Bauern und greift b4 an. Tausche zuerst auf c3. [%cal Rc3b5] } )
+9. Bxc3 { Weiß nimmt mit dem Läufer. [%cal Rc3a5] }
+9... cxb5 { Deine Bauern a5, b5 und c4 sind verbunden. [%cal Gb5b4] [%hint Nimm auf b5.] }
+10. b3 { Weiß bricht die Kette auf. [%cal Rb3c4] }
+10... Bb7 { Du entwickelst und deckst a8. [%cal Gb7f3] [%hint Stell den Läufer auf die lange Diagonale.] }
+( 10... b4? { 11.Lxb4 axb4 12.Txa8 gewinnt die Qualität. Entwickle den Läufer. [%cal Rc3b4] } )
+11. bxc4 { Weiß bekommt zwei Zentrumsbauern. [%cal Rc4b5] }
+11... b4 { Du bekommst zwei verbundene Freibauern. [%cal Gb4c3,Ga5a4] [%hint Zieh am Bauern c4 vorbei.] }
+12. Bb2 { Der Läufer stützt das Zentrum. [%cal Rd4d5] }
+12... Nf6 { Du entwickelst und bewachst d5 und e4. [%cal Gf6e4,Gf6d5] [%hint Entwickle den Königsspringer.] }
+( 12... Bxf3? { 13.Dxf3 greift a8 an, dein bester Läufer ist weg. Entwickle den Springer. [%cal Rd1f3] } )
+*

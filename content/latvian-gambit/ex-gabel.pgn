@@ -1,0 +1,30 @@
+[Event "Latvian Gambit: 3.exf5 e4 4.Sd4 Sf6 5.d3 c5 6.Sb3: Gabel auf c4"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... f5 { Das Lettische Gambit: Statt e5 zu decken, greifst du sofort e4 an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+3. exf5 { Weiß nimmt den Bauern. [%cal Re4f5] }
+3... e4 { Du jagst den Springer und gewinnst Raum. [%cal Ge4f3] [%hint Vertreibe den Springer.] }
+4. Nd4 { Der Springer geht in die Mitte und deckt f5. [%cal Rd4f5] }
+4... Nf6 { Du deckst e4 und verhinderst Dh5+. [%cal Gf6h5,Gf6e4] [%hint Entwickle und stoppe Dh5+.] }
+( 4... d5? { 5.Dh5+ trifft deinen offenen König. Deck h5 zuerst mit dem Springer. [%cal Rd1h5] } )
+5. d3 { Weiß greift e4 an. [%cal Rd3e4] }
+5... c5 { Du vertreibst den Springer. [%cal Gc5d4] [%hint Greif den Springer mit dem Bauern an.] }
+( 5... d5? { 6.dxe4 dxe4 7.Sc3 greift e4 an, Weiß behält den Mehrbauern. [%cal Rd3e4] } )
+6. Nb3 { Der Springer weicht aus und schaut auf c5. [%cal Rb3c5] }
+6... exd3 { Du tauschst den angegriffenen Bauern. [%cal Ge4d3] [%hint Tausche den angegriffenen Bauern.] }
+( 6... d5? { 7.dxe4 reißt deine Mitte auf, Weiß steht klar besser. [%cal Rd3e4] } )
+7. Bxd3 { Weiß nimmt mit dem Läufer zurück. [%cal Rd3f5] }
+7... d5 { Jetzt droht die Gabel ...c4. [%cal Gc5c4] [%hint Bereite eine Bauerngabel vor.] }
+( 7... c4? { Zu früh: 8.Lxc4 nimmt den ungedeckten Bauern. Spiel erst 7...d5. [%cal Rd3c4] } )
+8. O-O { Weiß rochiert und lässt die Gabel zu. }
+8... c4 { Die Gabel: Dein Bauer greift Läufer und Springer an. [%cal Gc4d3,Gc4b3] [%hint Greif zwei Figuren mit einem Bauern an.] }
+9. Re1+ { Das Zwischenschach rettet nichts. Richtig war 9.Le2 mit der Idee Lh5+. [%cal Re1e8] }
+9... Be7 { Du blockst, und beide Figuren hängen weiter. [%cal Gc4d3,Gc4b3] [%hint Blocke das Schach mit dem Läufer.] }
+10. Nd4 { Der Springer flieht. [%cal Rb3d4] }
+10... cxd3 { Du gewinnst den Läufer. [%cal Gc4d3] [%hint Nimm die Figur, die noch hängt.] }
+11. Qxd3 { Weiß hat zwei Bauern für die Figur. [%cal Rd1d3] }
+11... Nc6 { Du entwickelst und greifst den Springer an. [%cal Gc6d4] [%hint Entwickle mit Angriff.] }
+*

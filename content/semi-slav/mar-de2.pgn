@@ -1,0 +1,24 @@
+[Event "Semi-Slav Defense: 6.Ld2 Dxd4 7.De2? Dxb2"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 an. [%cal Rc4d5] }
+2... c6 { Du stützt d5 mit dem c-Bauern. [%cal Gc6d5] [%hint Stütz d5, ohne den e-Bauern zu ziehen.] }
+3. Nc3 { Weiß entwickelt den Damenspringer zuerst. [%cal Rc3d5] }
+3... e6 { Die Dreieck-Stellung: ...dxc4 mit ...b5 wird zur echten Drohung. [%cal Gd5c4] [%hint Stütz d5 ein zweites Mal.] }
+4. e4 { Das Marshall-Gambit: Weiß opfert einen Bauern für Angriff. [%cal Re4e5] }
+4... dxe4 { Du nimmst an. [%cal Ge4c3] [%hint Nimm auf e4.] }
+5. Nxe4 { Weiß nimmt zurück. [%cal Re4d6] }
+5... Bb4+ { Das Schach stellt die Frage. [%cal Gb4e1] [%hint Gib Schach mit dem Läufer.] }
+6. Bd2 { Weiß gibt d4 her. [%cal Rd2b4] }
+6... Qxd4 { Du greifst d4, e4 und b2 zugleich an. [%cal Gd4e4,Gd4b2] [%hint Nimm auf d4.] }
+( 6... Qa5? { 7.Sd6+ nutzt die schwachen schwarzen Felder. Nimm auf d4. [%cal Re4d6] } )
+7. Qe2 { Weiß deckt e4 und vergisst b2. [%cal Re2e4] }
+7... Qxb2 { Du greifst den Turm a1 an. [%cal Gb2a1,Gb2d2] [%hint Nimm auf b2.] }
+( 7... Bxd2+?! { Auch gut, doch auf b2 gewinnst du mehr. [%cal Re4d2] } )
+8. Rd1 { Der Turm deckt d2. [%cal Rd1d2] }
+8... f5 { Der Springer deckt d2, also vertreibst du ihn. [%cal Gf5e4] [%hint Greif den Springer e4 an.] }
+( 8... Bxd2+?! { 9.Txd2 bringt den Turm ins Spiel. Vertreibe zuerst den Springer. [%cal Rd1d2] } )
+( 8... Qxa2? { 9.Lxb4 Dxe2+ 10.Lxe2 kostet eine Figur. Vertreibe den Springer. [%cal Rd2b4] } )
+*

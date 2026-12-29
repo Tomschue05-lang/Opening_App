@@ -1,22 +1,24 @@
 [Event "Bishop's Opening: Zweispringer: 3.Sf3 Sf6 4.Sg5"]
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
-1... e5
-2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
+1. e4 { Du besetzt die Mitte und öffnest Läufer und Dame den Weg. [%hint Welcher Bauer macht zwei Figuren auf einmal frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen. Dieser Bauer wird später dein Ziel. }
+2. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Dein f-Bauer bleibt frei. [%cal Gc4f7,Gc4d5] [%csl Yf7] [%hint Welches schwarze Feld deckt nur der König?] }
 2... Nc6 { Schwarz deckt e5 und entwickelt. [%cal Rc6e5] }
-3. Nf3 { Du entwickelst und greifst den Bauern e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-3... Nf6
-4. Ng5 { Springer und Läufer zielen gemeinsam auf f7. [%cal Gg5f7,Gc4f7] [%hint Verstärke den Druck auf den Schwachpunkt.] }
-( 4. d3 )
-4... d5
-5. exd5 { Du gewinnst einen Bauern und greifst den Sc6 an. [%cal Gd5c6] [%hint Nimm den vorgestoßenen Bauern.] }
-5... Na5
-6. Bb5+ { Schach, bevor Schwarz deinen Läufer tauschen kann. [%cal Gb5e8] [%hint Rette den Läufer mit Tempo.] }
-6... c6
-7. dxc6 { Der Bauer läuft weiter und droht Richtung b7. [%cal Gc6b7] [%hint Schlag den Bauern, der sich dazwischenstellt.] }
-7... bxc6
-8. Be2 { Der Läufer zieht sich sicher zurück, du bleibst Mehrbauer. [%cal Ge2f3] [%hint Bring den angegriffenen Läufer nach hinten.] }
-( 8. Ba4? { Nach ...h6 und ...e4 wird dein Springer weit zurückgedrängt. } )
-( 8. Bd3 { Auch spielbar, der Läufer schaut dann auf h7. } )
+3. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Welche Figur greift e5 an?] }
+3... Nf6 { Schwarz greift e4 an und verlässt sich darauf, dass f7 hält. [%cal Rf6e4] }
+4. Ng5 { Springer und Läufer zielen gemeinsam auf f7. [%cal Gg5f7,Gc4f7] [%hint f7 deckt nur der König. Wie holst du eine zweite Figur?] }
+( 4. d3 { Auch gut: ruhig e4 decken. } )
+( 4. d4 { Auch gut: die Mitte öffnen. } )
+4... d5 { Der wichtigste Zug: Schwarz verstellt deinem Läufer den Weg. [%cal Rd5c4] }
+5. exd5 { Du gewinnst einen Bauern und greifst den Sc6 an. [%cal Gd5c6] [%hint Wie schlägst du den Bauern, der deinen Läufer sperrt?] }
+( 5. Bxd5?? { 5...Sxd5 6.exd5 Dxg5, und dein Springer ist weg. [%cal Rd8g5] } )
+5... Na5 { Schwarz jagt den Läufer, statt auf d5 zu nehmen. [%cal Ra5c4] }
+6. Bb5+ { Mit Schach gewinnst du Zeit, bevor Schwarz den Läufer tauscht. [%cal Gb5e8] [%hint Wie rettest du den Läufer mit Tempo?] }
+6... c6 { Schwarz opfert einen Bauern, um schnell zu entwickeln. [%cal Rc6b5] }
+7. dxc6 { Der Bauer droht nach b7 weiterzulaufen. [%cal Gc6b7] [%hint Wie schlägst du den Bauern, der dazwischen steht?] }
+7... bxc6 { Schwarz nimmt zurück und greift den Läufer erneut an. [%cal Rc6b5] }
+8. Be2 { Der Läufer steht sicher, und du bleibst einen Bauern vorn. [%cal Ge2f3] [%hint Wo ist der Läufer in Sicherheit?] }
+( 8. Ba4?! { Am Rand steht er abseits, und nach ...h6 übernimmt Schwarz. [%cal Rh7h6] } )
+( 8. Bd3 { Auch gut: Der Läufer schaut von d3 auf h7. } )
 *

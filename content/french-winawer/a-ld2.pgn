@@ -1,0 +1,23 @@
+[Event "French Defense, Winawer Variation: 4.Ld2 dxe4 5.Sxe4 Dxd4 6.Ld3 Lxd2+ 7.Dxd2 Dxb2"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e6 { Du bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+2. d4 { Weiß baut das volle Zentrum. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif das Zentrum an.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... Bb4 { Die Winawer-Variante: Du fesselst den Verteidiger von e4. [%cal Gb4c3,Gd5e4] [%hint Fessle den Sc3.] }
+4. Bd2 { Weiß gibt den Bauern e4. [%cal Rd2b4] }
+4... dxe4 { Du nimmst ihn. [%cal Gd8d4] [%hint Nimm auf e4.] }
+5. Nxe4 { Weiß übersieht d4. [%cal Rd2b4] }
+5... Qxd4 { Du nimmst den Bauern und greifst e4 an. [%cal Gd4e4,Gd4b2] [%hint Nimm auf d4 mit Angriff.] }
+6. Bd3 { Weiß deckt e4. [%cal Rd3e4] }
+6... Bxd2+ { Du tauschst zuerst. [%cal Gd4b2] [%hint Tausche auf d2.] }
+7. Qxd2 { Weiß nimmt zurück. [%cal Rd3b5] }
+7... Qxb2 { Du nimmst den zweiten Bauern. [%cal Gb2a1] [%hint Nimm auch b2.] }
+( 7... Qd8? { 8.0-0-0 gibt Weiß gewaltige Entwicklung. Nimm b2. [%cal Re1c1] } )
+8. Rd1 { Weiß droht Lb5+ mit Matt auf d8. [%cal Rd3b5,Rd2d8] }
+8... Nd7 { Du schließt die d-Linie. [%cal Gg8f6] [%hint Schließe die d-Linie.] }
+( 8... Qxa2? { 9.Lb5+ öffnet die d-Linie mit Schach. Schließe sie zuerst. [%cal Rd3b5] } )
+( 8... Qe5? { 9.Lb5+ öffnet die d-Linie mit Schach. Schließe sie zuerst. [%cal Rd3b5] } )
+*

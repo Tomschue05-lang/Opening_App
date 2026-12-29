@@ -1,0 +1,21 @@
+[Event "Grand Prix: 3...e6 4.Sf3 a6 5.g3 d5 6.d3 Sf6 7.e5 Sd7 8.Lg2 Le7"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nc3 { Du kontrollierst d5 und bereitest f4 vor. [%cal Gc3d5] [%hint Entwickle erst den Damenspringer.] }
+2... Nc6 { Schwarz schaut auf d4. [%cal Rc6d4] }
+3. f4 { Grand Prix: Dein f-Bauer führt den Angriff an. [%cal Gf4f5] [%hint Stoß den f-Bauern vor.] }
+3... e6 { Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+4. Nf3 { Du kontrollierst d4 und e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+4... a6 { Schwarz verhindert Lb5. [%cal Rb7b5] }
+5. g3 { Ohne b5 geht dein Läufer nach g2. [%cal Gf1g2] [%hint Stell den Läufer nach g2.] }
+5... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+6. d3 { Du deckst e4. [%cal Gd3e4] [%hint Deck e4.] }
+6... Nf6 { Schwarz greift e4 noch einmal an. [%cal Rf6e4] }
+7. e5 { Du sperrst die Mitte. [%cal Ge5f6] [%hint Stoß vor.] }
+7... Nd7 { Der Springer zieht zurück. [%cal Rb7b5] }
+8. Bg2 { Dein Läufer deckt den König und schaut auf d5. [%cal Gg2d5] [%hint Entwickle den Läufer.] }
+8... Be7 { Schwarz will rochieren. [%cal Re8g8] }
+9. O-O { Du rochierst, danach kommen Se2 und g4. [%cal Gc3e2,Gg3g4] [%hint Rochiere.] }
+*

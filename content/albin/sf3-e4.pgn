@@ -1,9 +1,20 @@
-[Event "Albin: 3.Sf3 e4"]
+[Event "Albin: sf3-e4"]
 [Result "*"]
 
-1. d4 { } 1... d5 { [%hint Nimm Raum im Zentrum.] }
-2. c4 { } 2... e5 { [%hint Greif das Zentrum mit dem e-Bauern an.] }
-3. Nf3 { } 3... e4 { Der Bauer vertreibt den Springer. [%cal Ge4f3] [%hint Der Bauer greift den Springer an.] }
-4. Nfd2 { } 4... Nf6 { Entwickle mit Tempo auf e4. [%cal Gf6e4] [%hint Der Königsspringer kommt ins Spiel.] }
-5. Nc3 { } 5... Nbd7 { Deckt e5 und c5. [%cal Gd7e5] [%hint Entwickle den Damenspringer zum Zentrum.] }
-6. e3 { } 6... c6 { Stützt d5 solide. [%cal Gc6d5] [%hint Der c-Bauer arbeitet gegen das Zentrum.] } *
+1. d4 { Weiß besetzt die Mitte. Droht: e4 mit zwei Bauern im Zentrum. [%cal Re2e4] }
+1... d5 { Du hältst Weiß davon ab, mit e4 das ganze Zentrum zu nehmen, und öffnest dem Lc8 den Weg. [%hint Nimm Raum im Zentrum.] }
+2. c4 { Damengambit: Weiß greift d5 an. Droht: cxd5. [%cal Rc4d5] }
+2... e5 { Gegenschlag statt Verteidigung: Du opferst einen Bauern. Droht: exd4. [%cal Ge5d4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
+3. Nf3 { Weiß lehnt das Gambit ab und greift e5 an. Du gewinnst mit e4 Raum und Tempo. }
+3... e4 { Der Bauer greift den Springer an und nimmt Raum. [%cal Ge4f3] [%hint Vertreib den Springer mit dem Bauern.] }
+( 3... dxc4? { 4.Sxe5 nimmt dir einfach den Bauern. Mit 3...e4 greifst du dagegen den Springer an. [%cal Rf3e5] } )
+4. Nfd2 { Der angegriffene Springer weicht nach d2 aus. Dort steht er dem eigenen Lc1 im Weg. }
+4... Nf6 { Du deckst d5 und e4. [%cal Gf6d5,Gf6e4] [%hint Deck deine Bauern mit dem Springer.] }
+5. Nc3 { Weiß greift d5 zum zweiten Mal an. Droht: cxd5. [%cal Rc4d5] }
+5... c6 { Der c-Bauer stützt d5. So hält dein Zentrum. [%cal Gc6d5] [%hint Stütz d5 mit einem Bauern.] }
+( 5... Nbd7? { Deckt nur e5: Nach e3 fehlt d5 die Stütze, Weiß steht klar besser. } )
+6. e3 { Weiß baut ruhig auf. Später kommt f3 gegen e4. [%cal Rf2f3] }
+6... Bd6 { Der Läufer schaut auf h2, wohin Weiß wahrscheinlich rochiert. [%cal Gd6h2] [%hint Entwickle den Läufer Richtung h2.] }
+7. cxd5 { Weiß tauscht, um die c-Linie zu öffnen. }
+7... cxd5 { Nimm mit dem Bauern: Das Zentrum d5 und e4 bleibt fest, und c6 wird frei für den Springer. [%hint Nimm mit einem Bauern zurück.] }
+*

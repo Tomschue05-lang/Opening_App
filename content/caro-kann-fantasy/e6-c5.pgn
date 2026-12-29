@@ -1,0 +1,17 @@
+[Event "Fantasy: 3...e6 4.Sc3 c5 5.exd5 exd5 6.dxc5 d4"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. f3 { Fantasy: Du deckst e4 mit einem Bauern. [%cal Gf3e4] [%hint Deck e4 mit einem Bauern.] }
+3... e6 { Schwarz stützt d5, wie im Franzosen. [%cal Re6d5] }
+4. Nc3 { Du deckst e4 noch einmal. [%cal Gc3e4] [%hint Deck e4.] }
+4... c5 { Schwarz greift d4 mit einem Tempo weniger an. [%cal Rc5d4] }
+5. exd5 { Du öffnest die Mitte. [%cal Gd5e6] [%hint Tausch auf d5.] }
+5... exd5 { Schwarz nimmt. [%cal Rc5d4] }
+6. dxc5 { Du holst einen Bauern. [%cal Gc3d5] [%hint Nimm auf c5.] }
+6... d4 { Schwarz jagt den Springer. [%cal Rd4c3] }
+7. Bb5+ { Du entwickelst dich mit Schach. [%cal Gb5e8] [%hint Gib Schach.] }
+*

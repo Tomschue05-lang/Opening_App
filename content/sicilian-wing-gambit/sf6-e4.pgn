@@ -1,0 +1,21 @@
+[Event "Sicilian Wing Gambit: 3...Sf6 4.e5 Se4"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4e5] [%hint Beginne mit dem Königsbauern.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. b4 { Das ist das Flügelgambit: Du lockst den c-Bauern von d4 weg. [%cal Gb4c5] [%hint Greif c5 mit dem b-Bauern an.] }
+2... cxb4 { Schwarz nimmt an, d4 gehört jetzt dir. [%cal Rb4a3] }
+3. a3 { Du bietest den Bauern noch einmal an und öffnest die a-Linie. [%cal Ga3b4] [%hint Greif b4 an.] }
+3... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+4. e5 { Du jagst den Springer. [%cal Ge5f6] [%hint Greif den Springer an.] }
+( 4. d3? { Zu ruhig: e5 jagt den Springer. [%cal Ge4e5] } )
+( 4. axb4? { Dann nimmt Schwarz e4. [%cal Rf6e4] } )
+4... Ne4 { Der Springer steht dort allein. [%cal Re4f2] }
+5. axb4 { Du holst den Bauern zurück. [%cal Ga1a7] [%hint Nimm auf b4.] }
+5... Qc7 { Schwarz greift e5 an. [%cal Rc7e5] }
+6. Bb2 { Du deckst e5. [%cal Gb2e5] [%hint Deck e5 mit dem Läufer.] }
+6... d5 { Schwarz stützt e4. [%cal Rd5e4] }
+7. d3 { Du jagst den Springer. [%cal Gd3e4] [%hint Greif den Springer an.] }
+7... Ng5 { Der Springer hat kaum noch Felder. [%cal Rg5e6] }
+8. h4 { Du jagst ihn weiter. [%cal Gh4g5] [%hint Greif ihn mit dem h-Bauern an.] }
+*

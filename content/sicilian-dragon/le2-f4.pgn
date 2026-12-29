@@ -1,0 +1,32 @@
+[Event "Sicilian Defense, Dragon Variation: 8.Le3 Sc6 9.f4 Db6: Druck auf d4"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... d6 { Du nimmst Weiß das Feld e5. [%cal Gd6e5] [%hint Kontrolliere e5 mit einem Bauern.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc5d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... g6 { Der Drache: Dein Läufer kommt auf die lange Diagonale. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+6. Be2 { Der ruhige Aufbau: Weiß rochiert kurz. [%cal Re1g1] }
+6... Bg7 { Der Läufer drückt auf d4. [%cal Gg7d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+7. O-O { Weiß rochiert. [%cal Rf2f4] }
+7... O-O { Du rochierst auch. [%hint Bring den König in Sicherheit.] }
+8. Be3 { Weiß stützt d4. [%cal Re3d4] }
+8... Nc6 { Du entwickelst und greifst d4 an. [%cal Gc6d4] [%hint Entwickle mit Druck auf d4.] }
+9. f4 { Weiß greift früh an, die Diagonale nach g1 ist offen. [%cal Rf4f5] }
+9... Qb6 { Du drohst ...Sxe4 und greifst b2 an. [%cal Gb6b2,Gb6d4] [%hint Stell die Dame gegen d4 und b2.] }
+( 9... e5?! { 10.Sxc6 bxc6 11.fxe5 lässt schwache Bauern zurück. Spiel 9...Db6. [%cal Rd4c6] } )
+10. Qd3 { Weiß deckt e3 und d4. [%cal Rd3d4] }
+10... Ng4 { Der Springer greift den Le3 an, d4 wackelt. [%cal Gg4e3] [%hint Greif den Verteidiger von d4 an.] }
+11. Bxg4 { Weiß tauscht. [%cal Rg4c8] }
+11... Bxd4 { Das Zwischenziehen: Du nimmst zuerst in der Mitte. [%cal Gd4e3] [%hint Nimm nicht sofort zurück.] }
+( 11... Bxg4?! { 12.Sxc6 Dxc6 13.f5 fängt fast deinen Läufer. Nimm zuerst auf d4. [%cal Rd4c6] } )
+( 11... Nxd4? { 12.Lxc8 behält die Figur. Nimm mit dem Läufer auf d4. [%cal Rg4c8] } )
+12. Bxd4 { Weiß tauscht. [%cal Rd4b6] }
+12... Qxd4+ { Du nimmst mit Schach und holst danach den Lg4. [%cal Gd4g1,Gc8g4] [%hint Nimm mit Schach.] }
+( 12... Nxd4? { 13.Sd5 greift Dame und e7 an. Nimm mit Schach. [%cal Rc3d5] } )
+*

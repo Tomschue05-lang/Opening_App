@@ -1,0 +1,25 @@
+[Event "Jobava London: 3...c5 4.e3 Sc6? mit Damenschach"]
+[Result "*"]
+
+1. d4 { Du besetzt die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz hält in der Mitte dagegen. [%cal Rd5e4] }
+2. Nc3 { Der Springer will nach b5, nicht nur nach e4. [%cal Gc3b5] [%hint Entwickle den Damenspringer vor den c-Bauern.] }
+2... Nf6 { Schwarz entwickelt und bewacht e4. [%cal Rf6e4] }
+3. Bf4 { Läufer und Springer zielen bald gemeinsam auf c7. [%cal Gf4c7] [%hint Stell den Läufer auf die Diagonale nach c7.] }
+3... c5 { Schwarz greift d4 an. [%cal Rc5d4] }
+4. e3 { Du deckst d4 und öffnest dem Lf1 den Weg nach b5. [%cal Ge3d4,Gf1b5] [%hint Stütze zuerst die Mitte.] }
+( 4. Nb5? { Zu früh: 4...Da5+ 5.Sc3 cxd4 6.Dxd4 Sc6 greift deine Dame an, danach kommt ...e5. Spiel erst 4.e3. [%cal Rd8a5] } )
+4... Nc6 { Ein Fehler, der natürlich aussieht: Jetzt ist c7 schwach. [%cal Rc6d4] }
+5. Nb5 { Du drohst Sc7+ mit Gabel auf König und Turm. [%cal Gb5c7,Gf4c7] [%hint Spring auf das Feld, von dem du c7 angreifst.] }
+( 5. Nf3 { Spielbar, aber du verschenkst den Angriff auf c7. [%cal Gg1f3] } )
+5... Qa5+ { Schwarz deckt c7 mit Schach. [%cal Ra5e1] }
+6. c3 { Du blockst das Schach. Der Lf1 deckt den Sb5. [%cal Gc2c3,Gf1b5] [%hint Halte das Schach mit einem Bauern auf.] }
+( 6. Nc3? { 6...Se4 greift den gefesselten Springer noch einmal an. Block das Schach mit 6.c3. [%cal Rf6e4] } )
+6... e5 { Schwarz sperrt die Diagonale nach c7. [%cal Re5f4] }
+7. Bxe5 { Der Läufer schlägt und zielt wieder auf c7. [%cal Ge5c7] [%hint Nimm den Bauern mit der Figur, die er angreift.] }
+( 7. dxe5 { Auch gut, aber 7...a6 8.Sc7+ Dxc7 9.exf6 bringt dir weniger. [%cal Ge5f6] } )
+7... Nxe5 { Schwarz schlägt den Läufer. [%cal Rc6e5] }
+8. dxe5 { Du holst die Figur zurück und greifst den Sf6 an. [%cal Ge5f6] [%hint Schlag zurück und greif dabei den Springer an.] }
+8... Ne4 { Der Springer weicht aus und zielt auf f2. [%cal Re4f2] }
+9. Qxd5 { Du gewinnst den zweiten Bauern und greifst e4 und f7 an. [%cal Gd5e4,Gd5f7] [%hint Die Dame schlägt in der Mitte und greift den Springer an.] }
+*

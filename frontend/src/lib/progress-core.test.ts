@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   KEY_V1,
   KEY_V2,
+  chaptersDone,
   daysBetween,
   defaultStore,
   loadStore,
@@ -43,6 +44,19 @@ describe('migrate', () => {
     expect(s2.variations['x/y']).toBeUndefined();
     data[KEY_V2] = '{kaputt';
     expect(loadStore(st)).toEqual(defaultStore());
+  });
+});
+
+describe('Lektionen', () => {
+  it('fehlt das Feld in alten Ständen, gilt {}; Kaputtes fällt weg', () => {
+    expect(normalize({ v: 2 }).lessons).toEqual({});
+    const s = normalize({ v: 2, lessons: { pirc: { parts: [2, 0, 2, -1, 'x', 1.5], lines: ['g1', 'g1', 3] }, leer: {}, kaputt: 7 } });
+    expect(s.lessons).toEqual({ pirc: { parts: [0, 2], lines: ['g1'] } });
+  });
+  it('chaptersDone zählt nur Kapitel, nicht Partie und Vertiefen', () => {
+    const lessons = { pirc: { parts: [0, 3, 4, 7], lines: [] } };
+    expect(chaptersDone({ lessons }, 'pirc')).toBe(2);
+    expect(chaptersDone({ lessons }, 'danish-gambit')).toBe(0);
   });
 });
 

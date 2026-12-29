@@ -1,0 +1,23 @@
+[Event "Caro-Kann Panov Attack: 7...Sxd5 8.Db3 Lxf3 9.gxf3 Sb6"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Nimm die zweite Hälfte der Mitte.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. exd5 { Du tauschst, um gleich mit c4 anzugreifen. [%cal Gd5c6] [%hint Tausch in der Mitte.] }
+3... cxd5 { Schwarz nimmt zurück, c6 ist wieder frei. [%cal Rb8c6] }
+4. c4 { Das ist der Panow-Angriff: Du greifst d5 sofort an. [%cal Gc4d5] [%hint Greif d5 mit einem Bauern an.] }
+4... Nf6 { Schwarz deckt d5. [%cal Rf6d5] }
+5. Nc3 { Dein zweiter Angreifer zielt auf d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+5... Nc6 { Schwarz schaut auf d4. [%cal Rc6d4] }
+6. Nf3 { Du deckst d4 und entwickelst dich. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+6... Bg4 { Schwarz fesselt den Verteidiger von d4. [%cal Rg4f3] }
+7. cxd5 { Du öffnest die Stellung, bevor d4 fällt. [%cal Gd5c6] [%hint Tausch auf d5.] }
+7... Nxd5 { Der Springer steht stark, aber b7 ist ungedeckt. [%cal Rd5c3] }
+8. Qb3 { Doppelangriff: Du zielst auf b7 und d5. [%cal Gb3b7,Gb3d5] [%hint Nutze den ungedeckten Bauern b7.] }
+8... Bxf3 { Schwarz zerstört den Schutz von d4. [%cal Rc6d4] }
+9. gxf3 { Du nimmst zurück, b7 hängt weiter. [%cal Gb3b7] [%hint Nimm mit dem Bauern zurück.] }
+9... Nb6 { Schwarz deckt b7, der Springer c6 verliert seinen Halt. [%cal Rc6d4] }
+10. d5 { Du jagst den Springer und nimmst Raum. [%cal Gd5c6] [%hint Greif c6 mit dem Bauern an.] }
+*

@@ -1,0 +1,25 @@
+[Event "Latvian Gambit: 4.Sf3 fxe4 5.De2 De7 6.Sd4: bequemes Spiel"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... f5 { Das Lettische Gambit: Statt e5 zu decken, greifst du sofort e4 an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+3. Nxe5 { Die beste Antwort: Weiß nimmt e5 und droht Dh5+. [%cal Rd1h5] }
+3... Qf6 { Du greifst den Springer an und machst Dh5+ harmlos. [%cal Gf6e5] [%hint Greif den Springer mit der Dame an.] }
+( 3... fxe4? { 4.Dh5+ g6 5.Sxg6 gewinnt Material. [%cal Rd1h5] } )
+( 3... d6? { 4.Dh5+ g6 5.Sxg6 gewinnt Material. [%cal Rd1h5] } )
+4. Nf3 { Der Springer geht nach f3 zurück. [%cal Re5f3] }
+4... fxe4 { Du nimmst e4 mit Angriff auf den Springer. [%cal Ge4f3] [%hint Nimm e4 mit Angriff.] }
+5. Qe2 { Weiß fesselt den Bauern e4. [%cal Re2e4] }
+5... Qe7 { Du deckst e4 und hebst die Fesselung auf. [%cal Ge7e4] [%hint Stell deine Dame gegenüber auf.] }
+( 5... d5?! { 6.d3 greift den gefesselten Bauern an. [%cal Rd2d3] } )
+6. Nd4 { Der Springer geht in die Mitte. [%cal Rf3d4] }
+6... Nc6 { Du greifst den Springer an. [%cal Gc6d4] [%hint Fordere den Springer heraus.] }
+7. Nxc6 { Weiß tauscht. [%cal Rd4c6] }
+7... dxc6 { Dein Lc8 hat jetzt freie Bahn. [%cal Gc8f5] [%hint Öffne dem Lc8 den Weg.] }
+8. Nc3 { Weiß greift e4 an. [%cal Rc3e4] }
+8... Nf6 { Du deckst e4 und entwickelst. [%cal Gf6e4] [%hint Decke e4 mit dem Springer.] }
+9. d3 { Weiß greift e4 noch einmal an. [%cal Rd3e4] }
+9... Bg4 { Du greifst die Dame an und gewinnst Zeit. [%cal Gg4e2] [%hint Entwickle mit Angriff auf die Dame.] }
+*

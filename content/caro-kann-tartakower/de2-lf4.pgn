@@ -1,0 +1,21 @@
+[Event "Caro-Kann Defense, Tartakower: 6.De2+ Le6 7.Lf4? Dxd4 8.Lxb8? Dxb2"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c6 { Du bereitest ...d5 vor. [%cal Gc6d5] [%hint Bereite ...d5 mit dem c-Bauern vor.] }
+2. d4 { Weiß baut die volle Mitte auf. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... dxe4 { Du löst die Spannung. [%cal Ge4c3] [%hint Nimm auf e4.] }
+4. Nxe4 { Weiß nimmt zurück. [%cal Re4f6] }
+4... Nf6 { Du forderst den Springer sofort heraus. [%cal Gf6e4] [%hint Greif den Springer e4 an.] }
+5. Nxf6+ { Weiß tauscht mit Schach. [%cal Rf6e8] }
+5... exf6 { Du öffnest e-Linie und Läufer: Entwicklung geht vor Struktur. [%cal Gf8d6,Gd8e7] [%hint Nimm mit dem e-Bauern.] }
+6. Qe2+ { Weiß gibt Schach. [%cal Re2e8] }
+6... Be6 { Du entwickelst dich mit Tempo. [%cal Ge6a2] [%hint Stell den Läufer dazwischen.] }
+7. Bf4 { Weiß deckt d4 nicht mehr. [%cal Rf4b8] }
+7... Qxd4 { Du nimmst d4 und greifst f4 und b2 an. [%cal Gd4f4,Gd4b2] [%hint Zähl die Verteidiger von d4.] }
+8. Bxb8 { Weiß nimmt gierig. [%cal Rb8a7] }
+8... Qxb2 { Stärker als der Läufer: a1 und b8 hängen beide. [%cal Gb2a1,Ga8b8] [%hint Greif erst den Turm an.] }
+( 8... Rxb8?! { Gut, aber ...Dxb2 gewinnt noch viel mehr. [%cal Gd4b2] } )
+*

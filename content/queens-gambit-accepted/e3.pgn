@@ -1,0 +1,26 @@
+[Event "Queen's Gambit Accepted: 3.e3 e5 4.Lxc4 exd4 5.exd4 Sf6 6.Sf3 Ld6"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. e3 { Weiß will einfach auf c4 nehmen. [%cal Rf1c4] }
+3... e5 { Du nutzt aus, dass Weiß e5 nicht bewacht. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+( 3... b5? { 4.a4 greift b5 an, und nach 4...c6 5.axb5 cxb5 6.Df3 fällt a8. Halte c4 nicht fest. [%cal Ra2a4] } )
+4. Bxc4 { Weiß holt den Bauern. [%cal Rc4f7] }
+4... exd4 { Du öffnest die Mitte. [%cal Gd4e3] [%hint Nimm auf d4.] }
+5. exd4 { Der Bauer d4 steht jetzt allein. [%cal Rd4d5] }
+5... Nf6 { Du entwickelst und bewachst d5. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
+6. Nf3 { Weiß entwickelt. [%cal Rf3e5] }
+6... Bd6 { Der Läufer steht aktiv, die Rochade ist frei. [%cal Ge8g8] [%hint Entwickle den Läufer aktiv.] }
+( 6... Bg4? { 7.Lxf7+ Kxf7 8.Se5+ holt die Figur mit Mehrbauern zurück. Bereite zuerst die Rochade vor. [%cal Rc4f7] } )
+7. O-O { Weiß rochiert. [%cal Rf1e1] }
+7... O-O { Dein König ist sicher. [%cal Gf8e8] [%hint Rochiere.] }
+8. Nc3 { Weiß bewacht d5. [%cal Rc3d5] }
+8... Nc6 { Du greifst d4 an. [%cal Gc6d4] [%hint Entwickle mit Angriff auf d4.] }
+9. Bg5 { Weiß fesselt deinen Springer. [%cal Rg5f6] }
+9... h6 { Du fragst den Läufer. [%cal Gh6g5] [%hint Frag den Läufer.] }
+10. Bh4 { Weiß hält die Fesselung. [%cal Rh4f6] }
+10... Bg4 { Du fesselst den Verteidiger von d4. [%cal Gg4f3,Gc6d4] [%hint Fessle den Springer f3.] }
+*

@@ -5,7 +5,7 @@ Auf ...c5 gehst du mit d5 vor und hast mehr Raum. Gegen das Benoni folgen e4, Sc
 
 ```brett
 züge: 1.d4 c5 2.d5 e6 3.c4 exd5 4.cxd5 d6 5.Nc3 Nf6 6.e4 g6 7.f4 Bg7 8.Bb5+ Nfd7 9.a4
-pfeile: [%cal Ge4e5,Gg1f3,Rb7b5] [%csl Yb5]
+pfeile: [%cal Ge4e5,Gg1f3,Ra7a6] [%csl Yb5]
 text: a4 bremst ...b5. Dann kommen Sf3, die Rochade und e5.
 ```
 
@@ -41,3 +41,13 @@ text: Wolga: Der König steht sicher. a4 bringt den Freibauern voran.
 ## Risiken
 - Im Wolga kann Schwarz auch im Endspiel drücken. Tausche nicht blind.
 - Sichere d5, bevor du am Königsflügel angreifst.
+
+## Praxis statt Engine
+Stockfish gibt dir nach 2...c5 rund +0,5, und Weiß gewinnt in Meisterpartien 40 %, Schwarz 26 %. Der Haken: Wer nur auf den Vorteil wartet, läuft in ...b5. Spiel aktiv auf e4 und e5.
+
+## Fallen zum Bestrafen
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
+
+- Nach 1.d4 c5 2.d5 d6 3.e4 Sf6 4.Sc3 g6 5.f4 Lg7 6.Lb5+: **6...Sbd7?** Antwort: **7.e5** (+2,9 für dich, Häufigkeit etwa 27 %). Nach 7...dxe5 8.fxe5 Sh5 9.e6 bricht die schwarze Stellung auf.
+- Nach 1.d4 c5 2.d5 d6 3.e4 Sf6 4.Sc3 g6 5.f4 Lg7 6.Lb5+ Ld7 7.e5: **7...Lxb5?** Antwort: **8.exf6** (+2,6 für dich, Häufigkeit etwa 21 %). Jetzt hängen beide Läufer, b5 und g7.
+- Nach 1.d4 c5 2.d5 e5 3.e4 d6 4.Sc3 f5 5.Lb5+ Ld7 6.exf5: **6...a6?** Antwort: **7.Dh5+ Ke7 8.Lg5+** (+4,2 für dich, Häufigkeit etwa 20 %). Der König muss nach e7 und steht im Freien.

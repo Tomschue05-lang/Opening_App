@@ -1,0 +1,27 @@
+[Event "Queen's Gambit Accepted: 5.Lxc4 Sc6 6.Sg5? Se5 7.Lxf7+ Sxf7"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. e4 { Weiß nimmt die ganze Mitte. [%cal Rf1c4] }
+3... e5 { Du brichst das Zentrum sofort auf. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+4. Nf3 { Die beste Antwort: Der Springer greift e5 an. [%cal Rf3e5] }
+4... exd4 { Du nimmst einen zweiten Bauern. [%cal Gd8d4] [%hint Nimm auf d4.] }
+( 4... Bg4? { 5.Lxc4 greift f7 an, und Lxf7+ droht. Nimm auf d4. [%cal Rf1c4] } )
+5. Bxc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+5... Nc6 { Du deckst d4 und bewachst e5. [%cal Gc6d4,Gc6e5] [%hint Entwickle und decke d4.] }
+( 5... Bg4? { 6.Db3 greift f7 und b7 zugleich an. Decke erst d4. [%cal Rd1b3] } )
+( 5... Bc5? { 6.Se5 greift f7 zweimal an. Decke erst d4. [%cal Rf3e5] } )
+6. Ng5 { Jeder Fünfte greift f7 zu früh an. [%cal Rg5f7,Rc4f7] }
+6... Ne5 { Du deckst f7 und greifst den Läufer an. [%cal Ge5f7,Ge5c4] [%hint Decke f7 mit Tempo.] }
+( 6... Be6? { 7.Sxe6 fxe6 8.Lxe6 zerstört deine Königsstellung. Decke f7 mit dem Springer. [%cal Rg5e6] } )
+7. Bxf7+ { Weiß greift trotzdem zu. [%cal Rg5f7] }
+7... Nxf7 { Du nimmst den Läufer. [%cal Gf7g5] [%hint Nimm mit dem Springer.] }
+8. Nxf7 { Weiß nimmt zurück. [%cal Rf7d8,Rf7h8] }
+8... Kxf7 { Du hast eine Figur mehr. [%cal Gf7g8] [%hint Nimm den Springer.] }
+9. Qh5+ { Das letzte Schach. [%cal Rh5f7] }
+9... g6 { Du blockst mit Tempo. [%cal Gg6h5] [%hint Block mit dem g-Bauern.] }
+( 9... Ke7? { 10.Lg5+ Sf6 11.e5 holt die Figur zurück. Block mit dem Bauern. [%cal Rc1g5] } )
+*

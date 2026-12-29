@@ -1,0 +1,26 @@
+[Event "Jobava London: 3...e6 4.Sb5 Sa6: Angriff mit Se5"]
+[Result "*"]
+
+1. d4 { Du besetzt die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz hält in der Mitte dagegen. [%cal Rd5e4] }
+2. Nc3 { Der Springer will nach b5, nicht nur nach e4. [%cal Gc3b5] [%hint Entwickle den Damenspringer vor den c-Bauern.] }
+2... Nf6 { Schwarz entwickelt und bewacht e4. [%cal Rf6e4] }
+3. Bf4 { Läufer und Springer zielen bald gemeinsam auf c7. [%cal Gf4c7] [%hint Stell den Läufer auf die Diagonale nach c7.] }
+3... e6 { Schwarz baut solide auf, sperrt aber den Lc8 ein. [%cal Rf8d6] }
+4. Nb5 { Du greifst c7 mit zwei Figuren an. [%cal Gb5c7,Gf4c7] [%hint Spring auf das Feld, von dem du c7 angreifst.] }
+4... Na6 { Der Springer deckt c7, steht aber am Rand. [%cal Ra6c7] }
+5. e3 { Der Lf1 deckt jetzt den Sb5. [%cal Gf1b5] [%hint Öffne dem Königsläufer den Weg.] }
+5... c6 { Schwarz vertreibt deinen Springer. [%cal Rc6b5] }
+6. Nc3 { Der Springer geht zurück, Schwarz hat den Sa6 am Rand. [%cal Gb5c3] [%hint Zieh den angegriffenen Springer zurück.] }
+6... Nc7 { Der Springer sucht ein besseres Feld. [%cal Ra6c7] }
+7. Nf3 { Der Springer kommt mit Blick auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+7... Bd6 { Schwarz bietet den Läufertausch an. [%cal Rd6f4] }
+8. Ne5 { Der Springer besetzt den Vorposten, der Lf4 deckt ihn. [%cal Gf4e5] [%hint Besetze das starke Feld in der Mitte.] }
+8... O-O { Schwarz bringt den König in Sicherheit. }
+9. Bd3 { Der Läufer zielt auf h7. [%cal Gd3h7] [%hint Richte den Läufer auf den König.] }
+9... c5 { Schwarz greift deine Mitte an. [%cal Rc5d4] }
+10. dxc5 { Du verhinderst ...c4 und lenkst den Ld6 vom Se5 ab. [%cal Gd4c5] [%hint Nimm den Bauern, bevor er weiterläuft.] }
+( 10. O-O?! { 10...c4 11.Le2 vertreibt deinen Angriffsläufer von der Diagonale. Nimm vorher auf c5. [%cal Rc5c4] } )
+10... Bxc5 { Der Läufer nimmt zurück. [%cal Rd6c5] }
+11. Qf3 { Die Dame geht zum Königsflügel, du kannst lang rochieren. [%cal Gf3h3] [%hint Bring die Dame Richtung König.] }
+*

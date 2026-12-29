@@ -1,0 +1,18 @@
+[Event "Scandinavian Gambits: 3.Lc4 Sxd5 4.Df3 e6 5.Sc3 Sb4 6.Lb3"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... d5 { Du greifst e4 sofort an. [%cal Gd5e4] [%hint Greif den Bauern e4 an.] }
+2. exd5 { Weiß nimmt. [%cal Rd5e6] }
+2... Nf6 { Du holst den Bauern nicht sofort, sondern entwickelst dich. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
+3. Bc4 { Weiß deckt d5. [%cal Rc4d5] }
+3... Nxd5 { Du kannst trotzdem nehmen, die Dame deckt. [%cal Gd8d5] [%hint Hol dir den Bauern.] }
+4. Qf3 { Weiß greift d5 und f7 an. [%cal Rf3d5,Rf3f7] }
+4... e6 { Du deckst beides mit einem Zug. [%cal Ge6d5] [%hint Schließ die Diagonale.] }
+5. Nc3 { Weiß greift d5 noch einmal an. [%cal Rc3d5] }
+5... Nb4 { Der Springer droht die Gabel auf c2. [%cal Gb4c2] [%hint Greif c2 an.] }
+6. Bb3 { Weiß deckt c2. [%cal Rb3c2] }
+6... N8c6 { Du entwickelst dich mit Blick auf d4. [%cal Gc6d4] [%hint Entwickle den zweiten Springer.] }
+7. Nge2 { Weiß kontrolliert d4. [%cal Re2d4] }
+7... Na5 { Du jagst den Läufer b3 und nimmst das Läuferpaar. [%cal Ga5b3] [%hint Greif den Läufer an.] }
+*

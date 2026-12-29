@@ -1,15 +1,35 @@
 [Event "Caro-Kann: 2.Sf3 Abtausch: 4.Sc3"]
 [Result "*"]
 
-1. e4 c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. Nf3 d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif e4 mit dem d-Bauern an.] }
-3. exd5 cxd5 { Zurück mit dem c-Bauern, die c-Linie wird halboffen. [%hint Nimm mit dem Bauern zurück.] }
-4. Nc3 Nc6 { Kontrolliert d4 und e5. [%cal Gc6d4] [%hint Entwickle den Damenspringer zur Mitte.] }
-5. d4 Bg4 { Fesselt den Sf3, der d4 deckt. [%cal Gg4f3] [%hint Fessle den Königsspringer.] }
-( 5... e5? { Zu früh: 6.Sxe5 gewinnt einfach einen Bauern. [%cal Rf3e5] } )
-6. Bb5 e6 { Stützt d5. Der Damenläufer ist schon draußen, er wird nicht eingesperrt. [%hint Stütze d5 und öffne den Läufer f8.] }
-7. h3 Bh5 { Weich aus und behalte den Sf3 im Blick. [%cal Gh5f3] [%hint Weich aus, ohne die Fesselung aufzugeben.] }
-8. g4 Bg6 { Mit h3 und g4 hat Weiß seinen Königsflügel gelockert. [%hint Zieh den Läufer auf der Diagonale zurück.] }
-9. Ne5 Rc8 { Der Sc6 ist gefesselt, hinter ihm steht dein König. Der Turm deckt ihn. [%cal Gc8c6] [%hint Decke den gefesselten Springer mit einem Turm.] }
-10. h4 f6 { Der Springer muss weg oder auf g6 tauschen. [%cal Gf6e5] [%hint Jage den Springer aus der Mitte.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. Nf3 { Weiß will d5 sofort beantworten, ohne sich mit d4 festzulegen. }
+2... d5 { Gleiche Idee wie sonst: Du greifst e4 an, c6 deckt d5. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
+3. exd5 { Weiß tauscht früh, um eigene Pläne zu haben. }
+3... cxd5 { Mit dem c-Bauern, so bekommt dein Turm später die c-Linie. [%cal Ga8c8] [%hint Womit nimmst du zurück und öffnest eine Linie?] }
+( 3... Nf6? { 4.dxc6 gewinnt einen Bauern, und dein Ersatz ist zu klein. Nimm einfach zurück. [%cal Rd5c6] } 4. dxc6 4... Nxc6 5. Bb5 )
+( 3... Bg4? { 4.dxc6 gewinnt einen Bauern. Nimm erst zurück, der Läufer kommt gleich danach. [%cal Rd5c6] } 4. dxc6 4... Nxc6 5. h3 )
+( 3... Qxd5?! { 4.Sc3 jagt deine Dame, und Weiß entwickelt dabei umsonst eine Figur. Nimm mit dem Bauern. [%csl Rd5] } 4. Nc3 4... Qa5 )
+4. Nc3 { Weiß greift d5 an, noch bevor d4 gespielt ist. }
+4... Nc6 { Entwickle und kontrolliere d4, die Dame deckt d5. [%cal Gc6d4] [%hint Welche Figur sichert dir d4?] }
+( 4... Bg4 { Auch gut: 5.h3 fragt den Läufer sofort. ...Sc6 kontrolliert zuerst d4. [%cal Rh2h3] } 5. h3 5... Bxf3 6. Qxf3 )
+5. d4 { Weiß baut die Mitte auf. }
+5... Bg4 { Heraus vor ...e6: Der Läufer fesselt den Sf3, der d4 deckt. [%cal Gg4f3] [%hint Wie nimmst du dem Sf3 die Kraft, d4 zu decken?] }
+( 5... e5? { 6.Sxe5 gewinnt einen Bauern. Erst den Läufer entwickeln. [%cal Rf3e5] } 6. Nxe5 6... Bb4 7. Bd3 )
+( 5... e6 { Auch gut: Dein Läufer c8 ist dann aber eingesperrt. Erst nach g4, danach ...e6. [%csl Rc8] } 6. Bf4 6... a6 7. Bd3 )
+6. Bb5 { Weiß fesselt den Sc6, deinen d4-Angreifer, an den König. }
+6... e6 { Der Läufer ist draußen, ...e6 stützt d5 und öffnet den Lf8. [%hint Was darf jetzt ziehen, ohne eine Figur einzusperren?] }
+( 6... Rc8 { Auch gut: Der Turm deckt c6 schon jetzt. Nötig ist das erst, wenn Weiß mit Se5 angreift. [%cal Rf3e5] } 7. h3 7... Bxf3 )
+7. h3 { Weiß fragt den Läufer. [%cal Rh3g4] }
+7... Bh5 { Die Fesselung bleibt. Weiß muss erst g4 spielen und lockert sich. [%cal Gh5f3] [%hint Wie hältst du den Druck auf f3 aufrecht?] }
+( 7... Bxf3 { Auch gut: Sogar etwas genauer. Nach dem Tausch gibt es kein g4 und kein Se5. [%cal Gg4f3] } 8. Qxf3 8... Rc8 )
+( 7... Rc8?? { Dein Lg4 hängt: 8.hxg4 gewinnt eine Figur. Kümmere dich zuerst um den Läufer. [%cal Rh3g4] } 8. hxg4 )
+8. g4 { Weiß jagt weiter und reißt dabei seinen Königsflügel auf. [%csl Rh3] }
+8... Bg6 { Er bleibt auf der Diagonale. Die Bauern h3 und g4 bleiben als Ziele zurück. [%hint Wo bleibt der Läufer sicher?] }
+( 8... Rc8?? { Dein Lh5 hängt: 9.gxh5 gewinnt eine Figur. Erst nach g6, dann den Sc6 decken. [%cal Rg4h5] } 9. gxh5 )
+9. Ne5 { Weiß greift c6 und g6 an. Droht: Sxc6. [%cal Re5c6] }
+9... Rc8 { Der Sc6 ist gefesselt und zweimal angegriffen. Darum deckst du ihn zuerst, ...f6 kommt einen Zug später. [%cal Gc8c6,Re5c6,Rb5c6] [%hint Welche Figur deckt den gefesselten Springer?] }
+( 9... f6? { Zu früh: 10.Sxc6 bxc6 11.Lxc6+ gewinnt den Turm a8. Deck zuerst c6. [%cal Re5c6,Rb5c6] } 10. Nxc6 10... bxc6 11. Bxc6+ )
+10. h4 { Droht h5, um den Lg6 zu fangen. [%cal Rh4h5] }
+10... f6 { c6 ist gedeckt, also darfst du den Se5 jetzt vertreiben, bevor h5 deinen Läufer fängt. [%cal Gf6e5,Rh4h5] [%hint Welche Figur hält Weiß zusammen, und wie vertreibst du sie?] }
 *

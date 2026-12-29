@@ -1,0 +1,26 @@
+[Event "Latvian Gambit: 3.d4 fxe4 4.Sxe5 Sf6 5.Lg5 d6 6.Sg4? Lxg4: Scheinfesselung"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... f5 { Das Lettische Gambit: Statt e5 zu decken, greifst du sofort e4 an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+3. d4 { Weiß greift e5 noch einmal an. [%cal Rd4e5] }
+3... fxe4 { Du nimmst e4 mit Angriff auf den Springer. [%cal Ge4f3] [%hint Nimm e4 mit Angriff.] }
+4. Nxe5 { Weiß droht Dh5+. [%cal Rd1h5] }
+4... Nf6 { Du verhinderst Dh5+ und deckst e4. [%cal Gf6h5,Gf6e4] [%hint Verhindere Dh5+.] }
+( 4... d6? { 5.Dh5+ g6 6.Sxg6 gewinnt Material. [%cal Rd1h5] } )
+( 4... d5? { 5.Dh5+ g6 6.Sxg6 gewinnt Material. [%cal Rd1h5] } )
+5. Bg5 { Weiß fesselt den Springer. [%cal Rg5f6] }
+5... d6 { Du vertreibst den Springer. [%cal Gd6e5] [%hint Greif den Springer mit dem Bauern an.] }
+( 5... h6? { 6.Lxf6 Dxf6 7.Dh5+ g6 8.Sxg6 gewinnt Material. [%cal Rg5f6,Rd1h5] } )
+6. Ng4 { Weiß greift f6 zweimal an und übersieht einen Trick. [%cal Rg4f6] }
+6... Bxg4 { Du nimmst den Springer und greifst die Dame an. [%cal Gg4d1] [%hint Nimm den Springer mit Angriff.] }
+( 6... Be7? { 7.Lxf6 Lxf6 8.Sc3: Die Chance ist vorbei. [%cal Rg5f6] } )
+( 6... h6? { 7.Sxf6+ gxf6 8.Dh5+ trifft deinen König. [%cal Rg4f6,Rd1h5] } )
+7. Qxg4 { Weiß glaubt an die Fesselung. Richtig war 7.Lxf6. [%cal Rd1g4] }
+7... Nxg4 { Du nimmst die Dame, denn nach 8.Lxd8 nimmst du zurück. [%cal Gf6g4] [%hint Glaub der Fesselung nicht.] }
+( 7... Be7? { 8.Lxf6 Lxf6 9.Dxe4+ gibt Weiß einen Mehrbauern. [%cal Rg5f6,Rg4e4] } )
+8. Bxd8 { Weiß nimmt die Dame. [%cal Rg5d8] }
+8... Kxd8 { Du hast eine ganze Figur mehr. [%cal Ge8d8] [%hint Nimm mit dem König zurück.] }
+*

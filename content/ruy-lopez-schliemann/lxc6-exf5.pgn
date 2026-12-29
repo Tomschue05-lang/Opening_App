@@ -1,0 +1,20 @@
+[Event "Schliemann: 5.exf5 e4"]
+[Result "*"]
+
+1. e4 { Weiß nimmt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Antworte symmetrisch.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern.] }
+3. Bb5 { Weiß greift den Wächter von e5 an. [%cal Rb5c6] }
+3... f5 { Du schlägst sofort gegen e4 zu. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+4. Bxc6 { Weiß tauscht, um e5 zu nehmen. [%cal Rf3e5] }
+4... dxc6 { Der d-Bauer nimmt, die Dame sieht d4. [%cal Gd8d4] [%hint Nimm mit dem d-Bauern.] }
+5. exf5 { Weiß nimmt f5. [%cal Rf3e5] }
+5... e4 { Du jagst den Springer. [%cal Ge4f3] [%hint Stoß vor.] }
+6. Qe2 { Weiß fesselt den Bauern e4. [%cal Re2e4] }
+6... Bxf5 { Du nimmst und deckst e4. [%cal Gf5e4] [%hint Nimm f5.] }
+7. d3 { Weiß greift e4 an. [%cal Rd3e4] }
+7... Qe7 { Du deckst e4. [%cal Ge7e4] [%hint Deck e4.] }
+8. dxe4 { Weiß tauscht. [%cal Re2e4] }
+8... Qxe4 { Im Endspiel hast du das Läuferpaar. [%cal Ge4e2,Gf5c2] [%hint Tausch, dein Läuferpaar zählt.] }
+*

@@ -1,13 +1,20 @@
-[Event "Läuferspiel: 3.d4 Sxe4 4.dxe5 Sxf2?? 5.Df3 (Falle)"]
+[Event "?"]
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] } 1... e5 2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
-2... Nf6 3. d4 { Greift sofort e5 an. [%cal Gd4e5] [%hint Greif das Zentrum mit dem d-Bauern an.] }
-3... Nxe4 { Schwarz nimmt den e-Bauern. Er sollte lieber auf d4 schlagen. }
-4. dxe5 { Jetzt droht Dd5 mit Angriff auf e4 und f7. [%cal Gd1d5] [%hint Schlag den Bauern e5.] }
-4... Nxf2 { Ein grober Fehler: Die Gabel auf Dame und Turm sieht stark aus, aber f7 ist offen. [%cal Rf2d1,Rf2h1] }
-5. Qf3 { Droht Matt auf f7. Auf 5.Kxf2 käme ...Dh4+ und holt den Lc4. [%cal Gf3f7,Gf3f2] [%hint Rette die Dame mit einer Mattdrohung.] }
-( 5. Kxf2? { Zu gierig: ...Dh4+ holt den Lc4 zurück. [%cal Rd8h4,Rh4c4] } )
+1. e4 { Du besetzt die Mitte und öffnest Läufer und Dame den Weg. [%hint Welcher Bauer macht zwei Figuren auf einmal frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen. Dieser Bauer wird später dein Ziel. }
+2. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Dein f-Bauer bleibt frei. [%cal Gc4f7,Gc4d5] [%csl Yf7] [%hint Welches schwarze Feld deckt nur der König?] }
+2... Nf6 { Schwarz greift e4 an, denn dein Läufer lässt e5 in Ruhe. [%cal Rf6e4] }
+3. d4 { Statt e4 zu decken, greifst du e5 an und öffnest Linien. [%cal Gd4e5] [%hint Kannst du angreifen, statt zu verteidigen?] }
+( 3. f4?! { Zu früh: 3...Sxe4 nimmt den Bauern. Erst e4 sichern, dann darf der f-Bauer laufen. [%cal Rf6e4] } )
+3... Nxe4 { Schwarz nimmt e4 und schaut auf f2. Besser wäre ...exd4. [%cal Re4f2] }
+4. dxe5 { Du holst den Bauern zurück und öffnest der Dame den Weg nach d5. [%cal Gd1d5] [%hint Wie öffnest du die d-Linie für deine Dame?] }
+( 4. Qf3? { 4...d5 deckt den Springer und greift deinen Läufer an. [%csl Rc4] } )
+( 4. Nf3? { 4...d5 greift deinen Läufer an und stützt den Se4. [%csl Rc4] } )
+4... Nxf2 { Ein grober Fehler: Die Gabel übersieht, dass f7 offen ist. [%cal Rf2d1,Rf2h1] }
+5. Qf3 { Matt droht auf f7, und die Dame ist gerettet. [%cal Gf3f7,Gf3f2] [%hint Wie rettest du die Dame mit einer größeren Drohung?] }
+( 5. Kxf2?? { Zu gierig: 5...Dh4+ holt sich den Lc4. [%csl Rc4] } )
+( 5. Bxf7+?? { Gewinnt weniger: Nach 5...Kxf7 ist dein Mattangriff verpufft. } )
 5... Nxh1 { Schwarz nimmt den Turm und übersieht das Matt. }
-6. Qxf7# { Matt: Der Lc4 deckt die Dame. [%cal Gc4f7] [%hint Setz matt.] }
+6. Qxf7# { Matt: Der Lc4 deckt die Dame. [%cal Gc4f7] [%hint Was war das Ziel seit dem zweiten Zug?] }
 *

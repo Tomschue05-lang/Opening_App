@@ -1,5 +1,5 @@
 // Fortschritt sichern (I10): Export/Import und Vergleich mit dem Backend-Spiegel. Reine Funktionen.
-import { normalize, type Store } from './progress-core';
+import { lessonsSize, normalize, type Store } from './progress-core';
 
 const EXPORT_FORMAT = 'opening-trainer-fortschritt';
 
@@ -42,7 +42,8 @@ export function isEmptyStore(store: Store): boolean {
     store.games.length === 0 &&
     Object.keys(store.puzzles.stats).length === 0 &&
     store.rating.overall.games === 0 &&
-    Object.keys(store.rating.perOpening).length === 0
+    Object.keys(store.rating.perOpening).length === 0 &&
+    lessonsSize(store) === 0
   );
 }
 

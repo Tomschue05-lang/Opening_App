@@ -1,0 +1,20 @@
+[Event "Veresov: 1...Sf6 2.Sc3 e6 3.e4 Lb4 4.e5 Sd5 5.Dg4 0-0 6.Lh6 g6 7.a3 Lxc3+"]
+[Result "*"]
+
+1. d4 { Du nimmst die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... Nf6 { Schwarz legt sich noch nicht fest. [%cal Rf6e4] }
+2. Nc3 { Du willst sofort e4. [%cal Gc3e4] [%hint Unterstütze e4.] }
+2... e6 { Schwarz stoppt e4 nicht. [%cal Rd7d5] }
+3. e4 { Du hast die volle Mitte. [%cal Ge4e5] [%hint Stoß durch.] }
+3... Bb4 { Schwarz greift e4 indirekt an. [%cal Rb4c3] }
+4. e5 { Du jagst den Springer. [%cal Ge5f6] [%hint Nimm Raum.] }
+4... Nd5 { Der Springer greift c3 an. [%cal Rd5c3] }
+5. Qg4 { Du greifst g7 an. [%cal Gg4g7] [%hint Ziel auf g7.] }
+5... O-O { Schwarz rochiert in deinen Angriff. [%cal Rf8e8] }
+6. Bh6 { Du drohst Matt auf g7. [%cal Gh6g7,Gg4g7] [%hint Droh Matt.] }
+( 6. Nf3? { Verpass Lh6 nicht: Matt droht. [%cal Gc1h6] } )
+6... g6 { Schwarz deckt und gibt den Turm f8. [%cal Rg6h5] }
+7. a3 { Der Turm läuft nicht weg, du löst erst c3. [%cal Ga3b4,Gh6f8] [%hint Frag den Läufer.] }
+7... Bxc3+ { Schwarz tauscht. [%cal Rc3e1] }
+8. bxc3 { Der Turm f8 bleibt angegriffen. [%cal Gh6f8] [%hint Nimm mit dem Bauern.] }
+*

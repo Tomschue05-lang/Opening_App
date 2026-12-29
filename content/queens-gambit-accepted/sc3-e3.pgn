@@ -1,0 +1,22 @@
+[Event "Queen's Gambit Accepted: 3.Sc3 e5 4.e3 exd4 5.exd4 Sf6 6.Lxc4 Ld6"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. Nc3 { Weiß bereitet e4 vor. [%cal Re2e4] }
+3... e5 { Du kommst dem Zentrum zuvor. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+4. e3 { Weiß bleibt solide. [%cal Rf1c4] }
+4... exd4 { Du öffnest die Mitte. [%cal Gd4c3] [%hint Nimm auf d4.] }
+5. exd4 { Der Bauer d4 steht jetzt allein. [%cal Rd4d5] }
+5... Nf6 { Du bewachst d5. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
+6. Bxc4 { Der Bauer ist zurück. [%cal Rc4f7] }
+6... Bd6 { Der Läufer steht aktiv, die Rochade ist frei. [%cal Ge8g8] [%hint Entwickle den Läufer aktiv.] }
+7. Nf3 { Weiß entwickelt. [%cal Rf3e5] }
+7... O-O { Dein König ist sicher. [%cal Gf8e8] [%hint Rochiere.] }
+8. O-O { Auch Weiß rochiert. [%cal Rf1e1] }
+8... Nc6 { Du greifst d4 an. [%cal Gc6d4] [%hint Entwickle mit Angriff auf d4.] }
+9. Re1 { Der Turm nimmt die offene Linie. [%cal Re1e8] }
+9... h6 { Du verhinderst Lg5. [%cal Gh6g5] [%hint Verhindere die Fesselung auf g5.] }
+*

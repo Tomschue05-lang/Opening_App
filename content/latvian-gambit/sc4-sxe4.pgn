@@ -1,0 +1,29 @@
+[Event "Latvian Gambit: 4.Sc4 fxe4 5.Sc3 Df7 6.Sxe4? d5: Gabel"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... f5 { Das Lettische Gambit: Statt e5 zu decken, greifst du sofort e4 an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+3. Nxe5 { Die beste Antwort: Weiß nimmt e5 und droht Dh5+. [%cal Rd1h5] }
+3... Qf6 { Du greifst den Springer an und machst Dh5+ harmlos. [%cal Gf6e5] [%hint Greif den Springer mit der Dame an.] }
+( 3... fxe4? { 4.Dh5+ g6 5.Sxg6 gewinnt Material. [%cal Rd1h5] } )
+( 3... d6? { 4.Dh5+ g6 5.Sxg6 gewinnt Material. [%cal Rd1h5] } )
+4. Nc4 { Der Springer geht gleich zurück. [%cal Rc4e3] }
+4... fxe4 { Du hast den Bauern zurück. [%cal Gf5e4] [%hint Nimm den Bauern e4.] }
+5. Nc3 { Weiß greift e4 an, und Sd5 droht. [%cal Rc3e4,Rc3d5] }
+5... Qf7 { Die Dame greift den Sc4 an und bewacht d5. [%cal Gf7c4] [%hint Stell die Dame auf die Diagonale zum Sc4.] }
+( 5... Bc5? { 6.Dh5+ greift König und Lc5 zugleich an. [%cal Rd1h5] } )
+( 5... d5? { 6.Dh5+ greift König und d5 zugleich an. [%cal Rd1h5] } )
+( 5... Bb4? { 6.Sd5 greift Dame, Läufer und c7 an. [%cal Rc3d5] } )
+6. Nxe4 { Jeder zweite greift zu, doch das ist ein Fehler. [%cal Rc3e4] }
+6... d5 { Die Gabel: Dein Bauer greift beide Springer an. [%cal Gd5e4,Gd5c4] [%hint Greif beide Springer mit einem Bauern an.] }
+7. Ne5 { Der Springer greift deine Dame an. [%cal Re5f7] }
+7... Qf5 { Die Dame weicht aus und greift beide Springer an. [%cal Gf5e5,Gf5e4] [%hint Such ein Feld, von dem du beide Springer angreifst.] }
+( 7... Qe6? { 8.d4 deckt den Se5, und dein Vorteil ist weg. [%cal Rd2d4] } )
+( 7... Qe7? { 8.d4 deckt den Se5, und dein Vorteil schrumpft. [%cal Rd2d4] } )
+8. Ng3 { Der Springer greift deine Dame an. [%cal Rg3f5] }
+8... Qxe5+ { Du gewinnst den anderen Springer mit Schach. [%cal Ge5e1] [%hint Nimm den anderen Springer.] }
+9. Be2 { Weiß blockt das Schach. [%cal Rf1e2] }
+9... Bg4 { Du greifst den gefesselten Läufer noch einmal an. [%cal Gg4e2,Ge5e2] [%hint Greif den gefesselten Läufer an.] }
+*

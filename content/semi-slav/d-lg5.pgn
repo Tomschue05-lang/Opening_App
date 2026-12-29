@@ -1,0 +1,17 @@
+[Event "Semi-Slav Defense: 3.Sc3 e6 4.Lg5? Dxg5"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 an. [%cal Rc4d5] }
+2... c6 { Du stützt d5 mit dem c-Bauern. [%cal Gc6d5] [%hint Stütz d5, ohne den e-Bauern zu ziehen.] }
+3. Nc3 { Weiß entwickelt den Damenspringer zuerst. [%cal Rc3d5] }
+3... e6 { Die Dreieck-Stellung: ...dxc4 mit ...b5 wird zur echten Drohung. [%cal Gd5c4] [%hint Stütz d5 ein zweites Mal.] }
+4. Bg5 { Weiß übersieht, dass deine Dame freie Bahn hat. [%cal Rg5d8] }
+4... Qxg5 { Du gewinnst eine Figur. [%cal Gg5g2] [%hint Schau auf die Diagonale deiner Dame.] }
+( 4... Nf6? { Der Läufer hängt, nimm ihn einfach mit der Dame. [%cal Rg5f6] } )
+( 4... Be7? { Der Läufer hängt, nimm ihn einfach mit der Dame. [%cal Rg5e7] } )
+( 4... f6? { Der Läufer hängt, nimm ihn einfach mit der Dame. [%cal Rg5d2] } )
+5. Nf3 { Weiß greift die Dame an. [%cal Rf3g5] }
+5... Qd8 { Die Dame geht heim, du hast eine Figur mehr. [%cal Gd5c4] [%hint Bring die Dame zurück.] }
+*

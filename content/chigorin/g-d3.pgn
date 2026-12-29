@@ -1,0 +1,25 @@
+[Event "Chigorin Defense: 5.e4 Lg4 6.Le3 e6 7.Lxc4 Lb4 8.Dd3 0-0 9.0-0"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. Nc3 { Weiß greift d5 noch einmal an. [%cal Rc3d5] }
+3... dxc4 { Du nimmst, denn d4 hat gerade weniger Schutz. [%cal Gd8d4] [%hint Nimm auf c4.] }
+4. Nf3 { Weiß deckt d4. [%cal Rf3d4] }
+4... Nf6 { Du bremst den Vorstoß e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+( 4... Bg4? { Nach d5 und Se5 hängt der Läufer g4. [%cal Rd4d5,Rf3e5] } )
+5. e4 { Weiß nimmt sich die ganze Mitte. [%cal Rf1c4] }
+5... Bg4 { Du fesselst den Verteidiger von d4. [%cal Gg4f3,Gc6d4] [%hint Fessle den Springer f3.] }
+6. Be3 { Weiß deckt d4 noch einmal. [%cal Re3d4] }
+6... e6 { Du öffnest den Weg für den Läufer f8. [%cal Gf8b4] [%hint Mach Platz für den Königsläufer.] }
+7. Bxc4 { Weiß holt den Bauern zurück. [%cal Rc4d5] }
+7... Bb4 { Du fesselst den Verteidiger von e4. [%cal Gb4c3,Gf6e4] [%hint Greif den Springer c3 an.] }
+8. Qd3 { Weiß deckt e4 und c3 mit der Dame. [%cal Rd3e4] }
+8... O-O { Du rochierst zuerst. [%cal Gf8e8] [%hint Bring den König in Sicherheit.] }
+9. O-O { Weiß rochiert, f3 wird gleich geschwächt. [%cal Rf1d1] }
+9... Bxf3 { Der Verteidiger von d4 verschwindet. [%cal Gf3e4,Gc6d4] [%hint Tausch auf f3.] }
+10. gxf3 { Weiß bekommt einen Doppelbauern vor dem König. [%cal Rf3g4] }
+10... e5 { Du greifst die Mitte an, solange d4 wackelt. [%cal Ge5d4] [%hint Stoß in der Mitte vor.] }
+*

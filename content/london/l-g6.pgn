@@ -1,3 +1,27 @@
 [Event "Gegen 1...d5: ...g6"]
 [Result "*"]
-1. d4 { [%hint Besetze das Zentrum mit dem Damenbauern.] } d5 2. Bf4 { [%hint Entwickle den Läufer vor der Bauernkette.] } Nf6 3. e3 { [%hint Öffne den Läufer f1 und stütze d4.] } g6 4. Nf3 { [%hint Entwickle den Königsspringer.] } Bg7 5. h3 { h3 nimmt g4 und bewahrt den Läufer. [%cal Gh3g4] [%hint Gib dem Läufer ein Rückzugsfeld.] } O-O 6. Be2 { [%hint Entwickle den Läufer kompakt.] } c5 7. c3 { [%hint Stütze d4 mit einem Bauern.] } Nc6 8. Nbd2 { [%hint Entwickle den Damenspringer, er bereitet e4 vor.] } b6 9. O-O { [%hint Bring den König in Sicherheit.] } Bb7 *
+
+1. d4 { Du nimmst die Mitte. Dein Plan: erst der Läufer, dann e3 und c3, später ein Springer nach e5. [%cal Gc1f4] [%hint Welcher Mittelbauer gibt deinem Damenläufer den Weg nach draußen?] }
+1... d5 { Schwarz hält dagegen und verhindert, dass du einfach e4 spielst. [%cal Rd5e4] }
+2. Bf4 { Erst der Läufer, dann e3, sonst bleibt er eingesperrt. Von f4 schielt er auf c7 und kontrolliert e5. [%cal Gf4c7,Gf4e5] [%hint Welche Figur muss raus, bevor der e-Bauer die Tür schließt?] }
+( 2. e3 { Auch gut, aber ein anderes System: Dein Damenläufer bleibt vorerst hinter e3. } )
+2... Nf6 { Schwarz entwickelt und bewacht e4. [%cal Rf6e4] }
+3. e3 { Der Läufer ist draußen, also darf e3: d4 bekommt Halt, und der Lf1 wird frei. [%cal Ge3d4,Gf1d3] [%hint Wie stützt du d4 und öffnest gleich den zweiten Läufer?] }
+3... g6 { Schwarz will den Läufer nach g7 stellen, wo er gegen d4 drückt. [%cal Rf8g7] }
+4. Nf3 { Der Springer deckt d4 und schaut nach e5. [%cal Gf3e5] [%hint Welche Figur deckt d4 und sieht zugleich e5?] }
+4... Bg7 { Der Läufer drückt auf d4, sobald der Sf6 wegzieht. }
+5. h3 { Kommt ...Sh5, weicht dein Läufer nach h2 aus und bleibt am Leben. [%cal Gf4h2,Rf6h5] [%hint Wohin weicht der Läufer, wenn ein Springer ihn jagt?] }
+( 5. Be2 { Auch gut: Erst entwickeln, h3 kann folgen. } )
+5... O-O { Schwarz bringt den König in Sicherheit. }
+6. Be2 { Auf d3 liefe der Läufer gegen g6, also e2 und schnell rochieren. [%cal Ge1g1] [%hint Wo steht der Läufer, wenn der Bauer g6 die Diagonale verstellt?] }
+( 6. Bd3 { Auch gut, doch gegen g6 beißt der Läufer dort auf Granit. } )
+6... c5 { Schwarz greift d4 an, zusammen mit dem Lg7. [%cal Rc5d4] }
+7. c3 { Jetzt muss c3, denn ...c5 und Lg7 zielen auf d4. [%cal Gc3d4] [%hint Wie hältst du d4 gegen zwei Angreifer?] }
+( 7. dxc5?! { Schwarz holt den Bauern bequem zurück und bekommt aktives Spiel. } )
+7... Nc6 { Ein weiterer Angreifer auf d4. [%cal Rc6d4] }
+8. Nbd2 { Der Springer stützt e4 und lässt dem anderen den Weg nach e5. [%cal Gd2e4,Gf3e5] [%hint Welche Figur entwickelst du, ohne c3 zu stören?] }
+8... b6 { Schwarz deckt c5 und will den Läufer nach b7 stellen. [%cal Rb6c5] }
+9. O-O { Rochiere zuerst, danach wählst du Se5 oder Raum am Damenflügel. [%cal Gf3e5] [%hint Sichere zuerst den König.] }
+( 9. Ne5 { Auch gut: Der Springer geht sofort auf den Vorposten. } )
+9... Bb7 { Der Läufer stützt d5, sobald der Sc6 zieht. }
+*

@@ -1,0 +1,20 @@
+[Event "Chigorin Defense: 4.Da4 Lxf3 5.gxf3 e6 6.Sc3 Sge7"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. Nf3 { Weiß deckt d4. [%cal Rf3d4] }
+3... Bg4 { Du fesselst den Verteidiger. [%cal Gg4f3,Gc6d4] [%hint Fessle den Springer f3.] }
+4. Qa4 { Weiß fesselt den Springer. [%cal Ra4c6] }
+4... Bxf3 { Du schwächst den Königsflügel. [%cal Gf3g2] [%hint Tausch auf f3.] }
+5. gxf3 { Weiß nimmt zurück. [%cal Rf1h3] }
+5... e6 { Du stützt d5. [%cal Gg8e7] [%hint Deck d5.] }
+6. Nc3 { Weiß greift d5 an. [%cal Rc3d5] }
+6... Ne7 { Du deckst d5 und c6. [%cal Ge7d5,Ge7c6] [%hint Deck beide Punkte.] }
+7. cxd5 { Weiß tauscht. [%cal Rd5c6] }
+7... Nxd5 { Du nimmst mit dem Springer. [%cal Gd5c3] [%hint Nimm mit dem Springer.] }
+8. Nxd5 { Weiß tauscht weiter. [%cal Rd5c7] }
+8... Qxd5 { Deine Dame greift f3 und d4 an. [%cal Gd5f3,Gd5d4] [%hint Nimm mit der Dame.] }
+*

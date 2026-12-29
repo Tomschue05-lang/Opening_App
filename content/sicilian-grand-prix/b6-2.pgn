@@ -1,0 +1,21 @@
+[Event "Grand Prix: 2...b6 3.f4 Lb7 4.Sf3 e6 5.d4 cxd4 6.Sxd4 Lb4 7.Ld3 Sf6 8.Ld2 Sc6"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nc3 { Du kontrollierst d5 und bereitest f4 vor. [%cal Gc3d5] [%hint Entwickle erst den Damenspringer.] }
+2... b6 { Schwarz will den Läufer nach b7 stellen. [%cal Rc8b7] }
+3. f4 { Dein f-Bauer führt den Angriff an. [%cal Gf4f5] [%hint Stoß den f-Bauern vor.] }
+3... Bb7 { Der Läufer greift e4 an. [%cal Rb7e4] }
+4. Nf3 { Du entwickelst dich. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+4... e6 { Schwarz öffnet den Läufer f8. [%cal Rf8b4] }
+5. d4 { Du besetzt die ganze Mitte. [%cal Gd4c5] [%hint Stoß in der Mitte vor.] }
+5... cxd4 { Schwarz nimmt. [%cal Rf8b4] }
+6. Nxd4 { Dein Springer steht stark. [%cal Gd4b5] [%hint Nimm zurück.] }
+6... Bb4 { Schwarz fesselt den Springer c3. [%cal Rb4c3] }
+7. Bd3 { Du deckst e4. [%cal Gd3e4] [%hint Deck e4.] }
+7... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+8. Bd2 { Du löst die Fesselung. [%cal Gc3e4] [%hint Lös die Fesselung.] }
+8... Nc6 { Schwarz greift d4 an. [%cal Rc6d4] }
+9. Nxc6 { Du tauschst, danach kommt De2 mit der langen Rochade. [%cal Gd1e2] [%hint Tausch auf c6.] }
+*

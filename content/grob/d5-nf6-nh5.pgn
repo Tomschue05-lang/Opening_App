@@ -1,0 +1,20 @@
+[Event "Grob Opening: 2...Sf6 3.g5 Sh5"]
+[Result "*"]
+
+1. g4 { Der Grob: frech und riskant. Du machst g2 für den Läufer frei. [%cal Gf1g2] [%hint Rück den g-Bauern zwei Felder vor.] }
+1... d5 { Schwarz nimmt die Mitte und greift g4 an. [%cal Rc8g4] }
+2. Bg2 { Du lässt g4 hängen und zielst auf d5 und b7. [%cal Gg2d5,Gg2b7] [%hint Stell den Läufer auf die lange Diagonale.] }
+2... Nf6 { Schwarz deckt d5 und greift g4 an. [%cal Rf6g4] }
+3. g5 { Du gewinnst Zeit gegen den Springer. [%cal Gg5f6] [%hint Greif den Springer mit dem g-Bauern an.] }
+3... Nh5 { Der Springer steht am Rand ungedeckt. [%cal Rh5f4] }
+4. d4 { Du nimmst die Mitte und deckst g5. [%cal Gc1g5,Ge2e4] [%hint Rück den d-Bauern zwei Felder vor.] }
+4... Bf5 { Schwarz übersieht e4. [%cal Rf5c2] }
+5. e4 { Du greifst Läufer und Springer zugleich an. [%cal Ge4f5,Gd1h5] [%hint Rück den e-Bauern zwei Felder vor.] }
+5... dxe4 { Schwarz rettet nur den Läufer. [%cal Rd8d4] }
+6. Qxh5 { Du nimmst den Springer. [%cal Gh5f5] [%hint Nimm den Springer.] }
+( 6. Bxe4? { Dann schlägt der Läufer f5 zurück und greift h1 an. Nimm den Springer h5. [%cal Rf5e4] } )
+6... g6 { Schwarz jagt die Dame. [%cal Rg6h5] }
+7. Qd1 { Die Dame geht zurück und deckt d4. [%cal Gd1d4] [%hint Zieh die Dame zurück.] }
+7... Nc6 { Schwarz greift d4 an. [%cal Rc6d4] }
+8. Ne2 { Du deckst d4 und hast eine Figur mehr. [%cal Ge2d4] [%hint Deck d4 mit dem Springer.] }
+*

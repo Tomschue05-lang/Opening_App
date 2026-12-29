@@ -1,3 +1,26 @@
 [Event "Gegen ...Lg4"]
 [Result "*"]
-1. d4 { [%hint Besetze das Zentrum mit dem Damenbauern.] } d5 2. Nf3 { [%hint Entwickle den Königsspringer, er deckt d4 und e5.] } Nf6 3. e3 { [%hint Öffne den Läufer f1 und stütze d4.] } Bg4 4. Bd3 { [%hint Der Läufer zielt auf den Königsflügel.] } Nbd7 5. h3 { h3 fragt den Läufer g4. [%cal Gh3g4] [%hint Frag den Läufer auf g4.] } Bh5 6. Nbd2 { [%hint Entwickle den Damenspringer, er stützt e4.] } e6 7. c3 { c3 stützt d4 und e4. [%cal Gc3d4] [%hint Stütze d4 mit einem Bauern.] } Bd6 8. O-O { [%hint Bring den König in Sicherheit.] } O-O 9. Qe2 { Die Dame bereitet e4 vor. [%cal Gd1e2] [%hint Die Dame bereitet den Zentrumsstoß vor.] } *
+
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem Damenbauern.] }
+1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
+2. Nf3 { Du entwickelst und kontrollierst e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer, er deckt d4 und e5.] }
+2... Nf6 { Schwarz kontrolliert e4 und wartet ab. }
+3. e3 { Der stille Aufbau: Du stützt d4 und öffnest dem Lf1 den Weg. [%cal Gf1d3] [%hint Öffne den Läufer f1 und stütze d4.] }
+3... Bg4 { Schwarz fesselt deinen Sf3, den Wächter von e5. }
+4. Bd3 { Der Läufer zielt auf h7 und stützt e4. [%cal Ge3e4] [%hint Der Läufer zielt auf den Königsflügel.] }
+4... Nbd7 { Schwarz deckt e5 und bereitet selbst e5 vor. }
+5. h3 { h3 fragt den Läufer g4. [%cal Gh3g4] [%hint Frag den Läufer auf g4.] }
+5... Bh5 { Schwarz hält die Fesselung. }
+6. Nbd2 { Du deckst den Sf3 noch einmal und stützt e4. [%cal Ge3e4] [%hint Entwickle den Damenspringer, er stützt e4.] }
+6... e6 { Schwarz stützt d5 und öffnet dem Lf8 den Weg. }
+7. c3 { c3 stützt d4 und e4. [%cal Gc3d4] [%hint Stütze d4 mit einem Bauern.] }
+7... Bd6 { Schwarz macht die Rochade frei und will selbst e5 spielen. }
+8. O-O { Dein König ist sicher. Die Fesselung löst du mit De2 oder g4. [%cal Ge3e4] [%hint Bring den König in Sicherheit.] }
+8... O-O { Schwarz ist sicher. }
+9. e4 { Der Colle-Vorstoß, sofort! Sonst spielt Schwarz selbst ...e5. Droht: e5 mit Gabel. [%cal Ge4e5] [%hint Spiele den typischen Colle-Hebel.] }
+( 9. Qe2? { 9...e5 droht die Gabel ...e4 gegen den Sf3 und den Ld3. Stoß zuerst selbst mit 9.e4 vor. [%cal Re6e5,Re5e4] } )
+9... dxe4 { Schwarz nimmt, um e5 zu verhindern. Droht: exd3. }
+10. Nxe4 { Du nimmst zurück und greifst d6 an. Droht: Sxd6. [%cal Ge4d6] [%hint Nimm mit dem Springer.] }
+10... Nxe4 { Schwarz tauscht. }
+11. Bxe4 { Du nimmst zurück und greifst b7 an. Droht: Lxb7. [%cal Ge4b7,Ge4h7] [%hint Nimm zurück, der Läufer schaut auf b7 und h7.] }
+*

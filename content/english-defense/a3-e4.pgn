@@ -1,0 +1,21 @@
+[Event "English Defense: 3.a3 Lb7 4.e4 Lxe4"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... e6 { Du öffnest dem Läufer f8 den Weg. [%cal Gf8b4] [%hint Mach den Läufer f8 frei.] }
+2. c4 { Weiß nimmt mehr Raum. [%cal Rc4d5] }
+2... b6 { Dein Läufer geht auf die lange Diagonale. [%cal Gc8b7] [%hint Bereite ...Lb7 vor.] }
+3. a3 { Weiß verhindert ...Lb4. [%cal Ra3b4] }
+3... Bb7 { Du bewachst e4 aus der Ferne. [%cal Gb7e4] [%hint Ziel auf e4.] }
+4. e4 { Weiß vergisst, dass e4 ungedeckt ist. [%cal Re4e5] }
+4... Bxe4 { Du nimmst einen Bauern. [%cal Ge4g2,Ge4b1] [%hint Nimm e4.] }
+( 4... f5? { Verpass e4 nicht: Der Bauer ist ungedeckt. [%cal Gb7e4] } )
+5. Nc3 { Weiß jagt den Läufer. [%cal Rc3e4] }
+5... Bb7 { Der Läufer geht zurück. [%cal Gb7g2] [%hint Rette den Läufer.] }
+6. d5 { Weiß nimmt Raum. [%cal Rd5e6] }
+6... Nf6 { Du greifst d5 an. [%cal Gf6d5] [%hint Greif d5 an.] }
+7. g4 { Weiß stürmt mit wenig Deckung. [%cal Rg4g5] }
+7... g6 { Dein Läufer kann nach g7. [%cal Gf8g7] [%hint Bereite ...Lg7 vor.] }
+8. g5 { Weiß jagt den Springer. [%cal Rg5f6] }
+8... Nh5 { Der Springer steht hier fest. [%cal Gf8g7] [%hint Weich nach h5 aus.] }
+*

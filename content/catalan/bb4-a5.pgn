@@ -1,13 +1,22 @@
 [Event "Catalan: Schach 3...Lb4+ 4.Ld2 a5"]
 [Result "*"]
 
-1. d4 { Das Damenbauern-Spiel. [%hint Besetze das Zentrum mit dem d-Bauern.] } Nf6
-2. c4 { [%hint Der c-Bauer arbeitet gegen das Zentrum.] } e6
-3. g3 { Katalanisch: Der Läufer geht nach g2 und drückt auf b7 und d5. [%cal Gg2b7] [%hint Mach den Läufer für die lange Diagonale frei.] } Bb4+
-4. Bd2 { [%hint Entwickle den Läufer mit Druck auf den Läufer.] } a5
-5. Bg2 { Der Läufer beherrscht die lange Diagonale. [%cal Gg2b7] [%hint Das Fianchetto vollendet den Aufbau.] } d5
-6. Qc2 { [%hint Die Dame greift einen Bauern an.] } Nc6
-7. a3 { [%hint Vertreib den Läufer mit dem Bauern.] } Bxd2+
-8. Nxd2 { [%hint Schlag zurück.] } O-O
-9. Ngf3 { [%hint Der Königsspringer kommt ins Spiel.] } Qe7
-10. O-O { [%hint Bring den König in Sicherheit.] } *
+1. d4 { Das Damenbauern-Spiel. [%hint Besetze das Zentrum mit dem d-Bauern.] }
+1... Nf6 { Schwarz kontrolliert e4 und wartet ab. }
+2. c4 { Du nimmst Raum und kontrollierst d5. [%cal Gc4d5] [%hint Der c-Bauer arbeitet gegen das Zentrum.] }
+2... e6 { Schwarz bereitet d5 vor und öffnet dem Lf8 den Weg. }
+3. g3 { Katalanisch: Der Läufer geht nach g2 und drückt auf b7 und d5. [%cal Gg2b7] [%hint Mach den Läufer für die lange Diagonale frei.] }
+3... Bb4+ { Schwarz gibt Schach, um deine Entwicklung zu stören. }
+4. Bd2 { Du blockst und greifst den Läufer an. Droht: Lxb4. [%cal Gd2b4] [%hint Entwickle den Läufer mit Druck auf den Läufer.] }
+4... a5 { Schwarz stützt den Läufer. Tauschst du auf b4, öffnet sich die a-Linie für den Turm. }
+5. Bg2 { Der Läufer beherrscht die lange Diagonale. [%cal Gg2b7] [%hint Das Fianchetto vollendet den Aufbau.] }
+5... d5 { Schwarz besetzt die Mitte und stellt sich deinem Lg2 entgegen. }
+6. Qc2 { Die Dame deckt c4, lässt aber d4 ohne Schutz. [%cal Gc2c4] [%hint Decke den Bauern c4 mit der Dame.] }
+6... Nc6 { Schwarz greift d4 an, das nur schwach gedeckt ist. Droht: Sxd4. [%cal Rc6d4] }
+7. Nf3 { Du entwickelst und deckst d4. [%cal Gf3d4] [%hint Decke den Bauern d4.] }
+( 7. a3? { 7...Sxd4 nimmt den Bauern und greift deine Dame an. Decke d4 zuerst mit 7.Sf3. [%cal Rc6d4] } )
+7... dxc4 { Schwarz nimmt den Bauern. Droht: Sxd4. }
+8. Qxc4 { Du holst den Bauern zurück. [%cal Gc2c4] [%hint Hole den Bauern zurück.] }
+8... Qd5 { Schwarz bietet den Damentausch an. Droht: Dxc4. }
+9. Qd3 { Du weichst aus und willst mit e4 die Dame jagen. [%cal Ge2e4,Gd3e4] [%hint Behalte die Dame und bereite e4 vor.] }
+*

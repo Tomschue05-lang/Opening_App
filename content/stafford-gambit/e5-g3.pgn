@@ -1,0 +1,25 @@
+[Event "Stafford Gambit: 5.e5 Se4 6.d4 Dh4 7.g3? Sxg3: Turm gewonnen"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nf6 { Statt e5 zu decken, greifst du e4 an. [%cal Gf6e4] [%hint Greif zurück an, statt zu decken.] }
+3. Nxe5 { Weiß nimmt den Bauern. [%cal Re5f7] }
+3... Nc6 { Das Stafford-Gambit: Du gibst einen Bauern für schnelle Entwicklung und viele Fallen. [%cal Gc6e5] [%hint Fordere den Springer mit deinem Damenspringer heraus.] }
+4. Nxc6 { Weiß tauscht und hat einen Bauern mehr. [%cal Re5c6] }
+4... dxc6 { Deine Dame und der Lc8 haben jetzt freie Bahn. [%cal Gc8g4] [%hint Nimm so zurück, dass deine Figuren frei werden.] }
+5. e5 { Weiß greift den Springer an. [%cal Re5f6] }
+5... Ne4 { Der Springer springt vor und stellt eine Falle. [%cal Ge4f2] [%hint Spring nach vorn.] }
+( 5... Nd5 { Objektiv etwas besser, aber mit weniger Fallen. Weiß behält den Mehrbauern. [%cal Gf6d5] } )
+6. d4 { Weiß nimmt deinem Läufer das Feld c5. [%cal Rd4c5] }
+6... Qh4 { Du drohst Matt auf f2. [%cal Gh4f2] [%hint Droh Matt mit der Dame.] }
+( 6... c5? { 7.Ld3 greift den Springer an, und du hast keine Drohung. [%cal Rf1d3] } )
+7. g3 { Weiß greift die Dame an, ein Fehler. [%cal Rg3h4] }
+7... Nxg3 { Nimmt Weiß, kommt ...De4+ mit Turmgewinn. [%cal Gg3h1] [%hint Opfere den Springer auf g3.] }
+( 7... Qe7? { Der Rückzug verschenkt die Chance: 8.Lg2 greift den Springer an. [%cal Rf1g2] } )
+8. fxg3 { Weiß nimmt. [%cal Rf2g3] }
+8... Qe4+ { Doppelangriff auf König und Turm. [%cal Ge4e1,Ge4h1] [%hint Greif König und Turm zugleich an.] }
+9. Qe2 { Weiß stellt die Dame dazwischen. [%cal Re2e4] }
+9... Qxh1 { Du hast einen Turm für den Springer. [%cal Ge4h1] [%hint Nimm den Turm.] }
+*

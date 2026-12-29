@@ -1,0 +1,30 @@
+[Event "Scotch Gambit: 4...Lc5 5.c3 Sf6 6.e5 Sg4?"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte und öffnest dem Lf1 den Weg nach c4. [%cal Gf1c4] [%hint Welcher Bauer öffnet Läufer und Dame zugleich?] }
+1... e5 { Schwarz hält in der Mitte dagegen. }
+2. Nf3 { Du greifst e5 an und bereitest d4 vor. [%cal Gf3e5,Gd2d4] [%hint Greif e5 an und hilf deinem nächsten Bauernstoß.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. d4 { Du öffnest die Mitte, bevor Schwarz fertig entwickelt ist. [%cal Gd4e5] [%hint Welcher Stoß fordert e5 sofort heraus?] }
+3... exd4 { Schwarz nimmt. Der Bauer d4 wird jetzt dein Ziel, aber er läuft nicht weg. [%csl Yd4] }
+4. Bc4 { Du nimmst d4 noch nicht zurück, sondern zielst auf f7. c3 oder e5 kommt, wenn es trifft. [%cal Gc4f7] [%hint Welche Figur trifft den schwächsten Punkt am schwarzen König?] }
+( 4. Nxd4 { Auch gut: Das ist die normale Schottische Partie, ohne Gambit. } )
+4... Bc5 { Schwarz deckt d4 mit dem Läufer. [%cal Rc5d4] }
+5. c3 { Jetzt trifft c3: Nimmt Schwarz, öffnet sich die d-Linie. Sonst baust du die Mitte. [%cal Gc3d4] [%hint Welcher Bauer fordert d4 heraus?] }
+( 5. Bxf7+?? { 5...Kxf7 kostet eine Figur: Der d4-Bauer versperrt deiner Dame den Weg nach d5. [%cal Re8f7] } )
+( 5. O-O { Spielbar, aber etwas ungenauer: Du rochierst und spielst c3 später. } )
+5... Nf6 { Die stärkste Antwort: Schwarz greift e4 an, statt auf c3 zu nehmen. [%cal Rf6e4] }
+6. e5 { Wie gegen 4...Sf6: Der Stoß jagt den Springer. [%cal Ge5f6] [%hint Dein e4 ist angegriffen. Kann er selbst angreifen?] }
+( 6. O-O { Spielbar, aber etwas ungenauer: 6...Sxe4 holt noch einen Bauern. } )
+( 6. cxd4 { Auch gut: Du nimmst sofort mit Tempo gegen den Lc5. } )
+6... Ng4 { Der Springer weicht aus, statt mit ...d5 zu kontern. [%cal Rg4f2] }
+7. cxd4 { Jetzt bekommst du die ganze Mitte, mit Tempo gegen den Lc5. [%cal Gd4c5] [%hint Schwarz hat nicht gekontert. Was holst du dir?] }
+( 7. Bxf7+? { 7...Kxf7 8.Sg5+ Ke8 9.Dxg4 d6 gibt Schwarz gutes Spiel. [%cal Re8f7] } )
+7... Bb4+ { Das Schach rettet den Läufer. [%cal Rb4e1] }
+8. Nc3 { Du blockst und entwickelst. [%cal Gc3d5] [%hint Block das Schach mit einer Figur, die ins Spiel will.] }
+8... d5 { Schwarz greift den Läufer an. [%cal Rd5c4] }
+9. Bb3 { e5 bleibt stehen, denn der Sg4 hat daneben kaum Felder. [%cal Gb3d5] [%hint Soll dein starker e5 verschwinden?] }
+( 9. exd6? { 9...Lxd6 löst alle Probleme von Schwarz. [%cal Rb4d6] } )
+9... O-O { Schwarz rochiert. }
+10. O-O { Danach kommt h3, und der Springer muss an den Rand. [%cal Gh2h3] [%hint Erst der König, dann der Springer.] }
+*

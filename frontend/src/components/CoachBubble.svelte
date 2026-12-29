@@ -90,8 +90,8 @@
   .txt > p:first-child {
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
+    -webkit-line-clamp: var(--coach-lines, 2);
+    line-clamp: var(--coach-lines, 2);
     overflow: hidden;
   }
   .coach.good,

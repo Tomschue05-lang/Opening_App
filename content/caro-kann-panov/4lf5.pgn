@@ -1,0 +1,19 @@
+[Event "Caro-Kann Panov Attack: 4...Lf5 5.cxd5 Dxd5"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Nimm die zweite Hälfte der Mitte.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. exd5 { Du tauschst, um gleich mit c4 anzugreifen. [%cal Gd5c6] [%hint Tausch in der Mitte.] }
+3... cxd5 { Schwarz nimmt zurück, c6 ist wieder frei. [%cal Rb8c6] }
+4. c4 { Das ist der Panow-Angriff: Du greifst d5 sofort an. [%cal Gc4d5] [%hint Greif d5 mit einem Bauern an.] }
+4... Bf5 { Schwarz entwickelt den Läufer, d5 hängt. [%cal Rf5b1] }
+5. cxd5 { Du nimmst den Bauern. [%cal Gd5d6] [%hint Nimm auf d5.] }
+5... Qxd5 { Die Dame nimmt und wird gleich gejagt. [%cal Rd5d4] }
+6. Nc3 { Du entwickelst dich mit Angriff auf die Dame. [%cal Gc3d5] [%hint Greif die Dame mit dem Springer an.] }
+6... Qa5 { Die Dame weicht aus. [%cal Rb8c6] }
+7. Qb3 { Du zielst auf b7 und f7. [%cal Gb3b7,Gb3f7] [%hint Mach einen Doppelangriff mit der Dame.] }
+7... Nd7 { Schwarz lässt b7 stehen. [%cal Rd7f6] }
+8. Nf3 { Du entwickelst dich, b7 läuft nicht weg. [%cal Gb3b7] [%hint Entwickle den Königsspringer.] }
+*

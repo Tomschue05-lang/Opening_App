@@ -1,0 +1,23 @@
+[Event "Ruy Lopez, Berlin Defense: 4.d4 exd4 5.0-0 Le7 6.e5 Se4 7.Sxd4 0-0"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Stell dich symmetrisch in die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Decke e5 mit einer Figur.] }
+3. Bb5 { Spanisch: Weiß drückt auf den Verteidiger von e5. [%cal Rb5c6] }
+3... Nf6 { Die Berliner Verteidigung: Du greifst sofort e4 an. [%cal Gf6e4] [%hint Entwickle mit Gegenangriff.] }
+4. d4 { Weiß öffnet die Mitte. [%cal Rd4e5] }
+4... exd4 { Du nimmst. [%cal Gf8e7] [%hint Tausche auf d4.] }
+5. O-O { Weiß will den Bauern später holen. [%cal Rf1e1] }
+5... Be7 { Du bereitest die Rochade vor. [%cal Ge8g8] [%hint Entwickle den Läufer.] }
+6. e5 { Weiß vertreibt den Springer. [%cal Re5f6] }
+6... Ne4 { Er geht nach vorn. [%cal Ge4c5] [%hint Weiche nach vorn aus.] }
+7. Nxd4 { Weiß holt den Bauern. [%cal Rd4c6] }
+7... O-O { Du rochierst. [%cal Gc6e5] [%hint Bring den König in Sicherheit.] }
+( 7... Nxe5? { 8.Te1 trifft Se4 und Se5 auf einer Linie. Rochiere. [%cal Rf1e1] } )
+8. Nf5 { Weiß greift den Le7 an. [%cal Rf5e7] }
+8... d5 { Du greifst den Sf5 an und stützt den Se4. [%cal Gc8f5,Gd5e4] [%hint Öffne den Lc8 und decke den Se4.] }
+( 8... Nxe5?! { 9.Dd5 greift beide Springer an. Spiel 8...d5. [%cal Rd1d5] } )
+( 8... Bc5? { 9.Dg4 droht Matt auf g7. Spiel 8...d5. [%cal Rd1g4] } )
+*

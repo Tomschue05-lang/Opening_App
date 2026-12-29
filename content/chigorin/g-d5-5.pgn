@@ -1,0 +1,26 @@
+[Event "Chigorin Defense: 5.d5 Sa5 6.Da4+ c6 7.b4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. Nc3 { Weiß greift d5 noch einmal an. [%cal Rc3d5] }
+3... dxc4 { Du nimmst, denn d4 hat gerade weniger Schutz. [%cal Gd8d4] [%hint Nimm auf c4.] }
+4. Nf3 { Weiß deckt d4. [%cal Rf3d4] }
+4... Nf6 { Du bremst den Vorstoß e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+( 4... Bg4? { Nach d5 und Se5 hängt der Läufer g4. [%cal Rd4d5,Rf3e5] } )
+5. d5 { Weiß gewinnt sofort Raum. [%cal Rd5c6] }
+5... Na5 { Der Springer hält c4 fest. [%cal Ga5c4] [%hint Deck den Bauern c4.] }
+( 5... Nb4? { Da4+ greift König und Springer an. [%cal Rd1a4] } )
+6. Qa4+ { Weiß greift König und Springer an. [%cal Ra4a5] }
+6... c6 { Du wehrst ab und deckst über die Dame den Springer. [%cal Gd8a5] [%hint Stell den c-Bauern dazwischen.] }
+( 6... Bd7? { Dxa5: Der Springer war nicht mehr gedeckt. [%cal Ra4a5] } )
+7. b4 { Weiß greift den Springer ein zweites Mal an. [%cal Rb4a5] }
+7... b5 { Du greifst die Dame an. [%cal Gb5a4] [%hint Gegenangriff auf die Dame.] }
+8. Qxa5 { Weiß tauscht die Damen. [%cal Ra5d8] }
+8... Qxa5 { Du nimmst. [%cal Ga5b4] [%hint Nimm die Dame.] }
+9. bxa5 { Weiß hat eine Figur mehr, aber nur kurz. [%cal Ra5a6] }
+9... b4 { Dein Bauer greift den Springer an und holt Material zurück. [%cal Gb4c3] [%hint Greif den Springer c3 an.] }
+( 9... cxd5?! { Sxb5 nimmt den Bauern und droht Sc7+. [%cal Rc3b5] } )
+*

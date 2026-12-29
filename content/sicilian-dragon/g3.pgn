@@ -1,0 +1,28 @@
+[Event "Sicilian Defense, Dragon Variation: 6.g3 Sc6 7.Lg2 Sxd4: ruhig ausgeglichen"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... d6 { Du nimmst Weiß das Feld e5. [%cal Gd6e5] [%hint Kontrolliere e5 mit einem Bauern.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc5d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... g6 { Der Drache: Dein Läufer kommt auf die lange Diagonale. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+6. g3 { Weiß stellt den Läufer gegen deinen. [%cal Rf1g2] }
+6... Nc6 { Du greifst d4 sofort an. [%cal Gc6d4] [%hint Entwickle mit Druck auf d4.] }
+7. Bg2 { Der Läufer zielt auf c6. [%cal Rg2e4] }
+7... Nxd4 { Du tauschst und lockst die Dame heraus. [%cal Gf8g7] [%hint Tausche in der Mitte.] }
+8. Qxd4 { Die Dame steht auf deiner langen Diagonale. [%cal Rd4a7] }
+8... Bg7 { Du drohst Abzüge mit dem Sf6. [%cal Gg7d4] [%hint Stell den Läufer gegen die Dame.] }
+9. O-O { Weiß rochiert. [%cal Rf1d1] }
+9... O-O { Du rochierst auch. [%hint Bring den König in Sicherheit.] }
+( 9... e5?! { 10.Db4 greift d6 und b7 an. Rochiere zuerst. [%cal Rd4b4] } )
+10. Qd3 { Die Dame verlässt die Diagonale. [%cal Rc3d5] }
+10... Bd7 { Du machst der c-Linie Platz. [%cal Ga8c8] [%hint Entwickle den Läufer und räume c8.] }
+( 10... e5?! { 11.Td1 nimmt den schwachen Bauern d6 ins Visier. Spiel 10...Ld7. [%cal Rf1d1] } )
+11. a4 { Weiß bremst ...b5. [%cal Ra4b5] }
+11... Rc8 { Der Turm steht auf der offenen Linie. [%cal Gc8c3] [%hint Stell den Turm auf die offene Linie.] }
+*

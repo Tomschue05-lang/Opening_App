@@ -1,0 +1,26 @@
+[Event "Latvian Gambit: 5.d4 Dxg2 6.Tf1 Sf6 7.Sf7? d5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... f5 { Das Lettische Gambit: Statt e5 zu decken, greifst du sofort e4 an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+3. Bc4 { Der Läufer zielt auf g8 und f7. [%cal Rc4g8] }
+3... fxe4 { Du nimmst e4 mit Angriff auf den Springer. [%cal Ge4f3] [%hint Nimm e4 mit Angriff.] }
+( 3... Nf6? { 4.Sxe5 nimmt den Bauern, und Sf7 droht. [%cal Rf3e5] } )
+4. Nxe5 { Weiß droht Dh5+ und Sf7. [%cal Rd1h5,Re5f7] }
+4... Qg5 { Doppelangriff auf den Springer und g2. [%cal Gg5e5,Gg5g2] [%hint Greif zwei Ziele mit der Dame an.] }
+( 4... Nf6? { 5.Sf7 greift Dame und Turm an. [%cal Re5f7] } )
+( 4... Nh6? { 5.Dh5+ g6 6.Sxg6 gewinnt Material. [%cal Rd1h5] } )
+5. d4 { Weiß deckt den Springer und greift deine Dame an. [%cal Rd4e5,Rc1g5] }
+5... Qxg2 { Du nimmst g2 und greifst den Turm an. [%cal Gg2h1] [%hint Nimm mit Angriff auf den Turm.] }
+6. Rf1 { Weiß rettet den Turm. [%cal Rh1f1] }
+6... Nf6 { Du entwickelst und verhinderst Dh5+. [%cal Gf6h5] [%hint Verhindere Dh5+.] }
+( 6... Qxh2? { Der Bauer kostet Zeit: Nach 7.Lf7+ Kd8 ist dein König in Gefahr. [%cal Rc4f7] } )
+( 6... Nh6? { 7.Dh5+ g6 8.Sxg6 gewinnt Material. [%cal Rd1h5] } )
+7. Nf7 { Weiß geht auf den Turm los, das ist zu gierig. [%cal Rf7h8] }
+7... d5 { Du greifst den Läufer an und öffnest dem Lc8 den Weg. [%cal Gd5c4,Gc8h3] [%hint Lass den Turm und greif den Läufer an.] }
+( 7... Rg8?! { Zu brav: 8.Sc3 entwickelt sich. 7...d5 greift sofort an. [%cal Rb1c3] } )
+8. Nxh8 { Weiß nimmt den Turm. [%cal Rf7h8] }
+8... dxc4 { Du hast den Läufer, und der Sh8 kommt nicht mehr heraus. [%cal Gd5c4] [%hint Nimm den Läufer.] }
+*

@@ -1,0 +1,21 @@
+[Event "Grand Prix: 3...e5 4.Sf3 exf4 5.Lc4 g5 6.h4 g4 7.Sg5 Se5 8.d3 f3"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nc3 { Du kontrollierst d5 und bereitest f4 vor. [%cal Gc3d5] [%hint Entwickle erst den Damenspringer.] }
+2... Nc6 { Schwarz schaut auf d4. [%cal Rc6d4] }
+3. f4 { Grand Prix: Dein f-Bauer führt den Angriff an. [%cal Gf4f5] [%hint Stoß den f-Bauern vor.] }
+3... e5 { Schwarz greift f4 an. [%cal Re5f4] }
+4. Nf3 { Du greifst e5 an. [%cal Gf3e5] [%hint Entwickle dich mit Angriff.] }
+4... exf4 { Schwarz nimmt an. [%cal Rg7g5] }
+5. Bc4 { Wie im Königsgambit: Du zielst auf f7. [%cal Gc4f7] [%hint Ziel auf f7.] }
+5... g5 { Schwarz hält den Bauern fest. [%cal Rg5g4] }
+6. h4 { Du brichst die Bauernkette auf. [%cal Gh4g5] [%hint Greif g5 an.] }
+6... g4 { Schwarz jagt deinen Springer. [%cal Rg4f3] }
+7. Ng5 { Der Springer greift f7 an. [%cal Gg5f7,Gc4f7] [%hint Geh nach vorn.] }
+7... Ne5 { Schwarz deckt f7 und greift den Läufer an. [%cal Re5c4] }
+8. d3 { Du deckst und greifst mit dem Läufer c1 f4 an. [%cal Gc1f4,Gd3c4] [%hint Deck c4 und öffne den Läufer c1.] }
+8... f3 { Schwarz gibt den Bauern für Linien. [%cal Rf3g2] }
+9. gxf3 { Du nimmst. [%cal Gf3g4] [%hint Nimm auf f3.] }
+*

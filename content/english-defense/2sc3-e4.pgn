@@ -1,0 +1,20 @@
+[Event "English Defense: 2.Sc3 b6 3.e4 Lb7 4.Ld3 Lb4 5.Ld2 Lxc3"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... e6 { Du öffnest dem Läufer f8 den Weg. [%cal Gf8b4] [%hint Mach den Läufer f8 frei.] }
+2. Nc3 { Weiß bereitet e4 vor. [%cal Rc3e4] }
+2... b6 { Dein Läufer geht auf die lange Diagonale. [%cal Gc8b7] [%hint Bereite ...Lb7 vor.] }
+3. e4 { Weiß nimmt die volle Mitte. [%cal Re4e5] }
+3... Bb7 { Du greifst e4 an. [%cal Gb7e4] [%hint Ziel auf e4.] }
+4. Bd3 { Weiß deckt e4. [%cal Rd3e4] }
+4... Bb4 { Du fesselst den Springer. [%cal Gb4c3] [%hint Fessle den Springer.] }
+5. Bd2 { Weiß löst die Fesselung. [%cal Rd2b4] }
+5... Bxc3 { Du nimmst einen Wächter von e4. [%cal Gb7e4] [%hint Schlag den Wächter.] }
+6. Bxc3 { Weiß nimmt zurück. [%cal Rc3g7] }
+6... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Greif e4 an.] }
+7. Qe2 { Weiß deckt e4. [%cal Re2e4] }
+7... d5 { Du schlägst in der Mitte zu. [%cal Gd5e4] [%hint Nimm die Mitte.] }
+8. e5 { Weiß schließt. [%cal Re5f6] }
+8... Ne4 { Dein Springer besetzt e4. [%cal Ge4c3] [%hint Besetze e4.] }
+*

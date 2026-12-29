@@ -1,0 +1,21 @@
+[Event "Queen's Gambit Accepted: 4.Lxc4 exd4 5.Lxf7+? Kxf7 6.Db3+ Le6"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. e3 { Weiß will einfach auf c4 nehmen. [%cal Rf1c4] }
+3... e5 { Du nutzt aus, dass Weiß e5 nicht bewacht. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+( 3... b5? { 4.a4 greift b5 an, und nach 4...c6 5.axb5 cxb5 6.Df3 fällt a8. Halte c4 nicht fest. [%cal Ra2a4] } )
+4. Bxc4 { Weiß holt den Bauern. [%cal Rc4f7] }
+4... exd4 { Du öffnest die Mitte. [%cal Gd4e3] [%hint Nimm auf d4.] }
+5. Bxf7+ { Weiß opfert den Läufer. [%cal Rd1d4] }
+5... Kxf7 { Nimm an, es gibt keinen Angriff. [%cal Gf7e8] [%hint Nimm den Läufer.] }
+6. Qb3+ { Weiß will b7 abholen. [%cal Rb3f7,Rb3b7] }
+6... Be6 { Du blockst mit Angriff auf die Dame. [%cal Ge6b3] [%hint Block mit dem Läufer.] }
+( 6... Ke8?! { 7.Sf3 bringt Weiß ins Spiel, dein König steht in der Mitte. Block mit Tempo. [%cal Rg1f3] } )
+7. Qxb7 { Weiß greift den Turm a8 an. [%cal Rb7a8] }
+7... Bd5 { Der Läufer deckt a8 und greift die Dame an. [%cal Gd5b7] [%hint Decke den Turm mit Tempo.] }
+( 7... Nd7 { Auch gut, doch der Läuferzug greift gleich die Dame an. [%cal Rb7c7] } )
+*

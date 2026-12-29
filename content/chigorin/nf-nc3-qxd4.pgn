@@ -1,0 +1,20 @@
+[Event "Chigorin Defense: 4.cxd5 Lxf3 5.gxf3 Dxd5 6.Sc3? Dxd4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. Nf3 { Weiß deckt d4. [%cal Rf3d4] }
+3... Bg4 { Du fesselst den Verteidiger. [%cal Gg4f3,Gc6d4] [%hint Fessle den Springer f3.] }
+4. cxd5 { Weiß greift den Springer an. [%cal Rd5c6] }
+4... Bxf3 { Du nimmst zuerst auf f3. [%cal Gf3d5] [%hint Schlag zuerst auf f3.] }
+5. gxf3 { Weiß nimmt mit dem g-Bauern. [%cal Rd5c6] }
+5... Qxd5 { Du holst d5 und greifst d4 an. [%cal Gd5d4] [%hint Nimm auf d5.] }
+6. Nc3 { Weiß greift die Dame an und vergisst d4. [%cal Rc3d5] }
+6... Qxd4 { Du nimmst den Bauern. [%cal Gd4d1] [%hint Nimm auf d4.] }
+7. Qxd4 { Weiß tauscht. [%cal Rd4g7] }
+7... Nxd4 { Du drohst ...Sc2+. [%cal Gd4c2] [%hint Nimm mit dem Springer.] }
+8. Nd5 { Weiß greift c7 an. [%cal Rd5c7] }
+8... O-O-O { Du deckst c7 und greifst d5 an. [%cal Gd8d5,Gc8c7] [%hint Rochiere mit Angriff.] }
+*

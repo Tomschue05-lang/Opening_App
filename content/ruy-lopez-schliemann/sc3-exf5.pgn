@@ -1,0 +1,20 @@
+[Event "Schliemann: 6.Sc3 Lc5"]
+[Result "*"]
+
+1. e4 { Weiß nimmt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Antworte symmetrisch.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern.] }
+3. Bb5 { Weiß greift den Wächter von e5 an. [%cal Rb5c6] }
+3... f5 { Du schlägst sofort gegen e4 zu. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+4. Nc3 { Weiß deckt e4 mit dem Springer. [%cal Rc3e4] }
+4... fxe4 { Du öffnest die f-Linie. [%cal Ge4f3] [%hint Tausch auf e4.] }
+5. Nxe4 { Der Springer steht mitten im Brett. [%cal Re4f6] }
+5... Nf6 { Du greifst den Springer an. [%cal Gf6e4] [%hint Frag den Springer.] }
+6. Nc3 { Der Springer geht zurück und verliert Zeit. [%cal Rf3e5] }
+6... Bc5 { Dein Läufer zielt auf f2. [%cal Gc5f2] [%hint Ziel auf f2.] }
+7. O-O { Weiß rochiert. [%cal Rf3e5] }
+7... O-O { Der Turm steht auf der offenen f-Linie. [%cal Gf8f3] [%hint Rochiere.] }
+8. Bxc6 { Weiß will e5 nehmen. [%cal Rf3e5] }
+8... dxc6 { Der Läufer c8 bekommt freie Bahn. [%cal Gc8g4] [%hint Nimm mit dem d-Bauern.] }
+*

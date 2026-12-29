@@ -1,0 +1,22 @@
+[Event "Ruy Lopez, Berlin Defense: 4.Lxc6 dxc6 5.Sxe5 Dd4 6.Sf3 Dxe4+"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Stell dich symmetrisch in die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Decke e5 mit einer Figur.] }
+3. Bb5 { Spanisch: Weiß drückt auf den Verteidiger von e5. [%cal Rb5c6] }
+3... Nf6 { Die Berliner Verteidigung: Du greifst sofort e4 an. [%cal Gf6e4] [%hint Entwickle mit Gegenangriff.] }
+4. Bxc6 { Weiß tauscht sofort. [%cal Rf3e5] }
+4... dxc6 { Dein Lc8 wird frei. [%cal Gc8g4,Gd8d4] [%hint Nimm mit dem d-Bauern.] }
+5. Nxe5 { Weiß nimmt den Bauern. [%cal Re5f7] }
+5... Qd4 { Du greifst Se5 und e4 an. [%cal Gd4e5,Gd4e4] [%hint Greif zwei Ziele mit der Dame an.] }
+6. Nf3 { Der Springer greift die Dame an. [%cal Rf3d4] }
+6... Qxe4+ { Du holst den Bauern mit Schach. [%cal Ge4e1] [%hint Nimm e4 mit Schach.] }
+7. Qe2 { Weiß bietet den Tausch an. [%cal Re2e4] }
+7... Qxe2+ { Du hast danach das Läuferpaar. [%cal Gc8f5] [%hint Tausche die Damen.] }
+8. Kxe2 { Der weiße König steht in der Mitte. [%cal Rh1e1] }
+8... Bf5 { Du greifst c2 an. [%cal Gf5c2] [%hint Entwickle mit Angriff auf c2.] }
+9. d3 { Weiß verstellt die Diagonale. [%cal Rd3e4] }
+9... O-O-O { Dein Turm steht sofort aktiv. [%cal Gd8d3] [%hint Rochiere lang.] }
+*

@@ -1,0 +1,17 @@
+[Event "Grand Prix: 3...d5 4.Sxd5 Sf6 5.Sxf6+ exf6 6.Sf3 Dc7"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nc3 { Du kontrollierst d5 und bereitest f4 vor. [%cal Gc3d5] [%hint Entwickle erst den Damenspringer.] }
+2... Nc6 { Schwarz schaut auf d4. [%cal Rc6d4] }
+3. f4 { Grand Prix: Dein f-Bauer führt den Angriff an. [%cal Gf4f5] [%hint Stoß den f-Bauern vor.] }
+3... d5 { Schwarz opfert den Bauern sofort. [%cal Rd5e4] }
+4. Nxd5 { Du nimmst mit dem Springer. [%cal Gd5c7] [%hint Nimm mit dem Springer.] }
+4... Nf6 { Schwarz greift deinen Springer an. [%cal Rf6d5] }
+5. Nxf6+ { Du tauschst mit Schach. [%cal Gg1f3] [%hint Tausch mit Schach.] }
+5... exf6 { Schwarz hat Doppelbauern und einen Bauern weniger. [%cal Rf8d6] }
+6. Nf3 { Du entwickelst dich. [%cal Gf3e5] [%hint Entwickle den Springer.] }
+6... Qc7 { Schwarz greift f4 an. [%cal Rc7f4] }
+7. d3 { Du deckst f4 mit dem Läufer c1. [%cal Gc1f4] [%hint Deck f4 mit dem Läufer.] }
+*

@@ -1,0 +1,23 @@
+[Event "Rossolimo and Moscow: 4...dxc6 5.d3 Lg7 6.h3 e5 7.Le3 b6 8.a4 Se7 9.a5 Tb8"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nf3 { Du entwickelst dich und schaust auf d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+2... Nc6 { Schwarz schaut auf d4 und e5. [%cal Rc6d4] }
+3. Bb5 { Rossolimo: Du willst auf c6 tauschen oder schnell rochieren. [%cal Gb5c6,Ge1g1] [%hint Greif den Springer c6 an.] }
+3... g6 { Schwarz will den Läufer nach g7 stellen. [%cal Rf8g7] }
+4. Bxc6 { Du gibst den Läufer für eine schlechtere Bauernstellung. [%cal Gf3e5] [%hint Tausch auf c6.] }
+4... dxc6 { Schwarz öffnet den Läufer c8, der Bauer c5 bleibt schwach. [%cal Rc8g4] }
+5. d3 { Du hältst die Mitte geschlossen, das hemmt die Läufer. [%cal Gd3e4] [%hint Halt die Mitte geschlossen.] }
+5... Bg7 { Der Läufer zielt auf b2. [%cal Rg7b2] }
+6. h3 { Du nimmst dem Läufer c8 das Feld g4. [%cal Gg2g4] [%hint Verhindere ...Lg4.] }
+6... e5 { Schwarz besetzt die Mitte, die Bauern stehen jetzt fest. [%cal Re5d4] }
+7. Be3 { Du greifst c5 an. [%cal Ge3c5] [%hint Greif c5 an.] }
+7... b6 { Schwarz deckt c5. [%cal Rb6c5] }
+8. a4 { Du willst mit a5 die Bauernkette angreifen. [%cal Ga4a5] [%hint Greif b6 mit dem a-Bauern an.] }
+8... Ne7 { Schwarz will rochieren und ...f5 spielen. [%cal Rf7f5] }
+9. a5 { Du öffnest die a-Linie. [%cal Ga5b6,Ga1a5] [%hint Stoß weiter vor.] }
+9... Rb8 { Schwarz deckt b6. [%cal Rb8b6] }
+10. O-O { Du rochierst, der Springer kommt über d2 nach c4. [%cal Gb1d2] [%hint Rochiere.] }
+*

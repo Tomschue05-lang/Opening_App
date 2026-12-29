@@ -1,13 +1,24 @@
-[Event "Läuferspiel: 2...Sf6 3.d4 Ld6? 4.dxe5"]
+[Event "?"]
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] } 1... e5 2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
-2... Nf6 3. d4 { Greift sofort e5 an. [%cal Gd4e5] [%hint Greif das Zentrum mit dem d-Bauern an.] }
-3... Bd6 { Ein großer Fehler: Der Läufer sperrt den d-Bauern ein und wird gleich gejagt. }
-4. dxe5 { Der Bauer greift Läufer und Springer an. [%cal Ge5d6,Ge5f6] [%hint Schlag auf e5.] }
-4... Bxe5 5. f4 { Vertreibt den Läufer mit Tempo. [%cal Gf4e5] [%hint Jag den Läufer mit einem Bauern.] }
-5... Bd6 6. e5 { Gabelt Läufer und Springer. [%cal Ge5d6,Ge5f6] [%hint Ein Bauer greift zwei Figuren an.] }
-6... Bb4+ 7. c3 { Blockt das Schach und greift den Läufer an. [%cal Gc3b4] [%hint Stell einen Bauern dazwischen, der den Läufer angreift.] }
-7... Bc5 8. exf6 { Die Figur ist gewonnen. [%hint Nimm den Springer.] }
-8... Qxf6 9. Qe2+ { Stör den König. Blockt ...De7, tauschst du mit einer Figur mehr die Damen. [%cal Ge2e8] [%hint Gib mit der Dame Schach auf der offenen Linie.] }
+1. e4 { Du besetzt die Mitte und öffnest Läufer und Dame den Weg. [%hint Welcher Bauer macht zwei Figuren auf einmal frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen. Dieser Bauer wird später dein Ziel. }
+2. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Dein f-Bauer bleibt frei. [%cal Gc4f7,Gc4d5] [%csl Yf7] [%hint Welches schwarze Feld deckt nur der König?] }
+2... Nf6 { Schwarz greift e4 an, denn dein Läufer lässt e5 in Ruhe. [%cal Rf6e4] }
+3. d4 { Statt e4 zu decken, greifst du e5 an und öffnest Linien. [%cal Gd4e5] [%hint Kannst du angreifen, statt zu verteidigen?] }
+( 3. f4?! { Zu früh: 3...Sxe4 nimmt den Bauern. Erst e4 sichern, dann darf der f-Bauer laufen. [%cal Rf6e4] } )
+3... Bd6 { Ein großer Fehler: Der Läufer sperrt den d-Bauern ein. }
+4. dxe5 { Der Bauer greift Läufer und Springer an. [%cal Ge5d6,Ge5f6] [%hint Welcher Bauernzug trifft zwei Figuren?] }
+4... Bxe5 { Schwarz nimmt, aber sein Läufer steht vor deinem f-Bauern. }
+5. f4 { Genau dafür blieb der f-Bauer frei: Er jagt den Läufer. [%cal Gf4e5] [%hint Welcher Bauer ist noch frei und vertreibt den Läufer?] }
+( 5. Bg5?? { 5...Lxb2 nimmt den Bauern und danach den Turm a1. [%cal Re5b2] } )
+( 5. Nf3? { Gewinnt nur wenig. Mit f4 und e5 holst du eine ganze Figur. [%cal Gf2f4,Ge4e5] } )
+5... Bd6 { Der Läufer weicht zurück. Er und der Sf6 stehen nun im Weg deiner Bauern. }
+6. e5 { Die Bauerngabel trifft Läufer und Springer. [%cal Ge5d6,Ge5f6] [%hint Wie greift ein Bauer zwei Figuren an?] }
+6... Bb4+ { Der Läufer flieht mit Schach, der Sf6 bleibt hängen. }
+7. c3 { Du blockst mit Angriff auf den Läufer. [%cal Gc3b4] [%hint Wie blockst du das Schach mit Tempo?] }
+7... Bc5 { Der Läufer ist gerettet, der Springer nicht. }
+8. exf6 { Die Figur ist gewonnen. [%hint Was holst du jetzt ab?] }
+8... Qxf6 { Schwarz nimmt den Bauern. Du hast eine Figur mehr. }
+9. Qe2+ { Das Schach stört den König, bevor er rochieren kann. [%cal Ge2e8] [%hint Welches Schach auf der e-Linie stört den König?] }
 *

@@ -1,0 +1,22 @@
+[Event "French Defense, Winawer Variation: 7.Lb5+ Ld7 8.Lxd7+ Sxd7 9.Sf3 Da5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e6 { Du bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+2. d4 { Weiß baut das volle Zentrum. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif das Zentrum an.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... Bb4 { Die Winawer-Variante: Du fesselst den Verteidiger von e4. [%cal Gb4c3,Gd5e4] [%hint Fessle den Sc3.] }
+4. e5 { Weiß schließt die Mitte. [%cal Re5f6] }
+4... c5 { Du greifst d4 an. [%cal Gc5d4] [%hint Greif die Bauernkette an.] }
+5. a3 { Weiß fragt den Läufer. [%cal Ra3b4] }
+5... Bxc3+ { Du verdoppelst die weißen Bauern. [%cal Gc3e1] [%hint Tausche auf c3.] }
+6. bxc3 { Weiß hat das Läuferpaar und schwache Bauern. [%cal Rc3d4] }
+6... Ne7 { Der Springer will nach f5 und c6. [%cal Ge7f5] [%hint Entwickle den Königsspringer nach e7.] }
+7. Bb5+ { Weiß will deinen Läufer tauschen. [%cal Rb5e8] }
+7... Bd7 { Gern: Dein schlechter Läufer verschwindet. [%cal Gd7b5] [%hint Biete den Läufertausch an.] }
+8. Bxd7+ { Weiß tauscht. [%cal Rd7e8] }
+8... Nxd7 { Der Springer deckt c5 und greift später e5 an. [%cal Gd7e5] [%hint Nimm mit dem Springer.] }
+9. Nf3 { Weiß deckt d4. [%cal Rf3d4] }
+9... Qa5 { Du greifst c3 an. [%cal Ga5c3] [%hint Greif die schwachen Bauern an.] }
+*

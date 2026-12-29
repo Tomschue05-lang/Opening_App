@@ -1,0 +1,34 @@
+[Event "Latvian Gambit: 5.Sc4 fxe4 6.Sc3 Dg6 7.f3: Weiß spielt genau"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... f5 { Das Lettische Gambit: Statt e5 zu decken, greifst du sofort e4 an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+3. Nxe5 { Die beste Antwort: Weiß nimmt e5 und droht Dh5+. [%cal Rd1h5] }
+3... Qf6 { Du greifst den Springer an und machst Dh5+ harmlos. [%cal Gf6e5] [%hint Greif den Springer mit der Dame an.] }
+( 3... fxe4? { 4.Dh5+ g6 5.Sxg6 gewinnt Material. [%cal Rd1h5] } )
+( 3... d6? { 4.Dh5+ g6 5.Sxg6 gewinnt Material. [%cal Rd1h5] } )
+4. d4 { Weiß deckt den Springer. [%cal Rd4e5] }
+4... d6 { Du vertreibst den Springer. [%cal Gd6e5] [%hint Greif den Springer mit dem Bauern an.] }
+( 4... fxe4? { 5.Lc4 zielt auf f7, und dein König kommt nicht mehr weg. [%cal Rf1c4] } )
+5. Nc4 { Der richtige Rückzug: Der Springer kann nach e3. [%cal Rc4e3] }
+5... fxe4 { Du hast den Bauern zurück. [%cal Gf5e4] [%hint Nimm den Bauern e4.] }
+6. Nc3 { Weiß greift e4 an, und Sd5 droht. [%cal Rc3e4,Rc3d5] }
+6... Qg6 { Die Dame deckt e4 und weicht Sd5 aus. [%cal Gg6e4] [%hint Decke e4 mit der Dame.] }
+( 6... d5? { 7.Dh5+ greift König und d5 zugleich an. [%cal Rd1h5] } )
+( 6... c6? { 7.Sxe4 greift Dame und d6 an. [%cal Rc3e4] } )
+( 6... Be6? { 7.Sxe4 nimmt den Bauern mit Angriff auf die Dame. [%cal Rc3e4] } )
+7. f3 { Weiß greift den Bauern e4 an. [%cal Rf3e4] }
+7... exf3 { Du tauschst den Bauern. [%cal Ge4f3] [%hint Nimm den Bauern.] }
+8. Qxf3 { Die Dame besetzt die f-Linie. [%cal Rf3f8] }
+8... Be7 { Du entwickelst und deckst die e-Linie ab. [%cal Ge7h4] [%hint Entwickle den Läufer.] }
+( 8... Qxc2? { 9.Ld3 fängt deine Dame. [%cal Rf1d3] } )
+( 8... Bg4? { 9.Dxb7 greift den Turm a8 an. [%cal Rf3b7] } )
+9. Bd3 { Weiß entwickelt mit Angriff auf die Dame. [%cal Rd3g6] }
+9... Qg4 { Du bietest den Damentausch an und nimmst dem Angriff die Kraft. [%cal Gg4f3] [%hint Biete den Damentausch an.] }
+( 9... Qe6+? { 10.Se3 blockt das Schach, und Sed5 kommt mit Tempo. [%cal Rc4e3] } )
+( 9... Qf6? { 10.Lf4 entwickelt weiter, Weiß bekommt starken Angriff. [%cal Rc1f4] } )
+10. Qxg4 { Weiß tauscht. [%cal Rf3g4] }
+10... Bxg4 { Ohne Damen verteidigst du dich leichter. [%cal Gc8g4] [%hint Nimm mit dem Läufer zurück.] }
+*

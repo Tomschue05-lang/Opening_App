@@ -1,0 +1,26 @@
+[Event "King's Indian Attack: Gegen Caro-Kann: früher Tausch auf e4"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. Der Aufbau klappt auch nach 1.e4. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... c6 { Schwarz spielt Caro-Kann und plant ...d5. [%cal Rd7d5] }
+2. d3 { Du deckst e4 im Voraus und ersparst dir die Caro-Kann-Theorie. [%cal Gd3e4] [%hint Decke e4, bevor ...d5 kommt.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nd2 { Der Springer deckt e4 und verhindert den Damentausch auf d1. [%cal Gd2e4] [%hint Decke e4 mit dem Damenspringer.] }
+3... dxe4 { Schwarz tauscht früh. [%cal Rd5e4] }
+4. dxe4 { Du nimmst mit dem Bauern zurück und behältst die Mitte. [%cal Ge4e5] [%hint Nimm mit dem Bauern zurück.] }
+4... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+5. Ngf3 { Du entwickelst, e4 ist durch den Sd2 gedeckt. [%cal Gd2e4] [%hint Entwickle den Königsspringer.] }
+5... Bg4 { Schwarz fesselt den Sf3. [%cal Rg4d1] }
+6. h3 { Du fragst den Läufer: tauschen oder weichen. [%cal Gh3g4] [%hint Frag den Läufer g4.] }
+( 6. Be2 { Auch spielbar: Du hebst nur die Fesselung auf. [%cal Ge2f3] } )
+6... Bxf3 { Schwarz gibt das Läuferpaar her. [%cal Rg4f3] }
+7. Qxf3 { Die Dame nimmt zurück und deckt e4 mit. [%cal Gf3e4] [%hint Nimm mit der Dame zurück.] }
+( 7. Nxf3? { 7...Dxd1+ 8.Kxd1 Sxe4 gewinnt den Bauern, denn der Springer deckt e4 nicht mehr. Nimm mit 7.Dxf3. [%cal Rd8d1] } )
+7... e6 { Schwarz öffnet dem Lf8 den Weg. [%cal Rf8d6] }
+8. c3 { Der Bauer nimmt Schwarz die Felder b4 und d4. [%cal Gc3d4,Gc3b4] [%hint Nimm Schwarz zwei Felder am Damenflügel.] }
+8... Nbd7 { Der Springer will nach e5. [%cal Rd7e5] }
+9. Be2 { Der Läufer steht hier sicher vor ...Se5. [%cal Ge2c4] [%hint Entwickle den Läufer auf ein sicheres Feld.] }
+( 9. Bd3? { 9...Se5 greift Dame und Läufer an und öffnet die d-Linie. Auf e2 steht der Läufer sicher: 9.Le2. [%cal Rd7e5] } )
+9... Qc7 { Schwarz kontrolliert e5. [%cal Rc7e5] }
+10. O-O { Dein König ist sicher, dir gehört das Läuferpaar. [%hint Bring den König in Sicherheit.] }
+*

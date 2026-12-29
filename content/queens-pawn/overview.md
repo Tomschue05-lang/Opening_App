@@ -54,3 +54,13 @@ Zwei Übergänge kennst du schon:
 ## Risiken
 - Wer nur aufbaut und keinen Hebel zieht, steht passiv.
 - ...Db6 erst, wenn dein Läufer draußen ist und b7 nicht hängt.
+
+## Praxis statt Engine
+Stockfish gibt Weiß nach 1.d4 d5 rund +0,2. Die Nebensysteme versprechen weniger als 2.c4. Kennst du ...c5 und den frühen Läuferausflug, stehst du sofort gleich.
+
+## Fallen zum Bestrafen
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
+
+- Nach 1.d4 d5 2.Lf4 c6 3.e3 Lf5 4.c4 e6 5.Sc3 Db6 6.Sf3 Dxb2: **7.Sa4?** Antwort: **7...Lb4+ 8.Sd2 Lxd2+** (+5,6 für dich, Häufigkeit etwa 36 %). Auf 9.Dxd2 folgt 9...Dxa1+.
+- Nach 1.d4 d5 2.e4 dxe4 3.Sc3 Sf6 4.f3 exf3 5.Sxf3 c6 6.Lc4 Lf5 7.0-0 e6 8.Se5 Lg6 9.Lg5 Le7: **10.Df3?** Antwort: **10...Dxd4+ 11.Kh1 Dxe5** (+7,2 für dich, Häufigkeit etwa 17 %). Das Schach gewinnt den Springer e5.
+- Nach 1.d4 d5 2.Lf4 c6 3.e3 Lf5 4.c4 e6 5.Sc3 Db6 6.Sf3 Dxb2 7.Tc1 Lb4 8.Dd2 Dxd2+ 9.Sxd2 La3: **10.Tb1?** Antwort: **10...Lxb1** (+5,1 für dich, Häufigkeit etwa 31 %). Der Läufer f5 beherrscht b1.

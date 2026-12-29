@@ -1,0 +1,27 @@
+[Event "Sicilian Defense, Taimanov Variation: 6.Le3 a6 7.Dd2 Sf6 8.f3 b5 9.g4 Lb7"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... e6 { Du öffnest dem Lf8 den Weg und bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc5d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nc6 { Du greifst den Sd4 an. [%cal Gc6d4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß entwickelt und deckt e4. [%cal Rc3e4] }
+5... Qc7 { Die Dame kontrolliert e5 und die c-Linie. [%cal Gc7e5,Gc7c3] [%hint Stell die Dame auf ihr Stammfeld.] }
+6. Be3 { Weiß deckt den Springer. [%cal Re3d4] }
+6... a6 { Kein Springer kommt mehr nach b5. [%cal Ga6b5] [%hint Schütze das Feld b5.] }
+7. Qd2 { Weiß plant die lange Rochade. [%cal Re1c1] }
+7... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+8. f3 { Weiß stützt zuerst e4. [%cal Rf3e4] }
+8... b5 { Du startest am Damenflügel. [%cal Gb5b4] [%hint Greif am Damenflügel an.] }
+9. g4 { Weiß stürmt sofort. [%cal Rg4g5] }
+9... Bb7 { Der Läufer zielt auf e4. [%cal Gb7e4] [%hint Entwickle den Damenläufer.] }
+10. O-O-O { Weiß bringt den König zum Damenflügel. [%cal Rg4g5] }
+10... b4 { Du vertreibst den Sc3. [%cal Gb4c3] [%hint Greif den Springer an.] }
+11. Nce2 { Der Springer deckt e4 nicht mehr. [%cal Re2g3] }
+11... Ne5 { Du greifst f3 an und willst nach c4. [%cal Ge5f3,Ge5c4] [%hint Bring den Springer mit Angriff ins Zentrum.] }
+( 11... a5? { 12.Sb5 springt mit Angriff auf die Dame herein. Spiel 11...Se5. [%cal Rd4b5] } )
+*

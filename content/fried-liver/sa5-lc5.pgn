@@ -1,0 +1,35 @@
+[Event "Fried Liver Attack: 5...Sa5 6.Lb5+ c6 mit 10...Lc5"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und gibst dem Läufer den Weg nach c4, Richtung f7. [%cal Gf1c4] [%hint Welcher Bauer macht deinem Königsläufer den Weg frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du greifst e5 an. Schwarz muss reagieren, bevor er in Ruhe aufbauen kann. [%cal Gf3e5] [%hint Was kann Schwarz jetzt nicht ignorieren?] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { f7 deckt nur der König. Darum zielt dein Läufer genau dorthin. [%cal Gc4f7] [%hint Welches schwarze Feld hat nur einen Verteidiger?] }
+3... Nf6 { Schwarz greift e4 an und lässt dafür Sg5 gegen f7 zu. [%cal Rf6e4] }
+4. Ng5 { Sg5 und Lc4 greifen f7 zweimal an. Jetzt, weil Schwarz noch nicht rochiert hat. [%cal Gg5f7,Gc4f7] [%hint Dein Läufer braucht Hilfe auf f7. Welche Figur kommt hin?] }
+( 4. d3 { Auch gut: Du deckst e4 und spielst ruhig weiter. [%cal Gd3e4] } )
+4... d5 { Decken reicht nicht: ...d5 sperrt deinen Lc4 aus. Das ist der einzige gute Zug. [%cal Rd5c4] }
+5. exd5 { Du hältst die Diagonale zu und greifst gleichzeitig den Sc6 an. [%cal Gd5c6] [%hint Wie nimmst du so, dass Schwarz sofort wieder reagieren muss?] }
+( 5. Bxd5?? { Nach 5...Sxd5 6.exd5 Dxg5 ist dein ungedeckter Springer weg. Nimm mit dem Bauern. [%cal Rd8g5] } )
+5... Na5 { Kein Rückschlag auf d5: Schwarz gibt lieber den Bauern und jagt den Lc4. [%cal Ra5c4] }
+6. Bb5+ { Schach statt Rückzug: Du gewinnst Zeit und behältst den Mehrbauern. [%cal Gb5e8] [%hint Wie rettest du den Läufer, ohne ein Tempo zu verlieren?] }
+( 6. d3?! { 6...h6 7.Sf3 e4 jagt deinen Springer und gibt Schwarz die Initiative. [%cal Rh7h6] } )
+6... c6 { Schwarz gibt den Bauern für Tempo: Deine Figuren wird er nun jagen. [%cal Rc6b5,Rc6d5] }
+7. dxc6 { Du nimmst und greifst b7 an. Sonst hängt nach ...cxb5 dein Läufer. [%cal Gc6b7] [%hint Dein Läufer hängt. Kannst du zuerst selbst etwas angreifen?] }
+7... bxc6 { Der Läufer ist wieder angegriffen. [%cal Rc6b5] }
+8. Be2 { Sichern geht vor: Von e2 steht der Läufer vor dem König und deckt f3. [%cal Ge2f3] [%hint Wo steht der Läufer sicher und hilft deinem König?] }
+( 8. Ba4? { 8...h6 9.Sf3 e4 jagt den Springer, und dein Läufer steht am Rand abseits. [%cal Rh7h6] } )
+( 8. Bd3 { Auch gut: Der Läufer steht vor dem eigenen d-Bauern, aber sicher. } )
+8... h6 { Schwarz vertreibt den Springer. [%cal Rh6g5] }
+9. Nf3 { Zurück, denn an f7 ist nichts mehr zu holen. Von f3 siehst du e5. [%cal Gf3e5] [%hint Wohin geht der Springer, damit er e5 angreift?] }
+9... e4 { Schwarz jagt den Springer weiter. [%cal Re4f3] }
+10. Ne5 { Ins Zentrum statt an den Rand: Dort trifft der Springer c6 und f7. [%cal Ge5c6,Ge5f7] [%hint Der Springer ist angegriffen. Gibt es ein Feld weiter vorn?] }
+( 10. Nh4?? { 10...g5 fängt den Springer am Rand. [%cal Rg7g5] } )
+10... Bc5 { Der Läufer zielt auf f2. [%cal Rc5f2] }
+11. c3 { c3 bereitet b4 und d4 vor, um Läufer und Springer zu vertreiben. [%cal Gb2b4,Gd2d4] [%hint Welcher kleine Bauernzug bereitet zwei Vorstöße vor?] }
+11... O-O { Schwarz bringt den König in Sicherheit. [%cal Rf8e8] }
+12. b4 { Genau dafür war c3 da: b4 gabelt Läufer und Springer. [%cal Gb4a5,Gb4c5] [%hint Stehen zwei schwarze Figuren in Bauernreichweite?] }
+( 12. Nc4?? { 12...Sxc4 13.Lxc4 Sg4 trifft f2, und dein König ist in Not. [%cal Rf6g4] } )
+( 12. O-O { Auch gut: Erst der König, b4 kommt später. } )
+*

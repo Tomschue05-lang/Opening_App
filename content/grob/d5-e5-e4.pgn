@@ -1,0 +1,19 @@
+[Event "Grob Opening: 2...e5 3.d4 e4 4.c4 Sf6"]
+[Result "*"]
+
+1. g4 { Der Grob: frech und riskant. Du machst g2 für den Läufer frei. [%cal Gf1g2] [%hint Rück den g-Bauern zwei Felder vor.] }
+1... d5 { Schwarz nimmt die Mitte und greift g4 an. [%cal Rc8g4] }
+2. Bg2 { Du lässt g4 hängen und zielst auf d5 und b7. [%cal Gg2d5,Gg2b7] [%hint Stell den Läufer auf die lange Diagonale.] }
+2... e5 { Schwarz nimmt die ganze Mitte. [%cal Rc8g4] }
+3. d4 { Du greifst die Mitte sofort an. [%cal Gd4e5] [%hint Greif e5 mit dem d-Bauern an.] }
+3... e4 { Schwarz sperrt deinen Läufer aus. [%cal Rf7f5] }
+4. c4 { Du greifst die Kette an. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] }
+4... Nf6 { Schwarz deckt d5 und greift g4 an. [%cal Rf6g4] }
+5. g5 { Du jagst den Verteidiger. [%cal Gg5f6] [%hint Greif den Springer mit dem g-Bauern an.] }
+5... Nh5 { Der Springer geht an den Rand. [%cal Rh5f4] }
+6. cxd5 { Du gewinnst den Bauern d5. [%cal Gd1a4] [%hint Nimm auf d5.] }
+6... f5 { Schwarz stützt e4. [%cal Rf5e4] }
+7. gxf6 { Du nimmst im Vorbeigehen. [%cal Gb1c3] [%hint Schlag en passant.] }
+7... Nxf6 { Schwarz greift d5 an. [%cal Rf6d5] }
+8. Nc3 { Du deckst d5 und greifst e4 an. [%cal Gc3d5,Gc3e4] [%hint Entwickle den Damenspringer.] }
+*

@@ -1,0 +1,20 @@
+[Event "Chigorin Defense: 4.Se5 Sxe5 5.dxe5 d4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. Nf3 { Weiß deckt d4. [%cal Rf3d4] }
+3... Bg4 { Du fesselst den Verteidiger. [%cal Gg4f3,Gc6d4] [%hint Fessle den Springer f3.] }
+4. Ne5 { Weiß greift Läufer und Springer an. [%cal Re5g4,Re5c6] }
+4... Nxe5 { Du tauschst. [%cal Ge5c4] [%hint Nimm den Springer.] }
+5. dxe5 { Weiß nimmt zurück. [%cal Rd1d5] }
+5... d4 { Du gewinnst Raum und sperrst Weiß ein. [%cal Gd4d3] [%hint Schieb den d-Bauern vor.] }
+6. h3 { Weiß fragt den Läufer. [%cal Rh3g4] }
+6... Bf5 { Der Läufer schaut nach b1. [%cal Gf5b1] [%hint Weich auf die Diagonale aus.] }
+7. e3 { Weiß greift d4 an. [%cal Re3d4] }
+7... dxe3 { Du tauschst. [%cal Ge3f2] [%hint Nimm auf e3.] }
+8. Qxd8+ { Weiß tauscht die Damen. [%cal Rd8e8] }
+8... Rxd8 { Dein Turm steht schon auf der d-Linie. [%cal Gd8d1] [%hint Nimm mit dem Turm.] }
+*

@@ -1,0 +1,24 @@
+[Event "Jobava London: 2...e6 3.Lf4 Ld6: Läufertausch"]
+[Result "*"]
+
+1. d4 { Du besetzt die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz hält in der Mitte dagegen. [%cal Rd5e4] }
+2. Nc3 { Der Springer will nach b5, nicht nur nach e4. [%cal Gc3b5] [%hint Entwickle den Damenspringer vor den c-Bauern.] }
+2... e6 { Schwarz spielt zuerst ...e6. [%cal Rf8d6] }
+3. Bf4 { Du bleibst bei deinem Aufbau. [%cal Gf4c7] [%hint Stell den Läufer auf die Diagonale nach c7.] }
+3... Bd6 { Schwarz will deinen besten Läufer tauschen. [%cal Rd6f4] }
+4. e3 { Nimmt Schwarz auf f4, bekommst du die halb offene e-Linie. [%cal Ge3f4] [%hint Decke den Läufer mit einem Bauern.] }
+4... Bxf4 { Schwarz tauscht. [%cal Rd6f4] }
+5. exf4 { Der Bauer f4 bewacht e5. [%cal Gf4e5] [%hint Nimm mit dem Bauern zurück.] }
+5... Nf6 { Schwarz entwickelt. [%cal Rf6e4] }
+6. Nf3 { Der Springer kann nach e5, dort decken ihn zwei Bauern. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+6... O-O { Schwarz bringt den König in Sicherheit. }
+7. Qd2 { Die Dame deckt f4. [%cal Gd2f4] [%hint Decke den Bauern f4 mit der Dame.] }
+7... c5 { Schwarz greift deine Mitte an. [%cal Rc5d4] }
+8. dxc5 { Du nimmst, bevor ...c4 deinen Läufer einschränkt. [%cal Gd4c5] [%hint Nimm den Bauern.] }
+( 8. O-O-O? { 8...c4 nimmt Raum, und die schwarzen Bauern rollen auf deinen König zu. Nimm mit 8.dxc5. [%cal Rc5c4] } )
+8... Qa5 { Die Dame holt den Bauern zurück. [%cal Ra5c5] }
+9. a3 { Du drohst b4 und behältst dann den Mehrbauern. [%cal Ga3b4] [%hint Ein kleiner Randzug sichert b4.] }
+9... Qxc5 { Das Material ist wieder gleich. [%cal Ra5c5] }
+10. Bd3 { Der Läufer zielt auf h7. [%cal Gd3h7] [%hint Richte den Läufer auf den König.] }
+*

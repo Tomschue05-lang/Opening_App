@@ -1,0 +1,19 @@
+[Event "French Defense, Winawer Variation: 4.Ld3 dxe4 5.Lxe4 Sf6 6.Lf3 c5 7.Se2 Sc6"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e6 { Du bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+2. d4 { Weiß baut das volle Zentrum. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif das Zentrum an.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... Bb4 { Die Winawer-Variante: Du fesselst den Verteidiger von e4. [%cal Gb4c3,Gd5e4] [%hint Fessle den Sc3.] }
+4. Bd3 { Weiß deckt e4. [%cal Rd3e4] }
+4... dxe4 { Du nimmst und gewinnst Zeit gegen den Läufer. [%cal Ge4d3] [%hint Nimm auf e4.] }
+( 4... Nf6? { 5.e5 Sfd7 6.Dg4 greift g7 an. Nimm zuerst auf e4. [%cal Re4e5] } )
+5. Bxe4 { Weiß nimmt zurück. [%cal Re4b7] }
+5... Nf6 { Du greifst den Läufer an. [%cal Gf6e4] [%hint Entwickle mit Angriff auf den Läufer.] }
+6. Bf3 { Der Läufer weicht aus. [%cal Rf3b7] }
+6... c5 { Du greifst d4 an. [%cal Gc5d4] [%hint Greif d4 an.] }
+7. Ne2 { Weiß deckt d4. [%cal Re2d4] }
+7... Nc6 { Du drückst auf d4. [%cal Gc6d4,Gc5d4] [%hint Entwickle mit Druck auf d4.] }
+*

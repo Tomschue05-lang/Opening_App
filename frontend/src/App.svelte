@@ -4,6 +4,7 @@
   import OpeningPage from './pages/OpeningPage.svelte';
   import ListPage from './pages/ListPage.svelte';
   import TrainPage from './pages/TrainPage.svelte';
+  import LessonPage from './pages/LessonPage.svelte';
   import OverviewPage from './pages/OverviewPage.svelte';
   import AnalysePage from './pages/AnalysePage.svelte';
   import PlayPage from './pages/PlayPage.svelte';
@@ -51,13 +52,13 @@
       class:wide={r.page === 'opening' ||
         r.page === 'train' ||
         r.page === 'mixed' ||
-        r.page === 'learn' ||
+        (r.page === 'learn' && r.opening) ||
         r.page === 'perfect' ||
         r.page === 'play' ||
         r.page === 'analyse' ||
         (r.page === 'puzzles' && r.go)}
     >
-      {#if r.page === 'home'}
+      {#if r.page === 'home' || (r.page === 'learn' && !r.opening)}
         <ListPage />
       {:else if r.page === 'opening'}
         {#key r.opening}<OpeningPage openingId={r.opening} />{/key}
@@ -73,7 +74,7 @@
       {:else if r.page === 'mixed'}
         {#key `${r.opening ?? ''}|${r.openings?.join(',') ?? ''}`}<TrainPage openingId={r.opening} openingIds={r.openings} mixed />{/key}
       {:else if r.page === 'learn'}
-        {#key r.opening ?? ''}<TrainPage learn openingId={r.opening} />{/key}
+        {#key r.opening}<LessonPage openingId={r.opening!} />{/key}
       {:else if r.page === 'perfect'}
         {#key `p:${r.openings.join(',')}`}<TrainPage perfect={r.openings} />{/key}
       {:else if r.page === 'play'}

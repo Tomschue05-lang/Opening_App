@@ -1,0 +1,29 @@
+[Event "Sicilian Defense, Taimanov Variation: 7.Le3 Sf6 8.Lg5 Da5+ 9.S5c3? Sxe4"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... e6 { Du öffnest dem Lf8 den Weg und bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc5d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nc6 { Du greifst den Sd4 an. [%cal Gc6d4] [%hint Entwickle mit Angriff.] }
+5. Nb5 { Weiß droht Sd6+. [%cal Rb5d6] }
+5... d6 { Du sperrst d6. [%cal Gd6e5] [%hint Verhindere das Schach auf d6.] }
+( 5... d5? { 6.exd5 exd5 7.Lf4 droht die Gabel auf c7. Sperre d6. [%cal Rc1f4,Rb5c7] } )
+( 5... a6?! { 6.Sd6+ Lxd6 7.Dxd6 nimmt dir den wichtigen Läufer. Sperre d6. [%cal Rb5d6] } )
+6. Bf4 { Weiß greift d6 an. [%cal Rf4d6] }
+6... e5 { Du blockst mit Tempo. [%cal Ge5f4] [%hint Greif den Läufer an.] }
+7. Be3 { Der Läufer zielt auf a7 und b6. [%cal Re3a7] }
+7... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+8. Bg5 { Weiß fesselt den Sf6. [%cal Rg5f6] }
+8... Qa5+ { Ein Schach löst die Fesselung. [%cal Ga5e1,Ga5b5] [%hint Löse die Fesselung mit Schach.] }
+9. N5c3 { Vier von zehn Gegnern blocken so und verlieren e4. [%cal Rc3e4] }
+9... Nxe4 { Der Bauer hängt, und der Lg5 auch. [%cal Ge4g5,Ge4c3] [%hint Nimm den Bauern mit Tempo.] }
+( 9... Be7?! { 10.Sd2 deckt e4. Nimm den Bauern sofort. [%cal Rb1d2] } )
+10. Bd2 { Weiß greift die Dame indirekt an. [%cal Rd2a5] }
+10... Nxc3 { Du tauschst und behältst den Mehrbauern. [%cal Gc3d1] [%hint Tausche auf c3.] }
+11. Nxc3 { Weiß droht einen Abzug. [%cal Rc3d5] }
+11... Be6 { Du deckst d5. [%cal Ge6d5] [%hint Kontrolliere d5.] }
+*

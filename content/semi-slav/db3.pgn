@@ -1,0 +1,18 @@
+[Event "Semi-Slav Defense: 5.Db3 dxc4 6.Dxc4 b5 7.Dd3 a6"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 an. [%cal Rc4d5] }
+2... c6 { Du stützt d5 mit dem c-Bauern. [%cal Gc6d5] [%hint Stütz d5, ohne den e-Bauern zu ziehen.] }
+3. Nf3 { Weiß entwickelt. [%cal Rf3e5] }
+3... Nf6 { Du bewachst e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+4. Nc3 { Weiß greift d5 noch einmal an. [%cal Rc3d5] }
+4... e6 { Das Halbslawische: Dein Zentrum steht fest, ...dxc4 mit ...b5 droht. [%cal Gd5c4,Ge6d5] [%hint Stütz d5 ein zweites Mal.] }
+5. Qb3 { Weiß deckt c4 mit der Dame. [%cal Rb3b7] }
+5... dxc4 { Die Dame muss ein zweites Mal ziehen. [%cal Gb7b5] [%hint Nimm auf c4.] }
+6. Qxc4 { Weiß nimmt zurück. [%cal Rc4c6] }
+6... b5 { Du gewinnst Tempo gegen die Dame. [%cal Gb5c4] [%hint Greif die Dame an.] }
+7. Qd3 { Die Dame stützt e4. [%cal Re2e4] }
+7... a6 { Du deckst b5, jetzt geht ...c5. [%cal Gc6c5] [%hint Bereite den Vorstoß des c-Bauern vor.] }
+*

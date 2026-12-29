@@ -1,0 +1,22 @@
+[Event "Shilling and Rousseau: 5.0-0 Lc5 6.Sg5 De7 7.Sf7?"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Rf1c4] }
+1... e5 { Du hältst dagegen. [%cal Gf8c5] [%hint Besetz ebenfalls die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern e5.] }
+3. Bc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+3... f5 { Rousseau: Du greifst e4 sofort an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+4. d3 { Weiß deckt e4. [%cal Rd3e4] }
+4... Nf6 { Du greifst e4 noch einmal an. [%cal Gf6e4] [%hint Entwickle den Springer.] }
+5. O-O { Weiß rochiert. [%cal Rf3g5] }
+5... Bc5 { Der Läufer zielt auf f2 und g1. [%cal Gc5f2] [%hint Ziel auf den König.] }
+( 5... d5? { exd5 öffnet die Mitte gegen deinen König. [%cal Re4d5] } )
+6. Ng5 { Weiß zielt auf f7. [%cal Rg5f7,Rc4f7] }
+6... Qe7 { Du deckst f7. [%cal Ge7f7] [%hint Deck f7 mit der Dame.] }
+( 6... Rf8? { Sxh7 gewinnt einen Bauern und greift den Turm an. [%cal Rg5h7] } )
+7. Nf7 { Weiß greift den Turm an. [%cal Rf7h8] }
+7... Rf8 { Du ziehst den Turm, der Springer hängt in der Luft. [%cal Gf8f7] [%hint Zieh den Turm aus dem Angriff.] }
+8. Ng5 { Weiß geht zurück. [%cal Rg5h7] }
+8... h6 { Du jagst den Springer weiter. [%cal Gh6g5] [%hint Greif den Springer an.] }
+*
