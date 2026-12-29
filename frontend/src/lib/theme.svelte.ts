@@ -1,4 +1,4 @@
-// Design der App: Hell, Dunkel, Modern oder Neon. Ohne eigene Wahl folgt die App der Systemeinstellung (hell/dunkel).
+// Design der App: Hell, Dunkel, Modern oder Neon. Ohne eigene Wahl gilt Dunkel.
 // Die Wahl liegt im localStorage; index.html setzt sie schon vor dem ersten Zeichnen (kein Aufblitzen).
 
 export type Theme = 'light' | 'dark' | 'modern' | 'neon';
@@ -10,11 +10,7 @@ export const THEMES: { value: Theme; label: string }[] = [
 ];
 const KEY = 'opening-trainer-theme';
 
-function initial(): Theme {
-  const known = THEMES.find((t) => t.value === document.documentElement.dataset.theme);
-  if (known) return known.value;
-  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
+const initial = (): Theme => THEMES.find((t) => t.value === document.documentElement.dataset.theme)?.value ?? 'dark';
 
 export const theme = $state({ current: initial() });
 

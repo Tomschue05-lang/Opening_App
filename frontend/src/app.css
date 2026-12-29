@@ -1,6 +1,6 @@
 /* Grundlayout, Farben und Komponenten. Beschreibung des Designs: docs/ANFORDERUNGEN.md, Abschnitt 10. */
 :root {
-  color-scheme: light dark;
+  color-scheme: dark; /* ohne eigene Wahl gilt Dunkel */
   /* Flächen: --bg (Seite), --panel (Karten, Zeilen), --surface-2 (aufliegend), --line (Haarlinie) */
   --bg: light-dark(#fbfbf8, #141a17);
   --ink: light-dark(#121a16, #e8efe9);
@@ -145,7 +145,7 @@
   --ring-acc-sm: 0 0 0 0.1875rem color-mix(in srgb, var(--acc) 18%, transparent);
   --bar-acc: inset 3px 0 0 var(--acc);
 }
-/* Eigene Wahl über den Schalter (data-theme an <html>); ohne Wahl gilt die Systemeinstellung */
+/* Eigene Wahl über den Schalter (data-theme an <html>); ohne Wahl gilt Dunkel */
 :root[data-theme='light'] {
   color-scheme: light;
 }
