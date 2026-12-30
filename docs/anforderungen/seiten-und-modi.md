@@ -144,7 +144,7 @@ Man steht mitten in einem Opening und findet die nächsten Buchzüge. Bereich �
 - **Einfache Namen:** höchstens 6 Wörter, keine Notation, je Kapitel eindeutig („Er tauscht sofort die Läufer“). Sie entstehen aus dem ersten abweichenden Zug; für acht große Openings sind 168 Namen von Hand geschrieben (`extra-names.ts`).
 - **Partie:** erst die Eröffnung nach Häufigkeit, dann Maia mit 1100. Fehlt Maia oder braucht sie über 4 Sekunden, zieht ein einfacher Ersatz. Hilfen: „Was droht?“ und „Zug zurück“.
 - **Tastatur:** Enter weiter, h Hilfe, Esc zum Opening.
-- Der Stand liegt in `progress.lessons` und übersteht Neuladen, Backup und Import.
+- Der Stand liegt in `progress.lessons` und übersteht Neuladen, Backup und Import. Kapitel und Linien zählen im Wochenraster wie geübte Linien (fehlerfrei nur ohne Fehler und ohne Hilfe), die Partie wie eine gegen Maia.
 
 ## 4a. Serien (Streak-Flammen) ✅ (Task F3, Branch `feature/f3-streak-flammen`)
 Wunsch des Nutzers (19.12.2026): Oben rechts auf jeder Seite, neben dem Hell/Dunkel-Schalter:

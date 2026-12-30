@@ -214,6 +214,7 @@ Wunsch des Nutzers: Alle Komponenten gleich aufgebaut, besonders Buttons (gleich
 ### 10.16 Vier Designs ✅ (Task X2, 22.12.2026)
 Wunsch des Nutzers nach drei Design-Labs: ein Design mit starken, aber dezenten Animationen, bei dem man sich einfach durchklicken will, dazu mehrere Designs. Wo dieser Abschnitt älteren Festlegungen widerspricht (10.2 nur Hell und Dunkel), gilt er. Der Repertoire-Baum mit seinen Ästen (X1) ist entfallen (10.11).
 - **Bewegung:** Auf Opening-Seite und Lernseite steht das Brett still, nur die Figuren ziehen. Einzige Ausnahme ist das einmalige Hereingleiten auf der Opening-Seite (3.2).
+- **Zeichen beim Lernen:** Rahmen um die eigene Figur, gefärbtes Zielfeld, rote Ecken für Gefahr, dazu die Pfeile der App (10.7).
 - **Reduzierte Bewegung:** Brett und Figuren stehen sofort.
 
 | Design | Grund | Akzent | Schrift | Brett |
