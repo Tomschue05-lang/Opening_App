@@ -65,7 +65,8 @@ test('Kapitel von Anfang bis Ende, der Stand übersteht das Neuladen', async ({ 
   const fehler: string[] = [];
   page.on('pageerror', (e) => fehler.push(e.message));
   await page.goto('/#/lernen/caro-kann');
-  await expect(page.locator('.say strong')).toHaveText('Dieser Bauer bewacht gleich die Mitte');
+  // Erster Aufruf nach dem Serverstart: Der Server liest dann erst alle Inhalte ein (in der CI 4,5 s)
+  await expect(page.locator('.say strong')).toHaveText('Dieser Bauer bewacht gleich die Mitte', { timeout: 20_000 });
   expect(await lerne(page, true)).toEqual({ hilfe: 0, fragen: 1 });
   expect(await gelernt(page, 'caro-kann')).toEqual({ parts: [0], lines: [] });
   await page.reload();
