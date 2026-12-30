@@ -4,33 +4,24 @@ Teil der [Anforderungen](../ANFORDERUNGEN.md). Abschnittsnummern wie im Gesamtdo
 
 ## 3. Navigation und Seiten
 
-### 3.1 Startseite: Repertoire-Baum ✅ (Task X1)
-Wunsch des Nutzers (22.12.2026, nach Design-Lab 3): Man klickt sich Zug für Zug durch das eigene Repertoire, bis man bei einem Opening ist.
-- **Links das Brett, rechts die nächsten Züge** als Karten mit kleinem Brett, dahinter die Namen der Openings auf diesem Ast. Äste verbinden sie, alle gleich dick; farbig ist nur der Ast zur hervorgehobenen Karte.
-- **Klick auf dem Brett:** Ein Klick auf das Zielfeld (z. B. e4) spielt den Zug und springt sofort in den Ast. Figur wählen oder ziehen geht auch. Steht ein Zug nicht im Repertoire, sagt das eine kurze Zeile unter dem Brett.
-- **Zug zurücknehmen** (Wunsch des Nutzers, 22.12.2026): Ein Klick auf ein markiertes Feld des letzten Zugs geht einen Schritt zurück, wie der Zurück-Knopf; auch nach Zügen auf der Opening-Seite. Zeigt ein Pfeil auf das Feld (meist ein Schlagzug), geht es dort weiter; das andere Feld des Zugs nimmt dann zurück (beide sind nie zugleich belegt). Beim Überfahren ist nur der Pfeil kräftig, dem der Klick folgt, zum Zurücknehmen zeigt er rückwärts. Ein Doppelklick zählt einmal.
-- **Übergang** (Task X4): Das Brett bleibt stehen, nur die Figuren ziehen. Karten, Äste, Namen und Texte wechseln sofort, ohne Animation. Beim Zurückgehen bleibt die Karte, aus der man kommt, hervorgehoben.
-- **Halte nur, wo es etwas zu wählen gibt:** Züge ohne Alternative laufen durch. Die Zugfolge oben führt zu jedem Halt zurück.
-- **Der Baum endet am Opening** (3.2), nicht bei den einzelnen Variationen.
-- **Suche** (⌘K / Strg+K oder `/`) über Openings und jede einzelne Variation, ohne Rücksicht auf Groß-/Kleinschreibung und Umlaute. Treffer erscheinen darunter; ein Opening öffnet den Baum an seiner Stelle, eine Variation startet direkt.
-- Filter **Alle / Weiß / Schwarz** und Umschalter **Baum / Liste**. Der Filter gilt für beide Ansichten, bis die App neu geladen wird.
-- Unter dem Brett am Anfang „Zuletzt geübt“ (bis zu drei Openings), in einem Ast „Diesen Zweig gemischt üben“.
-- **Tastatur:** ↑/↓ und Ziffern wählen eine Karte, → oder Enter geht hinein, ←, Rücktaste und Esc gehen zurück.
-- Adressen: `#/`, `#/z/e4,e5`, `#/o/<id>`. Wo ein Opening im Baum steht: gemeinsame Züge aller Variationen oder `position` (8.1).
-- **Liste** (`#/liste`): die bisherige Startseite mit einer Kachel pro Opening (J4: 5rem hoch, 4 Spalten ab 1280px, nur das Raster scrollt). Kachel: **Farbstein**, **Name** (bei „Familie: Variante“ nur der Teil nach dem Doppelpunkt), **gelöst/gesamt**, dünner **Fortschrittsbalken**, auch bei 0 % als Spur. Keine Beschreibung, keine Zugfolge. „x fällig“ entfällt (4.8). Unter-Openings haben eine eigene Kachel; die Suche findet sie auch über das Eltern-Opening.
+### 3.1 Startseite: Liste der Openings ✅ (Tasks Z8, Z12, 30.12.2026)
+Die Liste ist die Startseite (`#/`). Der Repertoire-Baum (X1) ist entfallen, `#/liste` und `#/z/…` führen zur Liste.
+- **Eine Kachel pro Opening** (5rem hoch, 4 Spalten ab 1101px, nur das Raster scrollt): Farbstein, Name (bei „Familie: Variante“ nur der Teil nach dem Doppelpunkt), **„2/4 Kapitel“** und ein dünner Balken dazu, auch bei 0 als Spur. Partie und Vertiefen zählen nicht mit. Keine Beschreibung, keine Zugfolge.
+- **Gold** heißt wie bisher: alle Variationen perfekt gespielt (4.7). Das hängt nicht an den Kapiteln, eine goldene Kachel kann also „0/4 Kapitel“ zeigen.
+- **Suche** (⌘K / Strg+K oder `/`) über Openings und jede einzelne Variation (Titel und Buchname), ohne Rücksicht auf Groß-/Kleinschreibung und Umlaute. Trifft nur eine Variation, steht ihr Name auf der Kachel; der Klick führt zum Opening.
+- Filter **Alle / Weiß / Schwarz**. Filter und Scrollstand bleiben, bis die App neu geladen wird.
+- Unter-Openings haben eine eigene Kachel; die Suche findet sie auch über das Eltern-Opening.
 
-### 3.2 Opening-Seite ✅ (Task X1)
-Letzter Halt im Baum (`#/o/<id>`), ersetzt die frühere Seite `OpeningPage.svelte`.
-- **Links die Variationen** nach Gruppen. **Der Name ist das Deutlichste** in der Zeile, die Züge stehen klein darunter. Besteht ein Titel nur aus Zügen, steht der englische Buchname vorn („Voronezh Variation“ statt „5.exd6 cxd6“). Rechts: Sterne, „Als Nächstes“ für den Vorschlag, „Falle“, „mit Weiß“, dann das Zeichen für den Lernstand, an dem der Ast vom Brett andockt.
-- **Überfahren** zeigt die Stellung der Variation auf dem Brett und ihren Merksatz darunter. **Klick** startet; nie geübte Linien beginnen im Ansehen (4.10).
-- **Züge auf dem Brett** grenzen die Liste ein (Caro-Kann: d4 → 11, e5 → 3 Variationen). Bleibt eine übrig, startet der Hauptbutton genau diese.
-- Ab 13 Variationen steht über der Liste ein eigenes Suchfeld (Titel, Einleitung, Gruppe, Züge in deutscher und englischer Notation).
-- **Rechts die Aktionen:** Hauptbutton nach Lernstand („Neu lernen“ oder „Gemischt üben“), dazu Schwachstellen, Perfektionieren, Puzzles, Gegen Maia, Konzepte und Pläne. Darunter „Weitere Openings“, die hinter dieser Stellung liegen.
-- **Unter-Openings** stehen im Baum an ihrer eigenen Stelle; oben „Teil von <Eltern-Opening>“.
-- Zurück aus dem Training ist die eben geübte Variation in der Liste zu sehen. Das Brett zoomt nicht zwischen Baum und Training, die Seiten blenden über wie überall (10.15).
+### 3.2 Opening-Seite ✅ (Task Z7, 30.12.2026)
+`#/o/<id>`: ein Brett, ein Satz, ein großer Knopf.
+- **Das Brett gleitet genau einmal von rechts herein** (ohne Zoom), dann spielen sich die ersten Züge vor. Danach bewegen sich nur noch die Figuren. Bei reduzierter Bewegung steht alles sofort da.
+- Daneben Name, ein Satz und **„Lernen“** (4.13). Klein darunter: Gemischt, Puzzles, Gegen Maia, Konzepte, dazu „Schwachstellen“, wenn es welche gibt. Unter-Openings zeigen „Teil von <Eltern-Opening>“.
+- Vorgespielt werden die gemeinsamen Züge aller Variationen oder `position` (8.1a).
+- **Beim Wechsel zu „Lernen“ und zurück bleibt das Brett stehen:** Beide Seiten nutzen dasselbe Raster (`lesson-layout.css`), es gibt keine Überblendung.
+- Eine Liste der Variationen gibt es hier nicht mehr, sie steht auf der Lernseite. `#/o/<id>/v/<vid>` funktioniert weiter (Insights und Schwachstellen nutzen es).
 
 ### 3.2a Übersichtsseite je Opening ✅
-Wunsch des Nutzers (19.12.2026): Für jedes Opening, auch für Unter-Openings, gibt es eine Übersichtsseite (`#/o/<id>/uebersicht`). Sie wird auf der Opening-Seite über einen Eintrag im Stil einer Variation geöffnet („Übersicht: Konzepte und Pläne“, grüner Rahmen, über der Suche).
+Wunsch des Nutzers (19.12.2026): Für jedes Opening, auch für Unter-Openings, gibt es eine Übersichtsseite (`#/o/<id>/uebersicht`). Sie wird auf der Opening-Seite über „Konzepte“ geöffnet.
 - **Primär Text**, ergänzt durch Diagramme: Merksatz, Die Idee, Bauernhebel, Wichtige Felder, Stärken, Schwächen, Langfristige Chancen, Risiken. Zwei bis drei Bretter mit Pfeilen und markierten Feldern stehen rechts neben ihrem Abschnitt, mit Bildunterschrift.
 - Oben eine Zeile mit Sprungmarken zu den Abschnitten. Die Bretter sind nicht spielbar, Rechtsklick-Zeichnen funktioniert.
 - **Was gespielt wird** (nach „Die Idee“): meistgespielte Züge ab der gemeinsamen Anfangsstellung aller Variationen, jeweils mit Anteil, Partienzahl und einem Balken Siege Weiß / Remis / Siege Schwarz in Prozent; dazu die acht meistgespielten Linien (6 Halbzüge) mit denselben Balken und ein Brett mit den drei häufigsten Zügen als blaue Pfeile. Züge und Linien, die in den eigenen Variationen vorkommen, tragen den Hinweis „Repertoire“.
@@ -38,9 +29,9 @@ Wunsch des Nutzers (19.12.2026): Für jedes Opening, auch für Unter-Openings, g
 - Format: `content/<id>/overview.md`, siehe [content/README.md](../../content/README.md). `validate` prüft die Diagramme (legale Züge, Pfeile passend zur Stellung).
 
 ### 3.3 Allgemein ✅
-- **Design-Menü** oben rechts auf jeder Seite: Hell, Dunkel, Modern, Neon (10.16; vorher Hell/Dunkel-Schalter). Ohne eigene Wahl gilt die Systemeinstellung; die Wahl wird im Browser gespeichert.
+- **Design-Menü** oben rechts auf jeder Seite: Hell, Dunkel, Modern, Neon (10.16; vorher Hell/Dunkel-Schalter). Ohne eigene Wahl gilt **Dunkel** (Task Z9), nicht die Systemeinstellung; die Wahl wird im Browser gespeichert.
 - **Kein Notationshinweis** am Seitenende, auf keiner Seite (entfernt am 19.12.2026).
-- Navigation über Hash-URLs, z. B. `#/`, `#/z/e4,e5`, `#/liste`, `#/o/pirc`, `#/o/pirc/v/g1`, `#/mixed`, `#/mixed/pirc`.
+- Navigation über Hash-URLs, z. B. `#/`, `#/o/pirc`, `#/lernen/pirc`, `#/o/pirc/v/g1`, `#/mixed`, `#/mixed/pirc`.
 
 ### 3.4 Verworfener Entwurf (zur Info)
 Am 19.12.2026 wurde ausprobiert: eine Seitenleiste links mit „Start“ und „Opening Trainer“, eine eigene Startseite mit Platzhalter-Icon, auf der Trainer-Seite zwei aufklappbare Buttons „Weiß“ und „Schwarz“ mit den Kacheln darunter und große Zurück-Buttons statt Brotkrumen-Links. Der Nutzer hat diesen Stand **komplett zurückgenommen**. Er ist nicht beauftragt, darf aber als Idee wieder aufgegriffen werden, wenn der Nutzer danach fragt.
@@ -102,7 +93,7 @@ Wunsch des Nutzers: Ein Opening „perfektionieren“, also jede Variante einmal
 - Variationen und Opening-Kacheln zeigen den Perfekt-Status (Symbol, keine Pille).
 
 ### 4.8 Zuletzt geübt ✅ (Wiederholung entfallen)
-- **Zuletzt geübt:** Die Trainingsseite zeigt, wann eine Variation zuletzt geübt wurde („heute“, „gestern“, „vor 3 Tagen“, „noch nie geübt“). Die Startseite verlinkt die zuletzt geübten Openings. Gezählt wird jeder abgeschlossene Durchgang in jedem Modus.
+- **Zuletzt geübt:** Die Trainingsseite zeigt, wann eine Variation zuletzt geübt wurde („heute“, „gestern“, „vor 3 Tagen“, „noch nie geübt“). Gezählt wird jeder abgeschlossene Durchgang in jedem Modus.
 - **Fällige Wiederholung entfällt grundsätzlich** (Wunsch des Nutzers, 22.12.2026): keine Termine, keine Stufen, kein „fällig“ und kein „auffrischen“, nirgends in der App. Der Reiter „Wiederholen“ war schon mit W2 weg. Alte Termine in gespeicherten Daten werden ignoriert und fallen beim nächsten Speichern weg; Sterne, Spielzahl, Meisterung und Schwachstellen bleiben.
 
 ### 4.9 Lernprinzipien (warum diese Modi)
@@ -115,13 +106,14 @@ Die Modi folgen bewährten Lerntechniken. Neue Funktionen sollen mindestens eine
 - **Prüfung ohne Hilfe:** Perfektionieren und das Spiel gegen Maia zeigen, ob es wirklich sitzt (4.7, 7).
 
 ### 4.10 Schwachstellen, Ansehen, Plan-Quiz ✅
-- **Schwachstellen üben:** Jeder falsche Zug wird mit seiner Stelle gezählt, ein späterer richtiger Zug zählt ihn wieder herunter. Am Ende einer Linie steht „Noch unsicher: …“; auf der Opening-Seite startet „Schwachstellen üben“ die Variationen direkt vor den unsicheren Zügen.
+- **Schwachstellen üben:** Jeder falsche Zug wird mit seiner Stelle gezählt, ein späterer richtiger Zug zählt ihn wieder herunter. Am Ende einer Linie steht „Noch unsicher: …“; auf der Opening-Seite startet „Schwachstellen“ die Variationen direkt vor den unsicheren Zügen.
 - **Erst ansehen:** Noch nie gespielte Variationen kann man zuerst Zug für Zug mit Erklärung und Pfeilen ansehen, ohne Wertung. Danach „Jetzt selbst spielen“.
-- **Ansehen als Standard für neue Linien** ✅ (Wunsch des Nutzers, 19.12.2026, Task H4):
+- **Neue Openings lernt man mit Kapiteln** (4.13). Der frühere Modus „Neu lernen“ mit Tageslimit (I7) ist entfallen, alte Stände bleiben lesbar.
+- **Ansehen als Standard für neue Linien** ✅ (Wunsch des Nutzers, 19.12.2026, Task H4), gilt beim Einstieg über eine einzelne Variation:
   - Ein Klick auf eine **noch nie geübte** Variation öffnet zuerst das **Ansehen** (`#/o/<id>/v/<vid>/ansehen`), nicht das Training. Man klickt sich mit → bzw. dem Vor-Button durch die Linie.
   - Am Ende des Ansehens steht als Hauptbutton **„Jetzt üben →“**. Er startet das normale Training dieser Linie, in dem Fehler wie gewohnt angezeigt und gezählt werden (4.2).
   - Wer die Linie schon kennt, kann jederzeit mit einem zweiten, ruhigen Button „Direkt üben“ ins Training springen.
-  - Ist die Variation schon einmal geübt (ein abgeschlossener Durchgang), startet der Klick wie bisher direkt das Training. Der Button „Ansehen“ in der Zeile bleibt für alle Variationen.
+  - Ist die Variation schon einmal geübt (ein abgeschlossener Durchgang), startet der Klick wie bisher direkt das Training.
   - Gilt auch für den Button „Nächste“ nach einer Linie: Ist die nächste Variation neu, beginnt sie im Ansehen.
 - **Plan-Quiz (optional):** Am Ende zeichnet man den Plan selbst als Pfeil, bevor die App ihn zeigt. Braucht ein eigenes Inhaltsfeld mit Frage und Lösung.
 
@@ -142,6 +134,17 @@ Man steht mitten in einem Opening und findet die nächsten Buchzüge. Bereich �
 - **Fortschritt:** Serie, beste Serie, heutige Trefferquote. Falsch gelöste Stellungen kommen nach 3–6 Puzzles und in späteren Sitzungen wieder. Kein eigenes Rating.
 
 ---
+
+### 4.13 Lernen mit Kapiteln ✅ (Tasks Z1–Z6, Z10, Z11, 30.12.2026)
+`#/lernen/<id>`, der Hauptweg zum Lernen eines Openings: links Kapitel und Linien, in der Mitte das Brett, rechts ein kurzer Satz und die Knöpfe an fester Stelle. Über dem Brett steht die Kette der eigenen Züge. Ohne Opening (`#/lernen`) erscheint die Liste.
+- **Inhalt je Opening:** 4 Kapitel, eine Partie und 7 Linien zum Vertiefen, dazu alle übrigen Variationen. Die Texte liegen in `frontend/src/lib/lessons/`.
+- **Ablauf: zeigen, nachspielen, allein.** Erst drei neue Züge, danach je zwei, am Ende alles ohne Hilfe. Nach zwei Fehlern kommt Hilfe. Ein falscher Zug zeigt seine Folge und geht dann zurück. „Verstanden“ steht nur am Ende eines Häppchens und nach einem Fehler.
+- **Liste links:** Aufgeklappt ist nur das aktuelle Kapitel. Linien erscheinen, sobald ihr Kapitel sitzt, „Seltene Antworten“ nach allen vier Kapiteln. „Eigene Linien“ sind immer da und lassen sich dort löschen.
+- **Alte Variationen** gehören zu dem Kapitel, mit dem sie die meisten Anfangszüge teilen, bei Gleichstand zu „Seltene Antworten“. Was ein Kapitel schon zeigt, fällt weg. Drei Sterne aus dem Training gelten als gelernt.
+- **Einfache Namen:** höchstens 6 Wörter, keine Notation, je Kapitel eindeutig („Er tauscht sofort die Läufer“). Sie entstehen aus dem ersten abweichenden Zug; für acht große Openings sind 168 Namen von Hand geschrieben (`extra-names.ts`).
+- **Partie:** erst die Eröffnung nach Häufigkeit, dann Maia mit 1100. Fehlt Maia oder braucht sie über 4 Sekunden, zieht ein einfacher Ersatz. Hilfen: „Was droht?“ und „Zug zurück“.
+- **Tastatur:** Enter weiter, h Hilfe, Esc zum Opening.
+- Der Stand liegt in `progress.lessons` und übersteht Neuladen, Backup und Import.
 
 ## 4a. Serien (Streak-Flammen) ✅ (Task F3, Branch `feature/f3-streak-flammen`)
 Wunsch des Nutzers (19.12.2026): Oben rechts auf jeder Seite, neben dem Hell/Dunkel-Schalter:

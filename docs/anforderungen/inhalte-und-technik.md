@@ -17,8 +17,8 @@ Teil der [Anforderungen](../ANFORDERUNGEN.md). Abschnittsnummern wie im Gesamtdo
 - **Unter-Openings:** `parent = "<id>"` und `parent_group = "<gruppe des eltern-openings>"` in der `opening.toml`. Nur eine Ebene; die Seite darf vom Eltern-Opening abweichen.
 - Die genaue Beschreibung steht in [content/README.md](../../content/README.md).
 
-### 8.1a Platz im Repertoire-Baum ✅ (Task X1)
-Ein Opening steht im Baum dort, wo die gemeinsamen Züge aller seiner Variationen enden. Bei Aufbau-Systemen ist das zu früh; dann legt `position = "1.d4 d5 2.Bf4"` in der `opening.toml` die Stellung fest (London, Colle, Königsindisch). `validate` meldet einen Fehler, wenn keine Variation so beginnt. `/api/openings` liefert dazu die Namen der Zwischenstellungen (`names`) und alle Variationstitel (`titles`) für die Suche, `/api/openings/<id>` je Variation den Buchnamen (`book_name`).
+### 8.1a Stellung auf der Opening-Seite (`position`) ✅ (Task X1, seit Z7 für die Opening-Seite)
+Die Opening-Seite (3.2) spielt die gemeinsamen Züge aller Variationen vor. Bei Aufbau-Systemen ist das zu kurz; dann legt `position = "1.d4 d5 2.Bf4"` in der `opening.toml` die Stellung fest (London, Colle, Königsindisch). `validate` meldet einen Fehler, wenn keine Variation so beginnt. `/api/openings` liefert dazu alle Variationstitel (`titles`) für die Suche, `/api/openings/<id>` je Variation den Buchnamen (`book_name`).
 
 ### 8.2 Prüfung ✅
 `uv run trainer validate` prüft auf legale Züge, fehlende Tipps, fehlende Zusammenfassungen, doppelte IDs und Stellungen mit zwei eigenen Repertoire-Zügen.
@@ -40,6 +40,7 @@ Zusätzlich (seit 19.12.2026) werden die **Pläne** geprüft:
   - **Auswahl der Züge:** nach Häufigkeit in echten Partien, eigene Züge mit Stockfish geprüft. Bewusst schwächere Gambit-Züge sagt der Text offen. Grobe Gegnerfehler stehen in Linien mit „(Falle)“ im Titel oder werden im Kommentar als Fehler benannt.
   - **Zugumstellungen** zwischen Openings sind gewollt: Dieselbe Stellung kann über verschiedene Zugfolgen vorkommen.
   - Gestrichen: zwei Linien für Caro-Kann (2.Lc4 mit 4...Sf6, 2.Sf3 mit 3.e5 Lg4), weil dort inzwischen ein anderer eigener Zug gepflegt wird.
+- **Seit 30.12.2026 (Task Z1): 126 Openings mit 3.215 Variationen**, dazu je Opening 4 Kapitel, eine Partie und 7 Linien zum Vertiefen (4.13).
 
 ### 8.4 Offen ⬜
 - Noch ungeklärt ist, ob chess.com beim Export `[%hint …]` und Pfeile behält. Dafür braucht es eine **echte Export-Datei von chess.com**. Danach wird der Import angepasst.

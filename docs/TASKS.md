@@ -70,7 +70,7 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | I4 | ⚠ Falsche Züge mit Stockfish erklären | E6 | M | ✅ |
 | I5 | Eigene Fehler aus echten Partien werden Schwachstellen | I1 | M | ✅ |
 | I6 | ⚠ Lücken aus „Meine Partien“ als eigene Übungslinien | I1, I5 | L | ✅ |
-| I7 | Modus „Neu lernen“ mit Tageslimit | H4 | M | ✅ |
+| I7 | Modus „Neu lernen“ mit Tageslimit | H4 | M | ✅, durch Z4 ersetzt |
 | I8 | Pirc-Kommentare kürzen, mit Pfeilen, Beschreibung säubern | – | M | ✅ |
 | I9 | Partie analysieren: Partien gegen Maia und von chess.com mit Stockfish durchgehen | D4 | M | ✅ |
 | I10 | Fortschritt sichern: Export/Import und Spiegel im Backend | A2 | M | ✅ |
@@ -173,10 +173,10 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | W3 | Meisterung und Gold: Kacheln ohne „x fällig“ und ohne „Alle gemischt üben“, Perfektionieren nur Ungemeistertes, goldene Varianten und Kacheln, Auswahl mit Fortschritt | – | M | ✅ (PR #21, 22.12.2026, mit W3b Gold als Liquid Glass) |
 | W4 | Zusammenführen W1–W3: tote Fälligkeits-Logik in `progress-core.ts` entfernen, Anforderungen 3, 4.7, 4.8 nachziehen | W1–W3 | S | ✅ (22.12.2026) |
 | **X** | **Runde 10: Repertoire-Baum (Wunsch des Nutzers, 22.12.2026, nach Design-Lab 3)** | | | |
-| X1 | Repertoire-Baum als Start- und Opening-Seite: Züge auf dem Brett anklicken und per Klick auf das markierte Feld zurücknehmen, Baum bis zum Opening, dort Variationen links mit Name vorn, Suche über alle Variationen, bisherige Kacheln unter `#/liste` | W1 | L | ✅ (22.12.2026) |
+| X1 | Repertoire-Baum als Start- und Opening-Seite: Züge auf dem Brett anklicken und per Klick auf das markierte Feld zurücknehmen, Baum bis zum Opening, dort Variationen links mit Name vorn, Suche über alle Variationen, bisherige Kacheln unter `#/liste` | W1 | L | ✅ (22.12.2026), durch Z8 ersetzt |
 | X2 | Vier Designs statt Hell/Dunkel: Hell, Dunkel, Modern, Neon (Design-Menü, Schriften lokal, Neon-Figuren) | X1 | M | ✅ (22.12.2026) |
 | X3 | Notation in den Inhalten vereinheitlichen: „O-O“ in Plänen, Titeln und Kommentaren als „0-0“, „Ba6“ und „Bb7“ in Titeln der Damenindischen als „La6“ und „Lb7“ (Titel zeigt die App schon richtig an) | – | S | ⬜ |
-| X4 | Repertoire-Baum ohne Zoom: Das Brett steht beim Ziehen still, der Baum wechselt sofort, nur die Figuren ziehen; auch zwischen Baum und Training kein Brett-Zoom | X1 | S | ✅ (22.12.2026) |
+| X4 | Repertoire-Baum ohne Zoom: Das Brett steht beim Ziehen still, der Baum wechselt sofort, nur die Figuren ziehen; auch zwischen Baum und Training kein Brett-Zoom | X1 | S | ✅ (22.12.2026), durch Z8 ersetzt |
 
 **Runde 6, Reihenfolge und was parallel geht** (Stand 21.12.2026):
 - **Welle 1, parallel:** K1, K2, K3 (je eine eigene Workflow-Datei), L1.
@@ -1190,4 +1190,4 @@ Grundlage ist die [Opening-Recherche](recherche/opening-vorschlaege.md): Tom hat
 | Y5 | Schritte 5 bis 7 der Recherche: übrige Ergänzungen (296 Linien), beliebte Systeme zum Selberwählen (271), Nische (108); vorher mit dem Bestand abgleichen, denn „Queen's Pawn Game“ und 67 weitere Linien kamen parallel dazu | Y1–Y4 | L | ⬜ (Auswahl von Tom nötig) |
 
 ## Z: Lernen mit Kapiteln, Liste statt Baum (29.12.2026)
-Zwei parallele Tasklisten mit Aufteilung, Vertrag, Git-Ablauf und Startprompts: [tasks/LERNEN.md](tasks/LERNEN.md). Z1–Z6 (Lernseite) macht segudy, Z7–Z12 (Liste, Opening-Seite, Namen) macht Tom. Status aller Tasks: ⬜
+Zwei parallele Tasklisten mit Aufteilung, Vertrag, Git-Ablauf und Startprompts: [tasks/LERNEN.md](tasks/LERNEN.md). Z1–Z6 (Lernseite) macht segudy, Z7–Z12 (Liste, Opening-Seite, Namen) macht Tom. Status aller Tasks: ✅ (30.12.2026)

@@ -15,7 +15,7 @@ Stand 19.12.2026. Dieser Abschnitt beschreibt das verbindliche Aussehen und Verh
 - **Bei Änderungen an der Oberfläche** will der Nutzer **erst eine Vorschau sehen**, bevor committet und gepusht wird.
 
 ### 10.2 Farben und Farbschema ✅
-- **Hell und dunkel:** Alle Farben sind als Paar definiert (`light-dark()`). Ohne eigene Wahl gilt die Systemeinstellung; mit dem Schalter (10.5, 10.8) wird `data-theme="light|dark"` an `<html>` gesetzt und im `localStorage` gespeichert (`opening-trainer-theme`). Ein kleines Skript in `index.html` setzt die Wahl schon vor dem ersten Zeichnen, damit nichts aufblitzt.
+- **Hell und dunkel:** Alle Farben sind als Paar definiert (`light-dark()`). Ohne eigene Wahl gilt **Dunkel** (Task Z9, 30.12.2026; vorher die Systemeinstellung); mit dem Schalter (10.5, 10.8) wird `data-theme="light|dark"` an `<html>` gesetzt und im `localStorage` gespeichert (`opening-trainer-theme`). Ein kleines Skript in `index.html` setzt die Wahl schon vor dem ersten Zeichnen, damit nichts aufblitzt.
 
 | Variable | Hell | Dunkel | Verwendung |
 |---|---|---|---|
@@ -164,7 +164,8 @@ Wunsch des Nutzers: Konzepte und Linien sollen sich **ganz einfach lernen lassen
 - **Notationshinweis** am Seitenende.
 - **Markierte Felder als abgerundeter Rahmen mit leichter Füllung** („Box im Feld“); am 19.12.2026 ersetzt durch vollflächig gefärbte Felder (10.7).
 - **Zugvorschau in den Variationszeilen** der Opening-Seite („… 11.Ld2 Sgf6 12.0-0-0“); am 19.12.2026 vom Nutzer als unnötig entfernt (3.2, Task H3). Die Suche findet Variationen weiter über ihre Züge. Seit 10.16 stehen nur die Züge, die eine Variation ausmachen, klein unter dem Namen.
-- **Mini-Bretter auf den Kacheln der Startseite** (Stellung des Openings als kleines Brett, Task E4); am 20.12.2026 vom Nutzer wieder entfernt: Man erkennt das Opening am Namen, die Bilder helfen nicht. Gilt weiter für die Liste. Im Repertoire-Baum sind sie gewollt, weil sie dort die nächste Stellung zeigen (10.16).
+- **Mini-Bretter auf den Kacheln der Startseite** (Stellung des Openings als kleines Brett, Task E4); am 20.12.2026 vom Nutzer wieder entfernt: Man erkennt das Opening am Namen, die Bilder helfen nicht. Gilt weiter für die Liste.
+- **Repertoire-Baum als Startseite** (X1, X4; Zug für Zug mit Ästen und Karten zum Opening): am 30.12.2026 durch die Liste ersetzt (3.1, Task Z8).
 - **Zoom des Bretts im Repertoire-Baum** (kleines Brett wächst zum großen und zurück, Karten fächern sich auf; X1, entfernt mit X4): anstrengend anzusehen und ohne Nutzen.
 
 ### 10.12 Offen ⬜
@@ -210,12 +211,10 @@ Wunsch des Nutzers: Alle Komponenten gleich aufgebaut, besonders Buttons (gleich
 - **N1b ✅:** Trainings- und Spielseite.
 - **N3 ✅:** restliche Tokens `--flame-core`, `--font-mono`, Abstände `--s-0`, `--s-1h`, `--s-2h`, `--s-3h`, `--s-4h`; aktiver Zustand von Filter-Pillen und Schaltern über `aria-pressed` in der Button-Basis; Breakpoints auf 600/760/1024/1100 vereinheitlicht (offen: AppBar 900, Meine Partien 960).
 
-### 10.16 Repertoire-Baum und vier Designs ✅ (Tasks X1, X2, 22.12.2026)
-Wunsch des Nutzers nach drei Design-Labs: ein Design mit starken, aber dezenten Animationen, bei dem man sich einfach durchklicken will, dazu mehrere Designs. Wo dieser Abschnitt älteren Festlegungen widerspricht (10.2 nur Hell und Dunkel, 10.11 Mini-Bretter), gilt er.
-- **Äste:** alle 2px, kein Unterschied nach Größe des Zweigs. Form je Design: geschwungen (Hell, Dunkel), rund abgebogen (Modern), geknickt (Neon). Viele Äste durch einen schmalen Spalt teilen sich einen Stamm, sonst lägen sie als dickes Band übereinander.
-- **Bewegung** (Task X4; Rückmeldung an den Nutzer, 22.12.2026): Beim Ziehen bewegen sich nur die Figuren. Das Brett steht still, der Baum daneben ist sofort umgestellt. Öffnet man ein Opening, rückt das Brett ohne Animation in die Mitte, weil links die Variationen stehen; dreht es sich dabei, stehen die Figuren sofort richtig.
-- **Vorschau nur bei echter Mausbewegung:** Rutscht eine Zeile oder Karte unter den stehenden Zeiger, passiert nichts.
-- **Reduzierte Bewegung:** Auch die Figuren stehen sofort.
+### 10.16 Vier Designs ✅ (Task X2, 22.12.2026)
+Wunsch des Nutzers nach drei Design-Labs: ein Design mit starken, aber dezenten Animationen, bei dem man sich einfach durchklicken will, dazu mehrere Designs. Wo dieser Abschnitt älteren Festlegungen widerspricht (10.2 nur Hell und Dunkel), gilt er. Der Repertoire-Baum mit seinen Ästen (X1) ist entfallen (10.11).
+- **Bewegung:** Auf Opening-Seite und Lernseite steht das Brett still, nur die Figuren ziehen. Einzige Ausnahme ist das einmalige Hereingleiten auf der Opening-Seite (3.2).
+- **Reduzierte Bewegung:** Brett und Figuren stehen sofort.
 
 | Design | Grund | Akzent | Schrift | Brett |
 |---|---|---|---|---|

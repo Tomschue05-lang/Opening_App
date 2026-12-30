@@ -1,19 +1,19 @@
 # Anforderungen: Opening-Trainer
 
-Stand: 23.12.2026 (Opening-Ausbau: 84 Openings mit 1.057 Variationen, viele für beide Farben, 8.3; davor: Repertoire-Baum als Startseite, vier Designs, fällige Wiederholung entfällt: 3.1, 3.2, 4.8, 10.16; davor: Login gestrichen, 9.7; Abgleich O5: Status der fertigen Tasks nachgezogen; neu seit 19.12.: Design entsloppen J1–J5 (10.14), CI/CD K0–K5 (9.5), Warehouse L1–L3 (9.6), Nutzermodell M1 (9.7), einheitliche Komponenten und Seitenwechsel N1a/N1c/N2 (10.15), Wertung und Robustheit O1–O4, O6–O8). Was die App fachlich leisten soll, welche Entscheidungen gefallen sind und was offen ist. Diese Datei enthält nur das, was fast jede Aufgabe braucht; die Details stehen in `docs/anforderungen/`, mit denselben Abschnittsnummern. Wird eine Anforderung umgesetzt oder geändert, wird die passende Datei mitgepflegt. Jede Unterdatei kann auf ihrem eigenen Branch geändert werden, das verringert Merge-Konflikte.
+Stand: 30.12.2026 (Lernen mit Kapiteln, Liste statt Repertoire-Baum als Startseite, Dunkel als Standard, 126 Openings mit 3.215 Variationen: 3.1, 3.2, 4.13, 8.3, 10.2, 10.16; davor: Opening-Ausbau: 84 Openings mit 1.057 Variationen, viele für beide Farben, 8.3; davor: Repertoire-Baum als Startseite, vier Designs, fällige Wiederholung entfällt: 3.1, 3.2, 4.8, 10.16; davor: Login gestrichen, 9.7; Abgleich O5: Status der fertigen Tasks nachgezogen; neu seit 19.12.: Design entsloppen J1–J5 (10.14), CI/CD K0–K5 (9.5), Warehouse L1–L3 (9.6), Nutzermodell M1 (9.7), einheitliche Komponenten und Seitenwechsel N1a/N1c/N2 (10.15), Wertung und Robustheit O1–O4, O6–O8). Was die App fachlich leisten soll, welche Entscheidungen gefallen sind und was offen ist. Diese Datei enthält nur das, was fast jede Aufgabe braucht; die Details stehen in `docs/anforderungen/`, mit denselben Abschnittsnummern. Wird eine Anforderung umgesetzt oder geändert, wird die passende Datei mitgepflegt. Jede Unterdatei kann auf ihrem eigenen Branch geändert werden, das verringert Merge-Konflikte.
 
 Status: ✅ umgesetzt · 🟡 teilweise · ⬜ offen
 
 | Abschnitt | Inhalt | Datei |
 |---|---|---|
 | 1, 2, 11 | Ziel, Begriffe, Branches | diese Datei |
-| 3 | Navigation und Seiten: Repertoire-Baum als Start- und Opening-Seite ✅ (3.1, 3.2), Liste, Übersicht ✅ | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
-| 4, 4a | Training einer Variation ✅, Perfektionieren ✅, Lernprinzipien, Streak-Flammen ✅, neue Linien zuerst ansehen ✅ (4.10), Opening-Name über der Zugliste ✅ (4.11), Opening-Puzzles ✅ (4.12) | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
+| 3 | Navigation und Seiten: Liste als Startseite, Opening-Seite ✅ (3.1, 3.2), Übersicht ✅ | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
+| 4, 4a | Training einer Variation ✅, Perfektionieren ✅, Lernprinzipien, Streak-Flammen ✅, neue Linien zuerst ansehen ✅ (4.10), Opening-Name über der Zugliste ✅ (4.11), Opening-Puzzles ✅ (4.12), Lernen mit Kapiteln ✅ (4.13) | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
 | 5 | Analyse mit Stockfish ✅, KI-Chat (Qwen lokal oder Claude) ✅ | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
 | 6 | Gemischter Modus ✅ | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
 | 7 | Gegen Maia spielen, Theorie-Ende, Opening-Elo ✅ (Seite „Gegen Maia“, Wertung, Rating-Seite) | [maia.md](anforderungen/maia.md) |
 | 8, 9, 12 | Inhalte pflegen (PGN, TOML, validate), Technik und Stack, CI/CD (9.5) 🟡, Daten-Warehouse und Insights (9.6) 🟡, Nutzer und Login (9.7) gestrichen, nächste Schritte | [inhalte-und-technik.md](anforderungen/inhalte-und-technik.md) |
-| 10 | Design und Oberfläche (Farben, Schrift, Komponenten, Pfeile, Bewegung, Verworfenes); Design entsloppen 🟡 (10.14, verbindlich [DESIGN.md](DESIGN.md)), einheitliche Komponenten 🟡 (10.15), Repertoire-Baum und vier Designs ✅ (10.16) | [design.md](anforderungen/design.md) |
+| 10 | Design und Oberfläche (Farben, Schrift, Komponenten, Pfeile, Bewegung, Verworfenes); Design entsloppen 🟡 (10.14, verbindlich [DESIGN.md](DESIGN.md)), einheitliche Komponenten 🟡 (10.15), vier Designs, ohne eigene Wahl Dunkel ✅ (10.16) | [design.md](anforderungen/design.md) |
 | 13 | chess.com verbinden (Konto-Symbol mit Profilbild), eigene Partien in Insights: Häufigkeit, Gewinnquote, Genauigkeit, Repertoire ✅ | [chesscom.md](anforderungen/chesscom.md) |
 
 ## Regeln, die fast jede Aufgabe braucht
@@ -44,6 +44,7 @@ Ausgangspunkt war eine POC als einzelne HTML-Datei, [pirc-lernapp.html](../pirc-
 | **Opening** | Eine Eröffnung, z. B. Pirc-Verteidigung oder Danish Gambit. Hat eine Seite (Weiß oder Schwarz), aus deren Sicht sie gelernt wird. |
 | **Variation / Linie** | Eine konkrete, gepflegte Zugfolge innerhalb eines Openings. Wird als „Level“ oder „Aufgabe“ trainiert. |
 | **Gruppe** | Abschnitt innerhalb eines Openings, z. B. „Österreichischer Angriff“. Entspricht den Leveln der POC. |
+| **Kapitel** | Einer von vier Lernschritten je Opening auf der Lernseite (4.13). Danach folgen Partie und Linien zum Vertiefen. |
 | **Repertoire-Zug** | Ein Zug, den das gepflegte Repertoire in einer Stellung vorsieht. |
 | **Alternative** | Ein Zug abseits der Linie, zu dem es eine Erklärung gibt: entweder „auch spielbar“ oder „Fehler“. |
 | **Repertoire-Baum** | Alle Variationen eines oder mehrerer Openings, zu einem Zugbaum zusammengeführt. Grundlage für den gemischten Modus. |

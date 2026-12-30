@@ -1,6 +1,6 @@
 # Lernen mit Kapiteln: zwei parallele Tasklisten
 
-Stand 29.12.2026. Der Plan ist mit segudy abgestimmt. **Liste 1 (segudy)** baut die Lernseite, **Liste 2 (Tom)** baut Liste, Opening-Seite und Namen. Beide haben 6 Tasks und 14 Punkte (S = 1, M = 2, L = 3).
+Stand 30.12.2026: **alle Tasks Z1 bis Z12 sind fertig ✅.** Der Plan ist mit segudy abgestimmt. **Liste 1 (segudy)** baut die Lernseite, **Liste 2 (Tom)** baut Liste, Opening-Seite und Namen. Beide haben 6 Tasks und 14 Punkte (S = 1, M = 2, L = 3).
 
 ## Zielbild
 - Start ist nur noch die Liste der Openings. Den Repertoire-Baum gibt es nicht mehr.
