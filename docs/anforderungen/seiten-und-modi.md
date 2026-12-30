@@ -122,7 +122,7 @@ Vorbild ist chess.com („Spiel vs. Bots“): Über der Zugliste steht, welche E
 - **Ort:** ganz oben in der rechten Karte, im Tab „Züge“ direkt über der Zugliste, eine Zeile, bei Überlänge mit „…“ und vollem Namen im Tooltip (10.6).
 - **Inhalt:** der Name der tiefsten benannten Stellung, die bisher erreicht wurde, aus dem Buch (D3: benannte Linien von Lichess, Englisch wie bei chess.com), z. B. „Pirc Defense“ nach 1.e4 d6 2.d4, „Pirc Defense: Main Line, Byrne Variation“ nach 4.Lg5. Zugumstellungen werden erkannt. Verlässt die Partie das Buch, bleibt der letzte Name stehen.
 - **Beim Durchgehen** der Züge (Rückblick, Analyse) zeigt die Zeile den Namen der gerade gezeigten Stellung.
-- **Wo:** Training, Ansehen, Analyse und gegen Maia (dort schon in D4 vorgesehen). In Modi mit verborgenem Titel (gemischt, Wiederholen, Perfektionieren) erscheint der Name erst am Ende der Linie, damit er nichts verrät.
+- **Wo:** Training, Ansehen, Lernen (4.13), Analyse und gegen Maia (dort schon in D4 vorgesehen). In Modi mit verborgenem Titel (gemischt, Wiederholen, Perfektionieren) erscheint der Name erst am Ende der Linie, damit er nichts verrät.
 - Vor dem ersten Zug und ohne Treffer bleibt die Zeile ruhig leer (keine Platzhalter wie „Unbekannt“).
 
 ### 4.12 Opening-Puzzles ✅ (Wunsch des Nutzers, 21.12.2026, Task U1)
@@ -136,14 +136,15 @@ Man steht mitten in einem Opening und findet die nächsten Buchzüge. Bereich �
 ---
 
 ### 4.13 Lernen mit Kapiteln ✅ (Tasks Z1–Z6, Z10, Z11, 30.12.2026)
-`#/lernen/<id>`, der Hauptweg zum Lernen eines Openings: links Kapitel und Linien, in der Mitte das Brett, rechts ein kurzer Satz und die Knöpfe an fester Stelle. Über dem Brett steht die Kette der eigenen Züge. Ohne Opening (`#/lernen`) erscheint die Liste.
+`#/lernen/<id>`, der Hauptweg zum Lernen eines Openings: links Kapitel und Linien, in der Mitte das Brett, rechts ein kurzer Satz und die Knöpfe an fester Stelle, darunter die Karte mit den Zügen. Über dem Brett steht die Kette der eigenen Züge. Ohne Opening (`#/lernen`) erscheint die Liste.
 - **Inhalt je Opening:** 4 Kapitel, eine Partie und 7 Linien zum Vertiefen, dazu alle übrigen Variationen. Die Texte liegen in `frontend/src/lib/lessons/`.
 - **Ablauf: zeigen, nachspielen, allein.** Erst drei neue Züge, danach je zwei, am Ende alles ohne Hilfe. Nach zwei Fehlern kommt Hilfe. Ein falscher Zug zeigt seine Folge und geht dann zurück. „Verstanden“ steht nur am Ende eines Häppchens und nach einem Fehler.
+- **Karte rechts** (Wunsch von Tom, 30.12.2026) wie im Training und bei chess.com: oben der Name von Opening und Variation (4.11), darunter alle Züge der laufenden Runde als Tabelle, unten die Leiste zum Durchgehen. Falsche Versuche stehen nicht darin. Ein Klick auf einen Zug zeigt die Stellung von damals; geht die Lektion weiter, springt das Brett zurück. Unter 1024 px steht die Karte unter dem Brett.
 - **Liste links:** Aufgeklappt ist nur das aktuelle Kapitel. Linien erscheinen, sobald ihr Kapitel sitzt, „Seltene Antworten“ nach allen vier Kapiteln. „Eigene Linien“ sind immer da und lassen sich dort löschen.
 - **Alte Variationen** gehören zu dem Kapitel, mit dem sie die meisten Anfangszüge teilen, bei Gleichstand zu „Seltene Antworten“. Was ein Kapitel schon zeigt, fällt weg. Drei Sterne aus dem Training gelten als gelernt.
 - **Einfache Namen:** höchstens 6 Wörter, keine Notation, je Kapitel eindeutig („Er tauscht sofort die Läufer“). Sie entstehen aus dem ersten abweichenden Zug; für acht große Openings sind 168 Namen von Hand geschrieben (`extra-names.ts`).
 - **Partie:** erst die Eröffnung nach Häufigkeit, dann Maia mit 1100. Fehlt Maia oder braucht sie über 4 Sekunden, zieht ein einfacher Ersatz. Hilfen: „Was droht?“ und „Zug zurück“.
-- **Tastatur:** Enter weiter, h Hilfe, Esc zum Opening.
+- **Tastatur:** Enter weiter, h Hilfe, Pfeiltasten gehen die Züge durch, Esc zum Opening.
 - Der Stand liegt in `progress.lessons` und übersteht Neuladen, Backup und Import. Kapitel und Linien zählen im Wochenraster wie geübte Linien (fehlerfrei nur ohne Fehler und ohne Hilfe), die Partie wie eine gegen Maia.
 
 ## 4a. Serien (Streak-Flammen) ✅ (Task F3, Branch `feature/f3-streak-flammen`)
